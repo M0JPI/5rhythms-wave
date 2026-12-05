@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.16 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.17 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -495,6 +495,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.12 | Web app: a tap on a sector's sensations or shadow band zooms in to that sector; the inner wheel still steps the size; life stages and roles don't respond |
 | v11.0.13 | Web app: zoomed in, the hub (Breathe) stays in its place at the centre of the zoomed wheel |
 | v11.0.14 | Web app: in lovemaking's Stillness the sperm point inward, at the egg |
-| v11.0.15–v11.0.16 | Web app: in lovemaking's Lyrical the sperm start at the bottom, swim round the outside of the wheel and fade out only at the top |
+| v11.0.15–v11.0.17 | Web app: in lovemaking's Lyrical the sperm start at the bottom, drift gently round the outside of the wheel in a wide band, and fade out only at the top |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.
