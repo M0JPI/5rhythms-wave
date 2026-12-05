@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.4 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.5 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -486,5 +486,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.1 | Doc: one spec for both apps: the core says what each does, the phone app's detail moves to a new `ref/5Rhythms-ref-phone.md`, a phone app change procedure; a public copy in the repository's `docs/` (`build/public_docs.py`); the three Windows ref docs go back in the library |
 | v11.0.2 | Phone: Settings (☰), its Reset panel and the welcome open from the top of the screen; the other sheets stay at the bottom |
 | v11.0.3–v11.0.4 | Phone: the smallest wheel side by side is a strip whose edges sit just outside "Childhood" and "Death" (v11.0.3 had "Seeing" and "poet"), at any screen size |
+| v11.0.5 | Phone: ☰ no longer mentions the Windows app; its credits show only the version and build |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.

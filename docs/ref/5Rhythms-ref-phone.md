@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.4 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.5 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -45,7 +45,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 ## ☰ (settings)
 
-Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.4 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.5 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
 The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 
