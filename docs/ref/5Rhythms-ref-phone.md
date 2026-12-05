@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.45 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.46 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -25,6 +25,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **Reset it** (v11.0.43) closes its panel at once and cannot be held up: clearing the service worker and the cache each wait at most 2 seconds, then the page reloads fresh. The CI test now presses Reset it for real.
 - **Roth's line in Lovemaking** (v11.0.44) changes with the rhythm: Flowing "A leisurely interplay of flowing rhythms." · Staccato "The rhythms are the language of lovemaking." · Chaos "Surrender to the energy, let it take over." · Lyrical "We take each other in, honoring and cherishing anew." · Stillness "Blissful, fulfilled stillness." All credited Gabrielle Roth · Maps to Ecstasy, 1989.
 - **The line in Massage** (v11.0.45) changes with the step: Feet "Create a peaceful atmosphere." · Legs "The energy of giving and receiving is circular." · Back Whitman's "If anything is sacred, the human body is sacred." · Neck "Be aware of how relaxed you are." · Front "Attend to every detail." · Belly "The aim is to blend with it, to partner it like a dancer." Roth's are credited Gabrielle Roth · Maps to Ecstasy, 1989.
+- **Roth's line in the Dance panel** (v11.0.46), as in the Windows app, after the query: Flowing and Stillness "If you don't hold on, you don't even have to let go." · Staccato and Lyrical "It takes a lot of discipline to be a free spirit." · Chaos "Chaos is the nature of the universe." Credited Gabrielle Roth · New Dimensions, 1998 (the interview the shadow ring comes from).
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
