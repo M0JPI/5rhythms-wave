@@ -78,7 +78,11 @@ const MASSAGE_STEP_ESSENTIAL = [0,3,1,2,3,1];
 const MASSAGE_QUERIES = ["Can I receive without paying it back?","Where does my touch skim instead of arrive?",
   "Which part of me is hardest to say yes to?","Whose feet could I hold this week, including my own?"];
 const MASSAGE_STEP_QUERY = [3,1,0,2,1,0];
-const MASSAGE_QUOTE = ["“If anything is sacred, the human body is sacred.”","WALT WHITMAN · I SING THE BODY ELECTRIC, 1855"];
+// a line for each step (feet, legs, back, neck, front, belly): Roth's from "Rhythm Massage" (Maps to Ecstasy), Whitman's for the back
+const ROTH_CREDIT = "GABRIELLE ROTH · MAPS TO ECSTASY, 1989";
+const MASSAGE_QUOTES = [["“Create a peaceful atmosphere.”", ROTH_CREDIT], ["“The energy of giving and receiving is circular.”", ROTH_CREDIT],
+  ["“If anything is sacred, the human body is sacred.”", "WALT WHITMAN · I SING THE BODY ELECTRIC, 1855"], ["“Be aware of how relaxed you are.”", ROTH_CREDIT],
+  ["“Attend to every detail.”", ROTH_CREDIT], ["“The aim is to blend with it, to partner it like a dancer.”", ROTH_CREDIT]];
 const MASSAGE_FOOT = "Ask before chest, belly, buttocks and inner thighs, and agree first whether this is massage or the start of sex. Either can change; both need a yes.";
 const ROTH_BOUNDS = [0,0.35,0.55,0.70,0.82,1.0];
 const LOVE_QUALITIES = ["SLOW","BUILD","SURRENDER","CHERISH","REST"];
@@ -229,7 +233,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.44";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.45";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1065,7 +1069,7 @@ function panelHTML(key, step, part){
     <p class="d">${esc(hands[1].charAt(0).toUpperCase() + hands[1].slice(1))}${part ? `. Now: ${esc(part)}.` : "."}</p>
     <h3>${esc(ess[0])}</h3><p class="d">${esc(ess[1])}</p>
     <h3>A query to hold</h3><p class="q" style="color:${q}">${esc(MASSAGE_QUERIES[MASSAGE_STEP_QUERY[step]])}</p>
-    <p class="quote">${esc(MASSAGE_QUOTE[0])}<br><span>${esc(MASSAGE_QUOTE[1])}</span></p><p class="consent">${esc(MASSAGE_FOOT)}</p>${credits}`;
+    <p class="quote">${esc(MASSAGE_QUOTES[step][0])}<br><span>${esc(MASSAGE_QUOTES[step][1])}</span></p><p class="consent">${esc(MASSAGE_FOOT)}</p>${credits}`;
 }
 const panelObs = new MutationObserver(() => {
   document.querySelectorAll("#panel canvas.gl").forEach(cv => { const d = 2; cv.width = cv.height = 40*d;
