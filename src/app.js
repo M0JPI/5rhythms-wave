@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.17";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.18";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -466,7 +466,7 @@ async function reloadApp(){
       const sw = reg.installing || reg.waiting;          // a new version: wait (up to 4 s) until it has taken over
       if (sw) await new Promise(res => { const t = setTimeout(res, 4000);
         sw.addEventListener("statechange", () => { if (sw.state === "activated"){ clearTimeout(t); res(); } }); }); } } catch(e){}
-  location.reload();
+  location.replace("./?b=" + Date.now());   // a new address, so GitHub's servers can't hand back the page they kept
 }
 // Reset the app: forget everything saved on this phone (settings, clock, welcome), empty the cache,
 // drop the service worker, then load the newest version fresh
@@ -482,7 +482,7 @@ async function doReset(){
   try { Object.keys(localStorage).filter(k => k.startsWith("5rw:")).forEach(k => localStorage.removeItem(k)); } catch(e){}
   try { const regs = await (navigator.serviceWorker?.getRegistrations() || []); await Promise.all(regs.map(r => r.unregister())); } catch(e){}
   try { const ks = await (window.caches ? caches.keys() : []); await Promise.all(ks.map(k => caches.delete(k))); } catch(e){}
-  location.reload();
+  location.replace("./?b=" + Date.now());   // the newest page, not one GitHub kept
 }
 function redrawAll(){ if (!G.ctx) return; G.R = 0; MAP.key = null; layout(); refreshUI("panel"); }
 function canvasLost(){
@@ -1149,6 +1149,7 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
 let rz = 0;
 function onResize(){ clearTimeout(rz); rz = setTimeout(() => { sizeStage(); layout(); refreshUI("panel"); }, 150); }
 function init(){
+  if (/[?&]b=\d/.test(location.search)) try { history.replaceState(null, "", location.pathname); } catch(e){}
   loadPlans();
   for (const m of ["massage","lovemaking"]) startOver(m);       // a session left paused begins again at step 1
   for (const id of Object.values(S.plan)) if (id && !PLANS[id]) for (const m of MODES) if (S.plan[m] === id) S.plan[m] = null;

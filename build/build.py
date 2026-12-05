@@ -39,14 +39,19 @@ files = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.p
 ver = hashlib.sha1(page.encode()).hexdigest()[:10]          # a new build gets a new cache, so the phone picks it up
 open(f"{D}/sw.js", "w").write(f"""// 5Rhythms Wave: keeps the app on the phone so it opens without a connection.
 const CACHE = "5rw-{ver}", FILES = {json.dumps(files)};
-self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); }});
+self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {{cache: "reload"}}))))); self.skipWaiting(); }});
 self.addEventListener("activate", e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); }});
 self.addEventListener("fetch", e => {{
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  // the network first, so a new version arrives when online; the cache when offline
-  // "no-cache": always ask the site whether there is something newer (GitHub Pages lets browsers keep pages 10 minutes)
-  e.respondWith(fetch(e.request.url, {{cache: "no-cache", credentials: "same-origin"}}).then(r => {{ const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }})
-    .catch(() => caches.match(e.request, {{ignoreSearch: true}}).then(r => r || caches.match("index.html"))));
+  // the network first, so a new version arrives when online; the cache when offline.
+  // The page itself is asked for under a new address each time (index.html?b=<time>): GitHub Pages' servers keep a
+  // page up to 10 minutes after a new version is published, and ignore "no-cache", so without it Update could reload
+  // the old version while version.json already named the new one (5 Dec 2026, v11.0.18)
+  const u = new URL(e.request.url), page = e.request.mode === "navigate" || (u.pathname.endsWith("/") || u.pathname.endsWith("/index.html"));
+  const url = page ? new URL("index.html?b=" + Date.now(), self.registration.scope).href : e.request.url;
+  e.respondWith(fetch(url, {{cache: "no-store", credentials: "same-origin"}}).then(r => {{
+      if (r.ok){{ const c = r.clone(); caches.open(CACHE).then(x => x.put(page ? "index.html" : e.request, c)); }} return r; }})
+    .catch(() => caches.match(page ? "index.html" : e.request, {{ignoreSearch: true}}).then(r => r || caches.match("index.html"))));
 }});
 """)
 print(len(order), "plans, build", build)
