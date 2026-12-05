@@ -94,7 +94,10 @@ const LOVE = {
   stillness:["Rest whole","Then calm into stillness, where Roth placed the healing: oneness, rest, a moment that feels whole.",
     "Rest whole: stay close, let the breath calm",["Set aside the time","Not between the news and the alarm. An evening with nothing else in it. Dancing the rhythms outside the bedroom makes sex in it fuller."],"Do we stay for the lyrical and the stillness, or leave at the peak?"]};
 const LOVE_STAR = "The sun on the crest of the map marks the moment of surrender.";
-const LOVE_QUOTE = ["“The rhythms are the language of lovemaking.”","GABRIELLE ROTH · MAPS TO ECSTASY, 1989"];
+// Roth's line for each rhythm in Lovemaking mode (Maps to Ecstasy, "The Rhythms of Lovemaking")
+const LOVE_QUOTES = {flowing:"“A leisurely interplay of flowing rhythms.”", staccato:"“The rhythms are the language of lovemaking.”",
+  chaos:"“Surrender to the energy, let it take over.”", lyrical:"“We take each other in, honoring and cherishing anew.”", stillness:"“Blissful, fulfilled stillness.”"};
+const LOVE_CREDIT = "GABRIELLE ROTH · MAPS TO ECSTASY, 1989";
 const LOVE_FOOT = "Consent stays live in every rhythm. A word or a tap ends everything; nobody has to reach a peak. Any genders, any bodies, partnered or alone.";
 const TITLES = {massage:"Rhythm Massage · healing with the hands",lovemaking:"The Rhythms of Lovemaking · the Roth Rhythm Method"};
 const MAP_LABELS = {massage:"the route of the hands",lovemaking:"Roth's wave"};
@@ -226,7 +229,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.43";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.44";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1053,7 +1056,7 @@ function panelHTML(key, step, part){
       <h3>The wave, rhythm by rhythm</h3><p class="t" style="color:${c}">${esc(wave)}</p>
       <h3>Making room for the wave</h3><p class="t" style="color:${c}">${esc(room[0])}</p><p class="d">${esc(room[1])}</p>
       <h3>A query to hold</h3><p class="q" style="color:${q}">${esc(query)}</p>
-      <p class="quote">${esc(LOVE_QUOTE[0])}<br><span>${esc(LOVE_QUOTE[1])}</span></p><p class="consent">${esc(LOVE_FOOT)}</p>${credits}`;
+      <p class="quote">${esc(LOVE_QUOTES[key])}<br><span>${esc(LOVE_CREDIT)}</span></p><p class="consent">${esc(LOVE_FOOT)}</p>${credits}`;
   }
   const hands = MASSAGE_HANDS[key], ess = MASSAGE_ESSENTIALS[MASSAGE_STEP_ESSENTIAL[step]];
   return `<p class="head">${esc(TITLES.massage)}</p>${chipsHTML(MASSAGE_STEP_CAPS, step)}
