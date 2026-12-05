@@ -133,7 +133,7 @@ code{font-size:12.5px;color:var(--gold)}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>window.APP_BUILD = "3282415d";</script>
+<script>window.APP_BUILD = "72e08c94";</script>
 </head>
 <body>
 <div id="app">
@@ -4439,8 +4439,15 @@ async function reloadApp(){
 }
 // Reset the app: forget everything saved on this phone (settings, clock, dance marks, welcome), empty the cache,
 // drop the service worker, then load the newest version fresh
-async function resetApp(){
-  if (!confirm("Reset the app? This clears your saved settings and any dance marks on this phone, then loads the newest version.")) return;
+function resetApp(){
+  openSheet(`<h2>Reset the app?</h2>
+    <p class="d">This clears your saved settings, your place in the wave and any dance marks kept on this phone, then loads the newest version of the app.</p>
+    <p class="d">Export your dance marks first if you want to keep them.</p>
+    <button class="btn" id="rsGo">Reset it ↻</button>
+    <button class="btn" id="rsNo">Keep everything</button>`);
+  $("rsGo").onclick = doReset; $("rsNo").onclick = closeSheet;
+}
+async function doReset(){
   resetting = true; toast("Resetting…");
   try { Object.keys(localStorage).filter(k => k.startsWith("5rw:")).forEach(k => localStorage.removeItem(k)); } catch(e){}
   try { const regs = await (navigator.serviceWorker?.getRegistrations() || []); await Promise.all(regs.map(r => r.unregister())); } catch(e){}
