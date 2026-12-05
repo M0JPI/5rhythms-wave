@@ -4371,7 +4371,15 @@ async function wakeLock(on){
   try { if (on && "wakeLock" in navigator){ if (!wl) wl = await navigator.wakeLock.request("screen"); wl.addEventListener?.("release", () => wl = null); }
         else if (!on && wl){ await wl.release(); wl = null; } } catch(e){}
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && T().running) wakeLock(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return;
+  if (T().running) wakeLock(true); redrawAll(); });
+// Chrome on Android drops a page's canvases while it is in the background (or short of memory), and they come
+// back blank: the wheel, the map and the button symbols are drawn once and kept, so draw them all again.
+function redrawAll(){ if (!G.ctx) return; G.R = 0; MAP.key = null; layout(); refreshUI("panel"); }
+function canvasLost(){
+  const lost = c => c && c.getContext && c.getContext("2d").isContextLost && c.getContext("2d").isContextLost();
+  return lost($("cv")) || lost(G.wheel && G.wheel.dim) || lost(G.wheel && G.wheel.lit) || lost(G.egg) || lost(MAP.img) || lost($("map"));
+}
 
 // ------------------------------------------------------------------ drawing: glyphs and the starburst
 function glyphPts(key, r, n = 90){
@@ -4601,7 +4609,7 @@ function frame(ts){
   requestAnimationFrame(frame);
   if (!G.wheel) return;
   const t = ts/1000, dt = clamp(t - lastT, 0, 0.05); lastT = t;
-  if (t - fitAt > 1){ fitAt = t; const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1) layout(); }
+  if (t - fitAt > 1){ fitAt = t; if (canvasLost()){ redrawAll(); return; } const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1) layout(); }
   const [key] = currentKey();
   if (S.mode === "dance" && !curPlan()){ const tt = T(), c = clockTime();
     if (tt.running && tt.lastClk != null && c > tt.lastClk) tt.spent[key] = (tt.spent[key] || 0) + (c - tt.lastClk);
@@ -4920,6 +4928,8 @@ function init(){
   });
   panelObs.observe($("panel"), {childList:true});
   window.addEventListener("resize", onResize);
+  window.addEventListener("pageshow", e => { if (e.persisted) redrawAll(); });
+  $("cv").addEventListener("contextrestored", redrawAll); $("map").addEventListener("contextrestored", redrawAll);
   // the wheel always fits its area: if the area changes size after drawing (a toolbar, the phone's text size,
   // the panel's text settling), draw the wheel again for the size it is now
   let fitT = 0;
