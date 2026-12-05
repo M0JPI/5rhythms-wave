@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.39";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.40";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -436,6 +436,14 @@ function setMode(m){
   if (!share && m !== "dance") startOver(m);       // entering massage or lovemaking begins it (ref app: it starts when you enter the mode)
   S.mode = m; save(); buildMap(true); refreshUI(true);
   toast(m === "dance" ? "The dance" : TITLES[m]);
+}
+// A plan or album that has played to its end: its last rhythm stays, and the dance carries on as the free wave
+// from there (stopped, clock at the start; tap a number to move on, or ▶ to start the clock)
+function planEnded(p){
+  const key = danceNow()[0], t = S.t.dance;
+  S.plan.dance = null; t.manual = key; t.base = 0; t.startedAt = now(); t.running = false; t.offset = 0; t.offSong = -1; t.marks = [];
+  wakeLock(false); save(); buildMap(true); refreshUI(true);
+  toast(`${p.name} has finished: ${BY[key].name} stays, on the free wave`);
 }
 function choosePlan(id){
   const p = PLANS[id]; let m = S.mode;
@@ -1275,7 +1283,7 @@ function init(){
   document.fonts?.ready?.then(() => { sizeStage(); needRebuild(); });     // the words on the wheel, in the right font
   sizeStage(); layout(); refreshUI("panel");
   setInterval(() => { save(); const t = T(), p = curPlan();
-    if (t.running && p && S.mode === "dance" && clockTime() >= p.total){ t.base = p.total; t.running = false; wakeLock(false); refreshUI(true); } }, 1000);
+    if (t.running && p && S.mode === "dance" && clockTime() >= p.total) planEnded(p); }, 1000);
   requestAnimationFrame(frame);
   if (!store.get("welcomed", false)) welcomeSheet();
   checkVersion(); setInterval(checkVersion, 30*60*1000);
