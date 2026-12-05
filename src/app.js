@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.11";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.12";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -487,7 +487,7 @@ async function doReset(){
 function redrawAll(){ if (!G.ctx) return; G.R = 0; MAP.key = null; layout(); refreshUI("panel"); }
 function canvasLost(){
   const lost = c => c && c.getContext && c.getContext("2d").isContextLost && c.getContext("2d").isContextLost();
-  return lost($("cv")) || lost(G.wheel && G.wheel.dim) || lost(G.wheel && G.wheel.lit) || lost(G.egg) || lost(MAP.img) || lost($("map"));
+  return lost($("cv")) || lost(G.wheel && G.wheel.dim) || lost(G.wheel && G.wheel.lit) || lost(G.egg) || lost(MAP.img) || lost($("map")) || lost(Z && Z.dim) || lost(Z && Z.lit);
 }
 
 // ------------------------------------------------------------------ drawing: glyphs and the starburst
@@ -652,9 +652,12 @@ function fitText(ctx, text, x, y, maxW, maxH, px){
   const w = ctx.measureText(text).width, s = Math.min(1, maxW/Math.max(1,w), maxH/Math.max(1,px));
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillText(text, 0, 0); ctx.restore();
 }
-function buildWheel(state){
-  const R = G.R*G.dpr, size = Math.ceil(R*2.3), c = size/2;
-  const cv = document.createElement("canvas"); cv.width = cv.height = size; const ctx = cv.getContext("2d");
+function buildWheel(state, z){
+  // z (a zoom): the wheel z.s times larger, drawn onto a stage-sized canvas with its centre at (z.ox, z.oy)
+  const R = G.R*G.dpr*(z ? z.s : 1), size = Math.ceil(R*2.3), c = size/2;
+  const cv = document.createElement("canvas"); const ctx = cv.getContext("2d");
+  if (z){ cv.width = Math.round(G.W*G.dpr); cv.height = Math.round(G.H*G.dpr); ctx.translate(z.ox*G.dpr - c, z.oy*G.dpr - c); }
+  else cv.width = cv.height = size;
   RH.forEach((rh, i) => {
     const a0 = i*72 - 36, a1 = i*72 + 36, mid = i*72;
     for (const [ring, [f0, f1]] of Object.entries(RINGS)){
@@ -701,6 +704,27 @@ function buildWheel(state){
     arcText(ctx, rh.shadow.join(" · "), `${R*0.048}px ${SANS}`, css(state === "lit" ? [110,30,50] : [120,100,110]), c, R*(s0+s1)/2, mid, 72*0.86, R*(s1-s0)*0.75);
   });
   return cv;
+}
+// Zoom (v11.0.12): a tap on a sector's sensations or shadow band shows that sector's outer bands filling the stage;
+// any tap goes back. The zoomed wheel is drawn sharp at its own size (dim and lit, as the wheel), never scaled up.
+let Z = null;
+function makeZoom(i){
+  const pts = [];
+  for (let a = -36; a <= 36; a += 4) for (const r of [0.775, 1.09]) pts.push([Math.sin(rad(i*72 + a))*r, -Math.cos(rad(i*72 + a))*r]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = Math.min(G.W*0.94/((x1 - x0)*G.R), G.H*0.94/((y1 - y0)*G.R));
+  const z = {i, s, ox: G.W/2 - s*G.R*(x0 + x1)/2, oy: G.H/2 - s*G.R*(y0 + y1)/2};
+  z.dim = buildWheel("dim", z); z.lit = buildWheel("lit", z);
+  return z;
+}
+function stageTap(e){
+  if (Z){ Z = null; return; }
+  const b = $("stage").getBoundingClientRect(), x = e.clientX - b.left - G.cx, y = e.clientY - b.top - G.cy, r = Math.hypot(x, y)/G.R;
+  if (r >= RINGS.season[0] && r < RINGS.words[0]) return;                     // life stages and roles: neutral
+  if (r >= RINGS.words[0] && r < RINGS.shadow[1] + 0.03){                      // sensations and shadow: zoom to the sector
+    const deg = (Math.atan2(x, -y)*180/Math.PI + 360) % 360; Z = makeZoom(Math.round(deg/72) % 5);
+    toast(`${RH[Z.i].name}'s sensations · tap to go back`); return; }
+  S.wheel = (S.wheel + 1) % 3; save(); sizeStage(); layout(); refreshUI("panel");   // the inner wheel (and outside it): as before
 }
 function buildEgg(){
   const R = G.R*G.dpr, size = Math.ceil(R*2.6), c = size/2, rnd = mulberry(7);
@@ -853,15 +877,19 @@ function frame(ts){
   ctx.fillRect(0, 0, G.W, G.H);
   // the egg (lovemaking, Stillness): fades in and out over 2 s, never moves
   const eggT = S.mode === "lovemaking" && key === "stillness" ? 1 : 0; eggA += (eggT - eggA)*Math.min(1, dt/0.7);
-  if (eggA > 0.01){ ctx.globalAlpha = eggA; const s = G.egg.width/d; ctx.drawImage(G.egg, G.cx - s/2, G.cy - s/2, s, s); ctx.globalAlpha = 1; }
+  if (eggA > 0.01 && !Z){ ctx.globalAlpha = eggA; const s = G.egg.width/d; ctx.drawImage(G.egg, G.cx - s/2, G.cy - s/2, s, s); ctx.globalAlpha = 1; }
   // the wheel: dim, then each lit sector as lit as its rhythm is
-  const ws = G.wheel.dim.width/d; ctx.drawImage(G.wheel.dim, G.cx - ws/2, G.cy - ws/2, ws, ws);
+  const ws = G.wheel.dim.width/d, zx = Z ? Z.ox : G.cx, zy = Z ? Z.oy : G.cy, zR = G.R*(Z ? Z.s : 1);
+  const put = img => Z ? ctx.drawImage(img, 0, 0, G.W, G.H) : ctx.drawImage(img, G.cx - ws/2, G.cy - ws/2, ws, ws);
+  put(Z ? Z.dim : G.wheel.dim);
   RH.forEach((r, i) => { const a = act[r.key]; if (a < 0.01) return;
-    ctx.save(); ctx.beginPath(); ctx.moveTo(G.cx, G.cy); ctx.arc(G.cx, G.cy, G.R*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
-    ctx.globalAlpha = a; ctx.drawImage(G.wheel.lit, G.cx - ws/2, G.cy - ws/2, ws, ws); ctx.restore(); });
+    ctx.save(); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.arc(zx, zy, zR*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
+    ctx.globalAlpha = a; put(Z ? Z.lit : G.wheel.lit); ctx.restore(); });
   // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
   if (S.breath[S.mode]){ const p = t % 10, b = p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : 0.5 + 0.5*Math.cos(Math.PI*(p - 4)/6);
-    ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(G.cx, G.cy, G.R*1.08, 0, 2*Math.PI); ctx.fill(); }
+    ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
+  if (Z){ const L = length(), el = S.mode === "dance" ? clockTime() : sessTime();
+    drawMap(S.mode === "dance" && !curPlan() ? freeWave(key).x : el/L); if (t - (frame.lab || 0) > 0.25){ frame.lab = t; labels(); } return; }
   // the particles
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
@@ -1066,6 +1094,7 @@ function layout(){
   const changed = !G.R || Math.abs(G.R - R) > 0.5 || G.dpr !== dpr;
   G = Object.assign(G, {W, H, dpr, cx:W/2, cy:H/2, ctx:cv.getContext("2d")});
   if (changed){ G.R = R; G.wheel = {lit:buildWheel("lit"), dim:buildWheel("dim")}; G.egg = buildEgg(); P.ready = false; }
+  if (Z) Z = makeZoom(Z.i);
   buildMap(true);
 }
 function stripHalf(R){           // how far "Childhood" (Staccato) and "Death" (Stillness) reach across from the centre, plus a margin
@@ -1118,7 +1147,7 @@ function init(){
   $("plansBtn").onclick = plansSheet; $("menuBtn").onclick = menuSheet; $("songsBtn").onclick = () => { try { localStorage.setItem("5rw:songsUsed", "1"); } catch (e) {} $("songsBtn").classList.add("used"); songsSheet(); };
   try { if (localStorage.getItem("5rw:songsUsed")) $("songsBtn").classList.add("used"); } catch (e) {}
   $("play").onclick = () => play(); $("prev").onclick = () => skip(-1); $("next").onclick = () => skip(1);
-  $("stage").addEventListener("click", () => { S.wheel = (S.wheel + 1) % 3; save(); sizeStage(); layout(); refreshUI("panel"); });
+  $("stage").addEventListener("click", stageTap);
   $("fsExit").onclick = () => { S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); };
   $("restart").onclick = restart; $("undo").onclick = unmark; $("zero").onclick = clearMarks; $("songNext").onclick = () => jumpSong(1);
   $("sheet").addEventListener("click", e => {
