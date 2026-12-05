@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.22 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.23 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -446,7 +446,7 @@ Agreed app changes, built and to build. When John asks for a stage or an item, t
   - (2 Dec, v8.3) An Exportify export keeps tracks Spotify has since removed (Jon Watts's "Clothe Yourself in Righteousness"), so a URI from it can be dead: when John says one is gone, leave it out without searching again.
   - (2 Dec, v8.4) A fix tested on one random pattern can pass by luck: M1 passed on its one humanised drumming pattern and fails on a second. Test synthetic material with several seeds. And check what a fault really is before fixing it: the fold edge (M4) wasn't why fast drumming failed.
   - (2 Dec, v8.3.1) The "±10 points" given for 33–52 tracks was too generous (±11–14): check a range with a calculation before writing it into this doc.
-- (5 Dec, web 1.2.8) Chrome on Android drops a page's canvases while it is in the background (switching to Spotify), and they come back blank: anything drawn once and kept (the wheel, the map, the button symbols) must be drawn again on return and when a canvas reports itself lost; and the wheel's area can change size after drawing, so it is refitted whenever it does.
+- (5 Dec, web 1.2.8) Chrome on Android drops a page's canvases while it is in the background (switching to Spotify), and they come back blank: anything drawn once and kept (the wheel, the map, the button symbols) must be drawn again on return and when a canvas reports itself lost; and the wheel's area can change size after drawing, so it is refitted whenever it does. (5 Dec, v11.0.23) Redraw the way Chrome's guidance says rather than on every return: listen for `contextlost`/`contextrestored` on every kept canvas, check once on return, use a ResizeObserver, and do the work once in the next frame; redrawing everything on each return was the stall other apps don't have.
 - (1 Dec) A doc-only change doesn't reach the app ZIP's copy of this doc, so that copy can be stale: check its version line first ("Editing this doc": saving).
 
 ## Version history
@@ -503,5 +503,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.21 | Web app: the wheel is drawn in front of the particles and sperm in every mode |
 | v11.0.19 | Web app: lovemaking's Lyrical is calmer; the two streams come back together over the top and cross gently before fading; none stay at the bottom |
 | v11.0.22 | Doc only: Ancestors wave 30 and 56 revised to version 3 (songs tied to John's Quaker, Congregationalist, Irish and Roman Catholic lines); backlog L4 Rename the data folders (`data\waves` to `data\free-waves`, `data\plans` to `data\wave-plans`) |
+| v11.0.23 | Web app: redrawing follows Chrome's guidance for installed web apps: no redraw on returning to the app; a redraw only on canvas context loss (Chrome's events), an emptied layer, a size or pixel-ratio change (ResizeObserver, matchMedia) or the fonts loading, done once in the next frame; nothing polls; saving on hide, `pagehide` and `freeze` |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.

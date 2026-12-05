@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.21 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.23 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -24,7 +24,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **Controls:** ⟲ start again, ◀ back, ▶ play or pause, ▶▏ on, ♪⏭ next song and ♪≡ the song list (both only on a plan; ♪≡ has a bold gold border until first used, then stays gold without one), ⌫ remove the mark now, 0 (twice) clear the marks.
 - **The wheel is in front** (v11.0.21): the particles and the sperm pass behind it in every mode, so they never cross its words; the egg's surface stays behind them, and the one large sperm at the egg and the breath cue stay on top.
 - **Nothing shakes, and no text is doubled or ghosted** (as in the Windows app).
-- **Android** drops a page's canvases while it is in the background (while you are in Spotify): the app redraws everything on return, checks every second for a lost canvas, and refits the wheel whenever its area changes size. The rhythm buttons' glyphs are SVG, not canvas, so they can't be dropped (v11.0.11).
+- **Redrawing** (v11.0.23) follows Chrome's guidance for installed web apps, so the app behaves like other apps: coming back to it shows the last picture at once, with no redraw. What would cause one asks for it, and the work is done once, at the start of the next animation frame, so a burst of events gives one redraw and the old picture stays up until the new one is ready. The causes: **canvas context loss** (Chrome may drop a canvas's memory in the background; its `contextlost` and `contextrestored` events, on the screen's canvases and on every kept off-screen layer, made by `keptCanvas`, redraw them); a **check on return** (`visibilitychange`, `resume`, and `pageshow` from the back/forward cache: a lost context, or a wheel layer found empty by reading one pixel of its core ring); **size** (a `ResizeObserver` on the app and on the wheel's area, laid out in the next frame; a turn between portrait and side by side also redraws the panel; `resize` only where there is no ResizeObserver); the **pixel ratio** (a `matchMedia` resolution watch); and the **fonts** loading (the wheel's words redrawn in the right font). Nothing polls: the once-a-second check for lost canvases and size is gone, and a canvas's size is set only when it changes, since setting it clears it. **Saving** follows the Page Lifecycle too: on hiding (`visibilitychange`), `pagehide` and `freeze`, as Chrome may freeze or discard a page in the background without another chance; there is no `unload` handler, so the back/forward cache can keep the page. The rhythm buttons' symbols are SVG, so they never need redrawing (v11.0.11).
 
 ## Modes
 

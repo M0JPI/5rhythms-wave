@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.22";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.23";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -437,10 +437,16 @@ async function wakeLock(on){
   try { if (on && "wakeLock" in navigator){ if (!wl) wl = await navigator.wakeLock.request("screen"); wl.addEventListener?.("release", () => wl = null); }
         else if (!on && wl){ await wl.release(); wl = null; } } catch(e){}
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return;
-  if (T().running) wakeLock(true); redrawAll(); checkVersion(); });
-// Chrome on Android drops a page's canvases while it is in the background (or short of memory), and they come
-// back blank: the wheel, the map and the button symbols are drawn once and kept, so draw them all again.
+// The Page Lifecycle. Hidden (another app in front, the screen off): save now, as Chrome may freeze or discard
+// the page without another chance; pagehide and freeze do the same. Visible again: the wake lock (Chrome releases
+// it on hiding), the version check, and a redraw only if a kept canvas was lost (Chrome's contextlost, or a
+// canvas found empty: the check reads one pixel). The last picture stays up meanwhile, as in other apps.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible"){ save(); return; }
+  if (T().running) wakeLock(true); checkLost(); checkVersion(); });
+window.addEventListener("pagehide", () => save());
+document.addEventListener("freeze", () => save());
+document.addEventListener("resume", () => checkLost());
 // The version check (installed copy only, on its https site): version.json beside the page names the newest
 // build; when it differs from this page's, a bar offers Update. Checked at start, on coming back to the app,
 // and every 30 minutes while open; offline it says nothing. Dismissed with ✕, it stays away for that build only
@@ -485,6 +491,14 @@ async function doReset(){
   location.replace("./?b=" + Date.now());   // the newest page, not one GitHub kept
 }
 function redrawAll(){ if (!G.ctx) return; G.R = 0; MAP.key = null; layout(); refreshUI("panel"); }
+function checkLost(){ if (canvasLost() || emptied()) needRebuild(); }
+function emptied(){           // a kept wheel canvas that came back blank without saying so: one pixel of its core ring is see-through
+  const blank = c => { if (!c || !c.width) return false;
+    // a point in the core ring, right of the centre (the wheel's canvas is 2.3 radii across)
+    const x = Math.round(c.width/2 + 0.30*c.width/2.3), y = c.height >> 1;
+    try { return c.getContext("2d").getImageData(x, y, 1, 1).data[3] === 0; } catch(e){ return false; } };
+  return blank(G.wheel && G.wheel.dim) || blank(G.wheel && G.wheel.lit);
+}
 function canvasLost(){
   const lost = c => c && c.getContext && c.getContext("2d").isContextLost && c.getContext("2d").isContextLost();
   return lost($("cv")) || lost(G.wheel && G.wheel.dim) || lost(G.wheel && G.wheel.lit) || lost(G.egg) || lost(MAP.img) || lost($("map")) || lost(Z && Z.dim) || lost(Z && Z.lit);
@@ -529,6 +543,20 @@ function starBurst(ctx, cx, cy, r, col = STAR_GOLD){
 // ------------------------------------------------------------------ drawing: the wheel, drawn once per size (lit and dim)
 const SERIF = "Georgia, 'Noto Serif', 'Times New Roman', serif", SANS = "Roboto, system-ui, 'Segoe UI', sans-serif";
 let G = {};   // geometry and caches
+// Redrawing follows Chrome's guidance for installed web apps (Page Lifecycle, canvas context loss, ResizeObserver):
+// nothing is redrawn on a timer or on every return to the app. Work is asked for with these flags and done once,
+// at the start of the next animation frame, so a burst of events gives one redraw and the last picture stays on
+// screen until the new one is ready.
+const NEED = {layout:false, rebuild:false};
+function needRebuild(){ NEED.rebuild = true; }
+// The wheel, the egg and the map are drawn once into canvases kept off screen. Chrome may drop a canvas's memory
+// while the app is in the background; it then fires contextlost and, when the canvas is usable again,
+// contextrestored, and what was drawn on it is gone. Every kept canvas is made here, so either event redraws it.
+function keptCanvas(w, h){
+  const cv = document.createElement("canvas"); if (w) cv.width = w; if (h) cv.height = h;
+  cv.addEventListener("contextlost", needRebuild); cv.addEventListener("contextrestored", needRebuild);
+  return cv;
+}
 function ringColour(rh, ring){
   if (rh.key === "chaos" && CHAOS_RINGS[ring]){ const [g, t] = CHAOS_RINGS[ring]; return tint(g ? CHAOS_GREEN : rh.colour, t); }
   return ring === "core" ? rh.colour : tint(rh.colour, TINT[ring]);
@@ -655,7 +683,7 @@ function fitText(ctx, text, x, y, maxW, maxH, px){
 function buildWheel(state, z){
   // z (a zoom): the wheel z.s times larger, drawn onto a stage-sized canvas with its centre at (z.ox, z.oy)
   const R = G.R*G.dpr*(z ? z.s : 1), size = Math.ceil(R*2.3), c = size/2;
-  const cv = document.createElement("canvas"); const ctx = cv.getContext("2d");
+  const cv = keptCanvas(); const ctx = cv.getContext("2d");
   if (z){ cv.width = Math.round(G.W*G.dpr); cv.height = Math.round(G.H*G.dpr); ctx.translate(z.ox*G.dpr - c, z.oy*G.dpr - c); }
   else cv.width = cv.height = size;
   RH.forEach((rh, i) => {
@@ -728,7 +756,7 @@ function stageTap(e){
 }
 function buildEgg(){
   const R = G.R*G.dpr, size = Math.ceil(R*2.6), c = size/2, rnd = mulberry(7);
-  const cv = document.createElement("canvas"); cv.width = cv.height = size; const ctx = cv.getContext("2d");
+  const cv = keptCanvas(size, size); const ctx = cv.getContext("2d");
   const n = Math.round(5200*Math.max(0.5, G.R/300)), light = [150,128,124], shade = [52,40,50];
   const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
   for (let i = 0; i < n; i++){
@@ -818,7 +846,7 @@ function buildMap(force){
   if (!force && key === MAP.key) return; MAP.key = key;
   if (!spans || !w){ MAP.img = null; return; }
   const top = h*0.30, mh = h - top, W = Math.round(w*d), H = Math.round(mh*d);
-  const img = document.createElement("canvas"); img.width = W; img.height = H; const ctx = img.getContext("2d");
+  const img = keptCanvas(W, H); const ctx = img.getContext("2d");
   for (const [a,b,k] of spans){ ctx.fillStyle = css(mix(BG, BY[k].colour, 0.22), 0.47); ctx.fillRect(Math.floor(a*W), 0, Math.ceil((b-a)*W), H); }
   const n = Math.max(300, W), soft = 0.012, last = spans.length - 1, strands = [[],[]];
   let phase = 0, prev = 0;
@@ -863,12 +891,12 @@ function drawMap(frac){
 // ------------------------------------------------------------------ the frame
 const act = Object.fromEntries(KEYS.map(k => [k, k === "flowing" ? 1 : 0]));
 let lit = {flowing:1}, shownKey = null, prevKey = null, keyAt = 0, eggA = 0, lastT = 0, beatAt = 0;
-let fitAt = 0;
 function frame(ts){
   requestAnimationFrame(frame);
   if (!G.wheel) return;
   const t = ts/1000, dt = clamp(t - lastT, 0, 0.05); lastT = t;
-  if (t - fitAt > 1){ fitAt = t; if (canvasLost()){ redrawAll(); return; } const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1) layout(); }
+  if (NEED.rebuild){ NEED.rebuild = NEED.layout = false; redrawAll(); }
+  else if (NEED.layout){ NEED.layout = false; const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1 || G.dpr !== dprNow()) layout(); }
   const [key] = currentKey();
   if (S.mode === "dance" && !curPlan()){ const tt = T(), c = clockTime();
     if (tt.running && tt.lastClk != null && c > tt.lastClk) tt.spent[key] = (tt.spent[key] || 0) + (c - tt.lastClk);
@@ -1098,8 +1126,9 @@ async function copy(text, ta){
 
 // ------------------------------------------------------------------ layout and events
 function layout(){
-  const st = $("stage"), W = st.clientWidth, H = st.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
-  const cv = $("cv"); cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  const st = $("stage"), W = st.clientWidth, H = st.clientHeight, dpr = dprNow();
+  const cv = $("cv"), cw = Math.round(W*dpr), ch = Math.round(H*dpr);
+  if (cv.width !== cw) cv.width = cw; if (cv.height !== ch) cv.height = ch;   // setting a canvas's size clears it
   // the smallest size keeps the wheel big and crops its outer bands: across the full width in portrait (top and
   // bottom cut off), down the full height side by side (left and right cut off)
   const crop = S.wheel === 2, land = document.body.classList.contains("land");
@@ -1110,6 +1139,7 @@ function layout(){
   if (Z) Z = makeZoom(Z.i);
   buildMap(true);
 }
+function dprNow(){ return Math.min(3, window.devicePixelRatio || 1); }
 function stripHalf(R){           // how far "Childhood" (Staccato) and "Death" (Stillness) reach across from the centre, plus a margin
   const ctx = stripHalf.ctx || (stripHalf.ctx = document.createElement("canvas").getContext("2d"));
   const [f0, f1] = RINGS.season, r = R*(f0 + f1)/2, px = R*0.056; ctx.font = `${px}px ${SANS}`;
@@ -1197,16 +1227,21 @@ function init(){
     else if (k === "f" || k === "F"){ if (document.fullscreenElement || S.focus){ S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); } else goFull(); }
   });
   panelObs.observe($("panel"), {childList:true});
-  window.addEventListener("resize", onResize);
-  window.addEventListener("pageshow", e => { if (e.persisted) redrawAll(); });
-  $("cv").addEventListener("contextrestored", redrawAll); $("map").addEventListener("contextrestored", redrawAll);
-  // the wheel always fits its area: if the area changes size after drawing (a toolbar, the phone's text size,
-  // the panel's text settling), draw the wheel again for the size it is now
-  let fitT = 0;
-  const refit = () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => {
-    const st = $("stage"); if (Math.abs(st.clientWidth - G.W) > 1 || Math.abs(st.clientHeight - G.H) > 1) layout(); }); };
-  if ("ResizeObserver" in window){ new ResizeObserver(refit).observe($("stage")); new ResizeObserver(() => { sizeStage(); refit(); }).observe($("app")); }
-  document.fonts?.ready?.then(() => { sizeStage(); layout(); });
+  window.addEventListener("pageshow", e => { if (e.persisted) checkLost(); });   // back from the back/forward cache
+  // the canvases on screen (the wheel, the map, the panel's symbols): Chrome's context-loss events
+  document.addEventListener("contextlost", needRebuild, true); document.addEventListener("contextrestored", needRebuild, true);
+  // sizes: a ResizeObserver says when the app's or the wheel's area changes (rotation, a toolbar, the phone's text
+  // size, the panel settling); the work waits for the next frame, so a burst of changes is laid out once
+  const refit = () => { NEED.layout = true; };
+  if ("ResizeObserver" in window){ new ResizeObserver(refit).observe($("stage")); new ResizeObserver(() => {
+    const was = document.body.classList.contains("land"); sizeStage(); refit();
+    if (document.body.classList.contains("land") !== was) refreshUI("panel"); }).observe($("app")); }   // turned: the panel's layout changes
+  else window.addEventListener("resize", onResize);
+  // the pixel ratio (zoom, or the window moved to another screen) changes nothing's size in CSS pixels: watch it
+  const watchDpr = () => { const mq = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    mq.addEventListener("change", () => { refit(); watchDpr(); }, {once:true}); };
+  try { watchDpr(); } catch(e){}
+  document.fonts?.ready?.then(() => { sizeStage(); needRebuild(); });     // the words on the wheel, in the right font
   sizeStage(); layout(); refreshUI("panel");
   setInterval(() => { save(); const t = T(), p = curPlan();
     if (t.running && p && S.mode === "dance" && clockTime() >= p.total){ t.base = p.total; t.running = false; wakeLock(false); refreshUI(true); } }, 1000);
