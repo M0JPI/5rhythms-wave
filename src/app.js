@@ -238,7 +238,8 @@ function freeWave(key){            // the free wave (ref app: "The map without a
   return {painted, x: FREE_BOUNDS[i] + 0.2*painted[i], over, total: KEYS.reduce((s,k) => s + (sp[k] || 0), 0)};
 }
 S.plan = S.plan || {};
-let DANCE_MARKS = store.get("marks", {});      // trackKey -> [[pos, key], ...]: kept for export
+let MARKS = {};                                 // trackKey -> [[pos, key], ...]: dance marks on a plan, while the app is open (never saved)
+try { localStorage.removeItem("5rw:marks"); } catch(e){}   // marks were once saved: forget them
 let USER_PLANS = store.get("plans", {});        // id -> text
 const PLANS = {};
 function loadPlans(){
@@ -255,7 +256,9 @@ function clockTime(m = S.mode){ const t = S.t[m]; return t.running ? t.base + (n
 function setClock(sec, m = S.mode){ const t = S.t[m]; t.base = Math.max(0, sec); t.startedAt = now(); }
 function length(){ const p = curPlan(); return p ? Math.max(1, p.total) : (S.mode === "dance" ? S.freeMin*60 : Math.max(60, S.minutes*60)); }
 let resetting = false;
-function save(){ if (!resetting) store.set("state", S); }
+function save(){ if (resetting) return;                 // marks are never saved: only while the app is open
+  const t = {}; for (const m of MODES) t[m] = Object.assign({}, S.t[m], {marks: []});
+  store.set("state", Object.assign({}, S, {t})); }
 
 // the music's song now (plan modes), and the session's time (music time plus any step skip within this song)
 function musicSong(){ const p = curPlan(); return p ? songAt(p, Math.min(clockTime(), p.total - 0.01)) : -1; }
@@ -312,7 +315,7 @@ function sessionBounds(){
 }
 
 // the dance on a plan: marks per track, from where you mark to the next mark or the song's end
-function danceSongMarks(s){ return (DANCE_MARKS[trackKey(s)] || []).slice().sort((a,b) => a[0]-b[0]); }
+function danceSongMarks(s){ return (MARKS[trackKey(s)] || []).slice().sort((a,b) => a[0]-b[0]); }
 function danceSpans(){
   const p = curPlan(); if (!p) return KEYS.map((k, i) => [FREE_BOUNDS[i], FREE_BOUNDS[i+1], k]);
   let out = planSpans(p); const Tt = Math.max(1, p.total);
@@ -346,9 +349,9 @@ function mark(key){
   if (S.mode === "dance"){
     if (!p){ t.manual = key; toast(`${BY[key].name} on the free wave (not kept)`); save(); refreshUI(true); return; }
     const el = Math.min(clockTime(), p.total - 0.01), s = p.songs[songAt(p, el)], pos = el - s.start, k = trackKey(s);
-    const ms = (DANCE_MARKS[k] || []).filter(m => m[0] < pos - 0.5); ms.push([Math.round(pos*10)/10, key]);
-    DANCE_MARKS[k] = ms; store.set("marks", DANCE_MARKS);
-    toast(`${BY[key].name} from ${fmtClock(pos)} in ${s.title}`);
+    const ms = (MARKS[k] || []).filter(m => m[0] < pos - 0.5); ms.push([Math.round(pos*10)/10, key]);
+    MARKS[k] = ms;
+    toast(`${BY[key].name} from ${fmtClock(pos)} in ${s.title} (not kept)`);
   } else {
     const el = sessTime(); t.marks = t.marks.filter(m => m[0] < el - 0.5); t.marks.push([el, key]);
     toast(`${BY[key].name}: your mark (this session only)`);
@@ -360,9 +363,9 @@ function unmark(){
   if (S.mode === "dance"){
     if (!p) return;
     const el = Math.min(clockTime(), p.total - 0.01), s = p.songs[songAt(p, el)], pos = el - s.start, k = trackKey(s);
-    const ms = DANCE_MARKS[k] || [], before = ms.filter(m => m[0] <= pos + 1e-6).sort((a,b) => a[0]-b[0]);
+    const ms = MARKS[k] || [], before = ms.filter(m => m[0] <= pos + 1e-6).sort((a,b) => a[0]-b[0]);
     if (!before.length){ toast("No mark here to remove"); return; }
-    ms.splice(ms.indexOf(before[before.length-1]), 1); if (!ms.length) delete DANCE_MARKS[k]; store.set("marks", DANCE_MARKS);
+    ms.splice(ms.indexOf(before[before.length-1]), 1); if (!ms.length) delete MARKS[k];
   } else {
     const el = sessTime(), before = t.marks.filter(m => m[0] <= el);
     if (!before.length){ toast("No mark here to remove"); return; }
@@ -374,7 +377,7 @@ let clearArmed = 0;
 function clearMarks(){
   if (now() - clearArmed > 3000){ clearArmed = now(); toast(S.mode === "dance" ? "Tap 0 again to clear this song's marks" : "Tap 0 again to clear this session's marks"); return; }
   clearArmed = 0; const p = curPlan(), t = T();
-  if (S.mode === "dance"){ if (p){ const s = p.songs[songAt(p, Math.min(clockTime(), p.total - 0.01))]; delete DANCE_MARKS[trackKey(s)]; store.set("marks", DANCE_MARKS); } }
+  if (S.mode === "dance"){ if (p){ const s = p.songs[songAt(p, Math.min(clockTime(), p.total - 0.01))]; delete MARKS[trackKey(s)]; } }
   else t.marks = [];
   toast("Marks cleared"); save(); refreshUI(true);
 }
@@ -463,12 +466,11 @@ async function reloadApp(){
         sw.addEventListener("statechange", () => { if (sw.state === "activated"){ clearTimeout(t); res(); } }); }); } } catch(e){}
   location.reload();
 }
-// Reset the app: forget everything saved on this phone (settings, clock, dance marks, welcome), empty the cache,
+// Reset the app: forget everything saved on this phone (settings, clock, welcome), empty the cache,
 // drop the service worker, then load the newest version fresh
 function resetApp(){
   openSheet(`<h2>Reset the app?</h2>
-    <p class="d">This clears your saved settings, your place in the wave and any dance marks kept on this device, then loads the newest version of the app.</p>
-    <p class="d">Export your dance marks first if you want to keep them.</p>
+    <p class="d">This clears your saved settings and your place in the wave on this device, then loads the newest version of the app.</p>
     <button class="btn" id="rsGo">Reset it ↻</button>
     <button class="btn" id="rsNo">Keep everything</button>`);
   $("rsGo").onclick = doReset; $("rsNo").onclick = closeSheet;
@@ -915,44 +917,19 @@ function songsSheet(){
     <button class="btn" id="copyUris">Copy every Spotify URI (for a new playlist)</button>`);
 }
 function menuSheet(){
-  const n = Object.values(DANCE_MARKS).reduce((s, m) => s + m.length, 0);
   openSheet(`<h2>Settings</h2>
     <button class="row" id="mBreath"><b>Breath cue: ${S.breath[S.mode] ? "on" : "off"}</b><span>In ${S.mode === "dance" ? "the dance" : S.mode}: the wheel brightens over 4 s as you breathe in, dims over 6 s out</span></button>
     <div class="row"><b>${S.mode === "dance" ? "Free wave length" : "Session length without a plan"}</b><span class="seg">${(S.mode === "dance" ? [30,45,50,60,75] : [20,30,45,60]).map(m => `<button data-min="${m}" class="${(S.mode === "dance" ? S.freeMin : S.minutes) === m ? "on" : ""}">${m} min</button>`).join("")}</span></div>
     <button class="row" id="mFull"><b>Full screen</b><span>The buttons at the top hide; Back, or a swipe down from the top edge, or Esc leaves it (F with a keyboard)</span></button>
-    <button class="row" id="mExport"><b>Export dance marks (${n})</b><span>In marks.txt form, to add to the Windows app</span></button>
     <h3>How it works</h3>
     <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a plan's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
-    <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Massage and lovemaking marks are never kept. Dance marks on a plan are kept on this phone until you export and clear them.</p>
+    <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Marks are never kept: they last only while the app is open.</p>
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">${esc(SOURCES_LINE)} Web version 1.3${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, from the Windows app v10.4.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
     <button class="btn" id="mReload">Reset the app ↻</button>`);
-}
-function exportText(){
-  const d = new Date(), date = d.toISOString().slice(0,10), lines = [
-    `# Your marks from the phone (5Rhythms Wave web app, ${date}): where you pressed 1-5 in the dance on a plan.`,
-    "# Times are by the phone's clock from where its song started on the wave, so they can be a few seconds out:",
-    "# check them by ear. To use them, close the Windows app and add these blocks to data\\marks.txt",
-    "# (for a track already there, merge its lines by hand), then start the app.", ""];
-  for (const [k, ms] of Object.entries(DANCE_MARKS).sort()){ if (!ms.length) continue;
-    lines.push(`[track ${k}]`); for (const [pos, key] of ms.slice().sort((a,b) => a[0]-b[0])) lines.push(`  ${fmtTime(pos)} ${key}`); lines.push(""); }
-  return lines.join("\r\n");
-}
-function exportSheet(){
-  const txt = exportText(), n = Object.values(DANCE_MARKS).reduce((s, m) => s + m.length, 0);
-  openSheet(`<h2>Export dance marks</h2><p class="d">${n} marks on ${Object.keys(DANCE_MARKS).length} tracks. Download the file, or copy the text, and add it to <code>data\\marks.txt</code> on the laptop with the app closed.</p>
-    <textarea id="expText" readonly>${esc(txt)}</textarea>
-    <div class="btns"><button class="btn" id="dl">Download</button><button class="btn" id="cp">Copy</button><button class="btn warn" id="clr">Clear all phone marks</button></div>`);
-}
-async function download(name, text){
-  try { const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
-    if (dl){ await dl.save({filename:name, data:text}); toast(`Saved ${name}`); return; } } catch(e){ toast("The download was declined: use Copy"); return; }
-  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:"text/plain"})); a.download = name;
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast(`Saved ${name} (if your browser allows downloads here; else use Copy)`); }
-  catch(e){ toast("This browser blocked the download: use Copy"); }
 }
 async function copy(text, ta){
   try { await navigator.clipboard.writeText(text); toast("Copied"); }
@@ -1026,11 +1003,6 @@ function init(){
     else if (id === "welcomeGo") closeSheet();
     else if (id === "mWelcome") welcomeSheet();
     else if (id === "mReload") resetApp();
-    else if (id === "mExport") exportSheet();
-    else if (id === "dl") download(`phone_marks_${new Date().toISOString().slice(0,10)}.txt`, exportText());
-    else if (id === "cp") copy(exportText(), $("expText"));
-    else if (id === "clr"){ if (now() - clearArmed > 3000){ clearArmed = now(); toast("Tap again to clear every phone mark"); return; }
-      clearArmed = 0; DANCE_MARKS = {}; store.set("marks", DANCE_MARKS); exportSheet(); refreshUI(true); toast("Phone marks cleared"); }
     else if (id === "copyUris"){ const p = curPlan(); copy(p.songs.map(s => s.uri).filter(Boolean).join("\n")); }
   });
   $("sheet").addEventListener("change", async e => {
