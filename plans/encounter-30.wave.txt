@@ -1,0 +1,121 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Encounter 30
+created_by:       Claude.ai
+spotify_playlist: Private · Encounter 30
+spotify_playlist_url: https://open.spotify.com/playlist/2B3yWY4DisdmLeN2WP1fy5
+gaps:
+  - segments are from Spotify features, not your marks: confidence 0.5–0.75, treat as first guesses
+
+[song 1]
+  n:           1
+  title:       Fastlove, Pt. 1
+  artist:      George Michael
+  album:       Older
+  duration:    5:24.7
+  segments:    flowing
+  confidence:  0.7
+  borrowed:    no
+  why:         slow 104 bpm groove; long, rounded, unhurried
+  spotify_uri: spotify:track:6SaeXxdt0Id6ZzmX0ZGTQK
+
+[song 2]
+  n:           2
+  title:       Bloom
+  artist:      Troye Sivan
+  album:       Bloom
+  duration:    3:42.1
+  segments:    flowing
+  confidence:  0.65
+  borrowed:    no
+  why:         steady 121 bpm, warm, lifts the pulse
+  spotify_uri: spotify:track:0oTyoTKEKMdF3rXcOLyEfN
+
+[song 3]
+  n:           3
+  title:       Treat Me Like A Slut
+  artist:      Kim Petras
+  album:       Slut Pop
+  duration:    1:58.2
+  segments:    staccato
+  confidence:  0.7
+  borrowed:    no
+  why:         punchy 130 bpm, hard on the beat
+  spotify_uri: spotify:track:0dlP9SnqQa5k1A9mReybFb
+
+[song 4]
+  n:           4
+  title:       Throat Goat
+  artist:      Kim Petras
+  album:       Slut Pop
+  duration:    2:20
+  segments:    staccato
+  confidence:  0.65
+  borrowed:    no
+  why:         same pulse, brighter, playful hits
+  spotify_uri: spotify:track:2eKFa10K8Hu1VCTLm3DUkO
+
+[song 5]
+  n:           5
+  title:       Boys At The Gym
+  artist:      Nieri
+  album:       Boys At The Gym
+  duration:    2:58.4
+  segments:    staccato
+  confidence:  0.6
+  borrowed:    no
+  why:         driving four-to-the-floor, energy 0.86
+  spotify_uri: spotify:track:0HpC4dICzRoHutZyUaK6Gm
+
+[song 6]
+  n:           6
+  title:       Hella Horny
+  artist:      Cazwell, Manila Luzon, Craig C
+  album:       Hella Horny
+  duration:    3:16
+  segments:    chaos
+  confidence:  0.65
+  borrowed:    no
+  why:         energy 0.96, house drive, lets go
+  spotify_uri: spotify:track:52T2VXu64prTAXDdbUswg0
+
+[song 7]
+  n:           7
+  title:       Fuck the Pain Away
+  artist:      Peaches
+  album:       The Teaches of Peaches
+  duration:    4:10.7
+  segments:    chaos
+  confidence:  0.75
+  borrowed:    no
+  why:         the peak: 0.94 energy, raw, relentless
+  spotify_uri: spotify:track:0NWWDumjD2TCrR6iV6ZFgR
+
+[song 8]
+  n:           8
+  title:       Shut up (and Sleep with Me)
+  artist:      Sin With Sebastian
+  album:       Fuck You (I Am in Love)
+  duration:    3:39.3
+  segments:    lyrical
+  confidence:  0.6
+  borrowed:    no
+  why:         light, bright eurodance float after the peak
+  spotify_uri: spotify:track:7hrTKa1ox63BK92heUKt5f
+
+[song 9]
+  n:           9
+  title:       Gay Sex
+  artist:      be steadwell
+  album:       Queer Love Songs
+  duration:    4:15.1
+  segments:    stillness
+  confidence:  0.7
+  borrowed:    no
+  why:         84 bpm, acoustic, tender landing
+  spotify_uri: spotify:track:0NYVnVQ8iUO7hqx8Rr8X2R
+
