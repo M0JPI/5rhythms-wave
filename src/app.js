@@ -226,6 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
+const APP_VERSION = "11.0";   // the spec's version number: the phone app, the spec and the Windows app share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -927,7 +928,7 @@ function menuSheet(){
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
     <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Marks are never kept: they last only while the app is open.</p>
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
-    <p class="credits">${esc(SOURCES_LINE)} Web version 1.3${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, from the Windows app v10.4.</p>
+    <p class="credits">${esc(SOURCES_LINE)} Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec; the Windows app is v10.4.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
     <button class="btn" id="mReload">Reset the app ↻</button>`);
 }
