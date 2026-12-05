@@ -4870,7 +4870,10 @@ async function copy(text, ta){
 function layout(){
   const st = $("stage"), W = st.clientWidth, H = st.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
   const cv = $("cv"); cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-  const R = Math.max(80, Math.min(W/2/1.26, H/2/1.24));
+  // the smallest size keeps the wheel big and crops its outer bands: across the full width in portrait (top and
+  // bottom cut off), down the full height side by side (left and right cut off)
+  const crop = S.wheel === 2, land = document.body.classList.contains("land");
+  const R = crop ? Math.max(60, (land ? H : W)/2/1.10) : Math.max(80, Math.min(W/2/1.26, H/2/1.24));
   const changed = !G.R || Math.abs(G.R - R) > 0.5 || G.dpr !== dpr;
   G = Object.assign(G, {W, H, dpr, cx:W/2, cy:H/2, ctx:cv.getContext("2d")});
   if (changed){ G.R = R; G.wheel = {lit:buildWheel("lit"), dim:buildWheel("dim")}; G.egg = buildEgg(); P.ready = false; }
