@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.33";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.34";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1177,6 +1177,12 @@ function goFull(){
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) S.focus = false; applyFs(); });
 let rz = 0;
 function onResize(){ clearTimeout(rz); rz = setTimeout(() => { sizeStage(); layout(); refreshUI("panel"); }, 150); }
+// Zoomed in on the sensations of the rhythm now showing: when something moves the wave to another rhythm (a step
+// back or on, the next song, a song chosen in the list, start again, or a mark 1–5), the zoom moves to the new
+// rhythm's sensations with it. A zoom on some other rhythm stays where it is.
+const follow = fn => (...a) => { const was = Z && Z.i === KEYS.indexOf(currentKey()[0]); const r = fn(...a);
+  if (was){ const i = KEYS.indexOf(currentKey()[0]); if (i >= 0 && i !== Z.i) Z = makeZoom(i); } return r; };
+mark = follow(mark); startSong = follow(startSong);
 function init(){
   if (/[?&]b=\d/.test(location.search)) try { history.replaceState(null, "", location.pathname); } catch(e){}
   loadPlans();
@@ -1190,10 +1196,6 @@ function init(){
   $("albumsBtn").onclick = albumsSheet;
   $("plansBtn").onclick = plansSheet; $("menuBtn").onclick = menuSheet; $("songsBtn").onclick = () => { try { localStorage.setItem("5rw:songsUsed", "1"); } catch (e) {} $("songsBtn").classList.add("used"); songsSheet(); };
   try { if (localStorage.getItem("5rw:songsUsed")) $("songsBtn").classList.add("used"); } catch (e) {}
-  // Zoomed in on the sensations of the rhythm now showing: when a button moves the wave to another rhythm (a step
-  // back or on, the next song, start again), the zoom moves to the new rhythm's sensations with it
-  const follow = fn => (...a) => { const was = Z && Z.i === KEYS.indexOf(currentKey()[0]); fn(...a);
-    if (was){ const i = KEYS.indexOf(currentKey()[0]); if (i >= 0 && i !== Z.i) Z = makeZoom(i); } };
   $("play").onclick = () => play(); $("prev").onclick = follow(() => skip(-1)); $("next").onclick = follow(() => skip(1));
   $("stage").addEventListener("click", stageTap);
   $("fsExit").onclick = () => { S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); };
