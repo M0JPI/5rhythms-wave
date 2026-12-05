@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.5";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.6";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -443,19 +443,20 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // back blank: the wheel, the map and the button symbols are drawn once and kept, so draw them all again.
 // The version check (installed copy only, on its https site): version.json beside the page names the newest
 // build; when it differs from this page's, a bar offers Update. Checked at start, on coming back to the app,
-// and every 30 minutes while open; offline it says nothing.
-let verShown = false;
+// and every 30 minutes while open; offline it says nothing. Dismissed with ✕, it stays away for that build only
+// and comes back when a still newer one is out.
+let verShown = false, verDismissed = null;   // the newest build the bar was dismissed for
 async function checkVersion(){
   if (!window.APP_BUILD || location.protocol !== "https:" || verShown || !navigator.onLine) return;
   try { const r = await fetch("version.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) return;
-    const v = (await r.json()).build; if (v && v !== window.APP_BUILD) showUpdate(); } catch(e){}
+    const v = (await r.json()).build; if (v && v !== window.APP_BUILD && v !== verDismissed) showUpdate(v); } catch(e){}
 }
-function showUpdate(){
+function showUpdate(newest){
   verShown = true; const bar = document.createElement("div"); bar.id = "updBar";
   bar.innerHTML = `<span>A new version of the app is ready.</span><button id="updGo">Update ↻</button><button id="updLater" aria-label="Later">✕</button>`;
   document.body.appendChild(bar);
   $("updGo").onclick = reloadApp;
-  $("updLater").onclick = () => bar.remove();
+  $("updLater").onclick = () => { verDismissed = newest; verShown = false; bar.remove(); };   // comes back for a newer build
 }
 // Reload the app: fetch the newest version first (its service worker too), then reload into it
 async function reloadApp(){
