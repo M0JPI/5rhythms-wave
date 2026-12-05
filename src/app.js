@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.32";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.33";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1190,10 +1190,14 @@ function init(){
   $("albumsBtn").onclick = albumsSheet;
   $("plansBtn").onclick = plansSheet; $("menuBtn").onclick = menuSheet; $("songsBtn").onclick = () => { try { localStorage.setItem("5rw:songsUsed", "1"); } catch (e) {} $("songsBtn").classList.add("used"); songsSheet(); };
   try { if (localStorage.getItem("5rw:songsUsed")) $("songsBtn").classList.add("used"); } catch (e) {}
-  $("play").onclick = () => play(); $("prev").onclick = () => skip(-1); $("next").onclick = () => skip(1);
+  // Zoomed in on the sensations of the rhythm now showing: when a button moves the wave to another rhythm (a step
+  // back or on, the next song, start again), the zoom moves to the new rhythm's sensations with it
+  const follow = fn => (...a) => { const was = Z && Z.i === KEYS.indexOf(currentKey()[0]); fn(...a);
+    if (was){ const i = KEYS.indexOf(currentKey()[0]); if (i >= 0 && i !== Z.i) Z = makeZoom(i); } };
+  $("play").onclick = () => play(); $("prev").onclick = follow(() => skip(-1)); $("next").onclick = follow(() => skip(1));
   $("stage").addEventListener("click", stageTap);
   $("fsExit").onclick = () => { S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); };
-  $("restart").onclick = restart; $("undo").onclick = unmark; $("zero").onclick = clearMarks; $("songNext").onclick = () => jumpSong(1);
+  $("restart").onclick = follow(restart); $("undo").onclick = unmark; $("zero").onclick = clearMarks; $("songNext").onclick = follow(() => jumpSong(1));
   $("sheet").addEventListener("click", e => {
     if (e.target.id === "sheet" || e.target.id === "sheetClose") return closeSheet();
     const pl = e.target.closest("[data-plan]"); if (pl) return choosePlan(pl.dataset.plan);

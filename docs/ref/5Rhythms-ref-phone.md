@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.32 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.33 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -17,7 +17,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **Portrait** on a phone: the header, the wheel, the map, the five rhythm buttons, the controls, the footer and the panel, top to bottom.
 - **Side by side** when the screen is wider than tall (at least 560 px; a phone in landscape, a tablet or a Chromebook): the wheel on the left, the rest on the right.
 - **Wheel sizes:** a tap on the inner wheel steps it large, medium, small, so more of the panel shows. Small keeps the wheel big and crops its outer bands: across the full width in portrait; side by side, a narrow strip with the wheel a little taller than the screen, its width worked out from the wheel's size so its edges sit just outside "Childhood" (Staccato) and "Death" (Stillness), whatever the screen (`stripHalf`, v11.0.4; at most half the width).
-- **Taps on the wheel** (v11.0.12): on the inner wheel (the centre, the rhythm, the part and the feeling) a tap steps the wheel size as above; on a sector's sensations or shadow band it zooms in, so that sector's outer bands fill the wheel's area, drawn sharp at that size, with the map and controls running on (the particles rest while zoomed; the hub, Breathe and what the rhythm asks, stays in its place at the centre of the zoomed wheel, v11.0.13); any tap goes back. The life stages and roles rings are neutral: taps there do nothing.
+- **Taps on the wheel** (v11.0.12): on the inner wheel (the centre, the rhythm, the part and the feeling) a tap steps the wheel size as above; on a sector's sensations or shadow band it zooms in, so that sector's outer bands fill the wheel's area, drawn sharp at that size, with the map and controls running on (the particles rest while zoomed; the hub, Breathe and what the rhythm asks, stays in its place at the centre of the zoomed wheel, v11.0.13); any tap goes back. **Zoomed in on the rhythm now showing** (v11.0.33), ◀, ▶▏, ♪⏭ and ⟲ that move the wave to another rhythm move the zoom to that rhythm's sensations; a zoom on another rhythm stays where it is. The life stages and roles rings are neutral: taps there do nothing.
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
