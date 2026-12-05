@@ -111,6 +111,7 @@ body.fs #hdr{display:none}
 .srow em{color:var(--faint);font-size:12px}
 .segbar{display:flex;width:100%;height:5px;border-radius:3px;overflow:hidden}
 .segbar i{display:block;height:100%}
+.btn.spbig{background:#1db95433;color:#7ee0a0;text-decoration:none;margin:2px 0 4px}
 .sp{display:flex;align-items:center;justify-content:center;width:44px;border-radius:10px;background:#1db95433;color:#7ee0a0;text-decoration:none;font-size:19px}
 .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#3a2647;margin:10px 6px 0 0}
 .btn.warn{background:#4a1f2c}
@@ -2863,6 +2864,8 @@ name:             Endless Wave Vol. 1: No Voice-over
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Endless Wave Vol. 1: No Voice-over
 home_album:       Endless Wave Vol. 1
+spotify_album_url: https://open.spotify.com/album/6j3gIdeMnGz2XVWF83N6sD
+spotify_album_start: 7
 total_seconds:    1713.7
 gaps:
   - The second wave of Vol. 1 in album order, the same music without the voice-over; Vol. 1 holds two whole waves, counted as two albums
@@ -2958,6 +2961,8 @@ name:             Endless Wave Vol. 1: Voice-over
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Endless Wave Vol. 1: Voice-over
 home_album:       Endless Wave Vol. 1
+spotify_album_url: https://open.spotify.com/album/6j3gIdeMnGz2XVWF83N6sD
+spotify_album_start: 1
 total_seconds:    1889.6
 gaps:
   - The first wave of Vol. 1 in album order, with Roth's voice-over; Vol. 1 holds two whole waves, counted as two albums
@@ -3053,6 +3058,8 @@ name:             Endless Wave Vol. 2: High Energy
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Endless Wave Vol. 2: High Energy
 home_album:       Endless Wave Vol. 2
+spotify_album_url: https://open.spotify.com/album/44vL80bmCym6dwHeR3VZ31
+spotify_album_start: 1
 total_seconds:    1667.6
 gaps:
   - The first wave of Vol. 2 in album order; Vol. 2 holds two whole waves, counted as two albums
@@ -3133,6 +3140,8 @@ name:             Endless Wave Vol. 2: Serene
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Endless Wave Vol. 2: Serene
 home_album:       Endless Wave Vol. 2
+spotify_album_url: https://open.spotify.com/album/44vL80bmCym6dwHeR3VZ31
+spotify_album_start: 6
 total_seconds:    1695.4
 gaps:
   - The second wave of Vol. 2 in album order; Vol. 2 holds two whole waves, counted as two albums
@@ -3213,6 +3222,8 @@ name:             Endless Wave Vol. 3
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Endless Wave Vol. 3
 home_album:       Endless Wave, Vol. 3
+spotify_album_url: https://open.spotify.com/album/4boVMqpzwEOQXXKhxwm0Pz
+spotify_album_start: 1
 total_seconds:    3590.9
 gaps:
   - One long wave of ten-minute tracks in album order; the Warmup comes first and is placed in Flowing at confidence 0.5; every other track is named by its rhythm
@@ -3306,6 +3317,8 @@ name:             Initiation
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Initiation
 home_album:       Initiation
+spotify_album_url: https://open.spotify.com/album/1yiR7oVpxoKm31eHYjvaK9
+spotify_album_start: 1
 total_seconds:    1494.7
 gaps:
   - Roth's own wave in album order: Flowing, Staccato, Chaos, Lyrical, Stillness, each track named by its rhythm
@@ -3387,6 +3400,8 @@ name:             Transitions
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Transitions
 home_album:       Transitions
+spotify_album_url: https://open.spotify.com/album/6h4Eb3jup8MIBhuEcYnJok
+spotify_album_start: 1
 total_seconds:    4695.6
 gaps:
   - Avital Califa's full wave in album order, two tracks for Flowing, two for Staccato and two for Lyrical; each is named by its rhythm
@@ -3520,6 +3535,8 @@ name:             Tribe: Tsunami
 created_by:       Claude.ai
 spotify_playlist: 5R · Album: Tribe: Tsunami
 home_album:       Tribe
+spotify_album_url: https://open.spotify.com/album/7nlBxpyGXzlBV34OyEjp8K
+spotify_album_start: 1
 total_seconds:    1636.6
 gaps:
   - The five Tsunami tracks that open Tribe, in album order, each named by its rhythm
@@ -4364,7 +4381,7 @@ function choosePlan(id){
   S.plan[m] = id || null; S.mode = m;
   const t = S.t[m]; t.base = 0; t.startedAt = now(); t.running = false; t.offset = 0; t.offSong = -1; t.marks = [];
   save(); closeSheet(); buildMap(true); refreshUI(true);
-  toast(p ? `${p.name}: tap ▶ when its first song starts` : "The clock: tap ▶ to start");
+  toast(p ? `${p.name}: ${spotifyLink(p) ? "open it in Spotify (♪≡), " : ""}tap ▶ when its first song starts` : "The clock: tap ▶ to start");
 }
 let wl = null;
 async function wakeLock(on){
@@ -4747,6 +4764,13 @@ const panelObs = new MutationObserver(() => {
 
 // ------------------------------------------------------------------ sheets: plans, songs, menu, export
 let sheetKind = "";
+// "Open in Spotify": an album wave opens its album, any other plan its first song (Spotify's app opens the link)
+function spotifyLink(p){
+  if (!p) return null;
+  if (p.spotify_album_url) return {url:p.spotify_album_url, what:"the album", start:+(p.spotify_album_start || 1)};
+  const s = p.songs.find(s => s.url); return s ? {url:s.url, what:"its first song", start:1} : null;
+}
+const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
 function openSheet(html, foot = "", kind = ""){ sheetKind = kind; $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
@@ -4758,26 +4782,27 @@ function albumsSheet(){
   const rank = p => { const i = ALBUM_ORDER.indexOf(p.name); return i < 0 ? 99 : i; };
   list.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   const who = p => /Roth/.test(p.songs[0].artist) ? "Gabrielle Roth" : p.songs[0].artist;
-  const row = p => `<button class="row${p.id === cur ? " on" : ""}" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
-    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min</span>
+  const row = p => { const st = +(p.spotify_album_start || 1);
+    return `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
+    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${st > 1 ? ` · from track ${st} of the album` : ""}</span>
     <span class="segbar">${p.songs.map(s => s.segments.map(([st,k], j) => { const en = j+1 < s.segments.length ? s.segments[j+1][0] : s.duration;
-      return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")).join("")}</span></button>`;
+      return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")).join("")}</span></button>${spA(p)}</div>`; };
   const groups = [...new Set(list.map(who))];
-  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one, start its first song in Spotify and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album.</p>
+  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one, start its first song in Spotify and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album. ↗ opens the album in Spotify.</p>
     ${groups.map(g => `<h3>${esc(g)}</h3>${list.filter(p => who(p) === g).map(row).join("")}`).join("")}`, loveFoot(), "albums");
 }
 function closeSheet(){ $("sheet").hidden = true; }
 function plansSheet(){
   const list = Object.values(PLANS).filter(p => !p.album), cur = S.plan[S.mode];
-  const row = p => `<button class="row${p.id === cur ? " on" : ""}" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
-    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span></button>`;
+  const row = p => `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
+    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span></button>${spA(p)}</div>`;
   const by = sh => list.filter(p => p.shape === sh).sort((a,b) => a.name.localeCompare(b.name));
   const dance = list.filter(p => !p.shape && !p.album).sort((a,b) => a.name.localeCompare(b.name));
   const none = S.mode === "dance" ? "No plan (tap 1–5 to choose)" : "The clock (no plan)";
   const order = S.mode === "massage" ? [["Massage plans", by("massage")], ["Lovemaking plans", by("lovemaking")], ["Dance plans", dance]]
     : S.mode === "lovemaking" ? [["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")], ["Dance plans", dance]]
     : [["Dance plans", dance], ["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")]];
-  openSheet(`<h2>Choose a plan</h2><p class="d">A plan's first song and the ▶ button start together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on.</p>
+  openSheet(`<h2>Choose a plan</h2><p class="d">A plan's first song and the ▶ button start together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on. ↗ opens its first song in Spotify.</p>
     <button class="row${!cur ? " on" : ""}" data-plan=""><b>${none}</b></button>
     ${order.map(([h, ps]) => ps.length ? `<h3>${h}</h3>${ps.map(row).join("")}` : "").join("")}
     <h3>From your phone</h3><label class="row file"><b>Load a .wave.txt…</b><span>It stays on this phone until you remove it</span>
@@ -4788,7 +4813,10 @@ function songsSheet(){
   const i0 = songAt(p, Math.min(clockTime(), p.total - 0.01));
   const bar = s => `<span class="segbar">${s.segments.map(([st,k], j) => { const en = j+1 < s.segments.length ? s.segments[j+1][0] : s.duration;
     return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")}</span>`;
-  openSheet(`<h2>${esc(p.name)}</h2><p class="d">Tap a song when it starts playing, to put the wave there. ↗ opens it in Spotify.</p>
+  const l = spotifyLink(p);
+  openSheet(`<h2>${esc(p.name)}</h2>${l ? `<a class="btn spbig" href="${esc(l.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>
+    <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
+    <p class="d">Tap a song when it starts playing, to put the wave there. ↗ opens it in Spotify.</p>
     ${p.songs.map((s, i) => `<div class="song${i === i0 ? " on" : ""}"><button class="srow" data-song="${i}"><b>${i+1}. ${esc(s.title)}</b>
       <span>${esc(s.artist)} · ${fmtClock(s.duration)} · ${esc(s.segments.map(([t,k]) => (t ? fmtClock(t) + " " : "") + BY[k].name).join(", "))}</span>${bar(s)}
       ${s.why ? `<em>${esc(s.why)}</em>` : ""}</button>${s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a>` : ""}</div>`).join("")}
