@@ -5,6 +5,7 @@
 kind:             wave_plan
 version:          1
 name:             Encounter 30
+shape:            lovemaking
 created_by:       Claude.ai
 spotify_playlist: Private · Encounter 30
 spotify_playlist_url: https://open.spotify.com/playlist/2B3yWY4DisdmLeN2WP1fy5
