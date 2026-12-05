@@ -4596,10 +4596,12 @@ function drawMap(frac){
 // ------------------------------------------------------------------ the frame
 const act = Object.fromEntries(KEYS.map(k => [k, k === "flowing" ? 1 : 0]));
 let lit = {flowing:1}, shownKey = null, prevKey = null, keyAt = 0, eggA = 0, lastT = 0, beatAt = 0;
+let fitAt = 0;
 function frame(ts){
   requestAnimationFrame(frame);
   if (!G.wheel) return;
   const t = ts/1000, dt = clamp(t - lastT, 0, 0.05); lastT = t;
+  if (t - fitAt > 1){ fitAt = t; const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1) layout(); }
   const [key] = currentKey();
   if (S.mode === "dance" && !curPlan()){ const tt = T(), c = clockTime();
     if (tt.running && tt.lastClk != null && c > tt.lastClk) tt.spent[key] = (tt.spent[key] || 0) + (c - tt.lastClk);
@@ -4918,6 +4920,13 @@ function init(){
   });
   panelObs.observe($("panel"), {childList:true});
   window.addEventListener("resize", onResize);
+  // the wheel always fits its area: if the area changes size after drawing (a toolbar, the phone's text size,
+  // the panel's text settling), draw the wheel again for the size it is now
+  let fitT = 0;
+  const refit = () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => {
+    const st = $("stage"); if (Math.abs(st.clientWidth - G.W) > 1 || Math.abs(st.clientHeight - G.H) > 1) layout(); }); };
+  if ("ResizeObserver" in window){ new ResizeObserver(refit).observe($("stage")); new ResizeObserver(() => { sizeStage(); refit(); }).observe($("app")); }
+  document.fonts?.ready?.then(() => { sizeStage(); layout(); });
   sizeStage(); layout(); refreshUI("panel");
   setInterval(() => { save(); const t = T(), p = curPlan();
     if (t.running && p && S.mode === "dance" && clockTime() >= p.total){ t.base = p.total; t.running = false; wakeLock(false); refreshUI(true); } }, 1000);
