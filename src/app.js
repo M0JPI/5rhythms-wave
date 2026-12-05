@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.35";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.36";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -377,17 +377,31 @@ function unmark(){
 let clearArmed = 0;
 function clearMarks(){
   if (now() - clearArmed > 3000){ clearArmed = now(); toast(S.mode === "dance" ? "Tap 0 again to clear this song's marks" : "Tap 0 again to clear this session's marks"); return; }
+  clearNow();
+}
+function clearNow(){          // the marks on this song (the dance) or in this session, gone: 0 pressed twice, or ⌫ held
   clearArmed = 0; const p = curPlan(), t = T();
   if (S.mode === "dance"){ if (p){ const s = p.songs[songAt(p, Math.min(clockTime(), p.total - 0.01))]; delete MARKS[trackKey(s)]; } }
   else t.marks = [];
   toast("Marks cleared"); save(); refreshUI(true);
+}
+// Open Spotify (the button where 0 was): the album or plan chosen, else Roth's Initiation
+function openSpotify(){
+  const p = curPlan(), l = spotifyLink(p) || spotifyLink(PLANS["bundled:Album Initiation.wave.txt"]);
+  if (!l){ toast("No Spotify link for this plan"); return; }
+  toast(spotifyLink(p) ? `Opening ${l.what === "the album" ? "the album" : "the plan"} in Spotify` : "Opening Roth's Initiation in Spotify");
+  window.open(l.url, "_blank", "noopener");
 }
 function restart(){
   const t = T(); setClock(0); t.offset = 0; t.offSong = -1; t.spent = {}; t.lastClk = null; if (S.mode !== "dance") t.marks = [];
   toast(S.mode === "dance" ? (curPlan() ? "Back to the first song" : "A new free wave") : "The session starts again"); save(); refreshUI(true);
 }
 function jumpSong(d){            // the music moved: the next (or previous) song begins now
-  const p = curPlan(), t = T(); if (!p) return;
+  const p = curPlan(), t = T();
+  if (!p){                         // the free wave has no songs: next and back step the rhythm, as pressing 1–5 does
+    const i = KEYS.indexOf(currentKey()[0]), j = clamp(i + d, 0, KEYS.length - 1);
+    if (j === i){ toast(d > 0 ? "Stillness is the last rhythm" : "Flowing is the first rhythm"); return; }
+    mark(KEYS[j]); return; }
   const el = Math.min(clockTime(), p.total - 0.01), i = songAt(p, el), s = p.songs[i];
   let j = i + d;
   if (d < 0 && el - s.start > 5) j = i;
@@ -400,8 +414,8 @@ function skip(d){                // massage step or lovemaking rhythm (v10.3)
   if (S.mode === "dance") return jumpSong(d);
   const t = T(), L = length(), el = sessTime(), f = el/L, b = sessionBounds();
   let target;
-  if (d > 0){ const nx = b.filter(x => x > f + 1e-6); if (!nx.length) return; target = nx[0]; }
-  else { const pv = b.filter(x => x < f - 5/L); if (!pv.length && f <= 1e-6) return; target = pv.length ? pv[pv.length-1] : 0; }
+  if (d > 0){ const nx = b.filter(x => x > f + 1e-6); if (!nx.length){ toast("That is the last step"); return; } target = nx[0]; }
+  else { const pv = b.filter(x => x < f - 5/L); if (!pv.length && f <= 1e-6){ toast("That is the first step"); return; } target = pv.length ? pv[pv.length-1] : 0; }
   const nw = target * L;
   if (curPlan()){ const i = musicSong(); if (t.offSong !== i){ t.offset = 0; t.offSong = i; } t.offset += nw - el; }
   else setClock(nw);
@@ -1113,8 +1127,8 @@ function menuSheet(){
     <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a plan's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
-    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Marks are never kept: they last only while the app is open.</p>
-    <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
+    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no plan, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the plan or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
+    <p class="d">With a keyboard: 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching. Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec. The code and the spec are on <a href="https://github.com/M0JPI/5rhythms-wave" target="_blank" rel="noopener">GitHub ↗</a>.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
     <button class="btn" id="mReload">Reset the app ↻</button>`, "", "", true);
@@ -1199,7 +1213,12 @@ function init(){
   $("play").onclick = () => play(); $("prev").onclick = follow(() => skip(-1)); $("next").onclick = follow(() => skip(1));
   $("stage").addEventListener("click", stageTap);
   $("fsExit").onclick = () => { S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); };
-  $("restart").onclick = follow(restart); $("undo").onclick = unmark; $("zero").onclick = clearMarks; $("songNext").onclick = follow(() => jumpSong(1));
+  $("restart").onclick = follow(restart); $("zero").onclick = openSpotify;
+  { let hold = 0, held = false; const u = $("undo");        // ⌫ removes the mark now; held, it clears them all
+    u.addEventListener("pointerdown", () => { held = false; clearTimeout(hold); hold = setTimeout(() => { held = true; try { navigator.vibrate?.(25); } catch(e){} clearNow(); }, 600); });
+    for (const ev of ["pointerup", "pointerleave", "pointercancel"]) u.addEventListener(ev, () => clearTimeout(hold));
+    u.addEventListener("contextmenu", e => e.preventDefault());
+    u.onclick = () => { if (held){ held = false; return; } unmark(); }; } $("songNext").onclick = follow(() => jumpSong(1));
   $("sheet").addEventListener("click", e => {
     if (e.target.id === "sheet" || e.target.id === "sheetClose") return closeSheet();
     const pl = e.target.closest("[data-plan]"); if (pl) return choosePlan(pl.dataset.plan);

@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.35 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.36 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -517,5 +517,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.33 | Web app: zoomed in on the sensations of the rhythm showing, ◀, ▶▏, ♪⏭ and ⟲ move the zoom to the new rhythm's sensations |
 | v11.0.34 | Web app: the zoom also follows the rhythm when a song is chosen in the song list and when a rhythm is marked 1–5 |
 | v11.0.35 | Web app: the back button is ▏◀, matching ▶▏ (the bar on next was there to tell it from play) |
+| v11.0.36 | Web app: the 0 button becomes Spotify ↗ (the plan or album chosen, else Roth's Initiation); ⌫ held clears the marks (0 twice on a keyboard still does); ▏◀ and ▶▏ always do something (with no plan they step the rhythm; at the first or last step a pop-up says so) |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.
