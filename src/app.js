@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.28";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.29";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1056,7 +1056,7 @@ const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class=
 function openSheet(html, foot = "", kind = "", top = false){ sheetKind = kind; $("sheet").classList.toggle("top", top); $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
-    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the plan playing. A lovemaking plan has it on already.</small></span></label>`;
+    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the plan playing: toggle on and off here.</small></span></label>`;
 }
 const ALBUM_ORDER = ["Initiation","Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Tribe: Tsunami","Transitions"];
 function albumsSheet(){
