@@ -1,4 +1,4 @@
-<p align="center"><img src="icon-192.png" width="120" alt="Chaos's spiral on a plum disc"></p>
+<p align="center"><img src="static/icon-192.png" width="120" alt="Chaos's spiral on a plum disc"></p>
 
 # 🌈 5Rhythms Wave 🧚‍♂️🕺💃🏳️‍⚧️
 
