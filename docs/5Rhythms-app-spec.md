@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.1 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.2 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -484,5 +484,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v10.5–v10.6.8 | The phone web app 1.0, then 1.1: the free-wave map, wheel sizes, landscape and wide screens, full screen hides the top buttons ("Display and the A page": on the phone); the Windows app unchanged; web 1.2: an Albums button (Roth's whole waves and Transitions) replaces the Lovemaking tab, and a Lovemaking mode checkbox at the foot of Albums and Plans; web 1.2.1–1.2.3: the Albums and Plans buttons show when active; massage and lovemaking begin at the start when entered; ☰ sets the free wave's length; web 1.2.4: an installable copy (manifest, offline, the desktop icon); web 1.2.5: the welcome, and the app on GitHub Pages; web 1.2.6–1.2.8: "Welcome, Faerie"; the wheel always fits; redrawn after Android drops the canvases; web 1.3 (v10.6): Open in Spotify on albums, plans and the song list; v10.6.5: web 1.3.5–1.3.10, Reset the app replaces Reload, the ♪≡ gold border, the lime Chaos icon on the buttons, the Spotify labels inside the help, GitHub Actions builds, tests and deploys the phone app, Ancestors wave 30's playlist; Encounter 30 on the public site; v10.6.6: web 1.3.11, the free wave defaults to 30 minutes; v10.6.7: web 1.3.12, the smallest wheel side by side taller and thinner; v10.6.8: web 1.3.13, marks are never saved (export removed); doc only: no "5R · " in a new plan's `spotify_playlist` |
 | v11.0 | One numbering: the phone app takes the spec's version (11.0; it was web 1.3.13) and shows it in ☰; the Windows app stays v10.4 until it next changes. Doc: "Editing this doc": numbers |
 | v11.0.1 | Doc: one spec for both apps: the core says what each does, the phone app's detail moves to a new `ref/5Rhythms-ref-phone.md`, a phone app change procedure; a public copy in the repository's `docs/` (`build/public_docs.py`); the three Windows ref docs go back in the library |
+| v11.0.2 | Phone: Settings (☰), its Reset panel and the welcome open from the top of the screen; the other sheets stay at the bottom |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.

@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.1";   // the spec's version number: the phone app, the spec and the Windows app share one numbering
+const APP_VERSION = "11.0.2";   // the spec's version number: the phone app, the spec and the Windows app share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -473,7 +473,7 @@ function resetApp(){
   openSheet(`<h2>Reset the app?</h2>
     <p class="d">This clears your saved settings and your place in the wave on this device, then loads the newest version of the app.</p>
     <button class="btn" id="rsGo">Reset it ↻</button>
-    <button class="btn" id="rsNo">Keep everything</button>`);
+    <button class="btn" id="rsNo">Keep everything</button>`, "", "", true);
   $("rsGo").onclick = doReset; $("rsNo").onclick = closeSheet;
 }
 async function doReset(){
@@ -866,7 +866,7 @@ function spotifyLink(p){
 const spChip = (list, words) => { const p = list.find(q => spotifyLink(q));
   return `<a class="spinl"${p ? ` href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify"` : ""}>↗ ${esc(words)}</a>`; };
 const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
-function openSheet(html, foot = "", kind = ""){ sheetKind = kind; $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
+function openSheet(html, foot = "", kind = "", top = false){ sheetKind = kind; $("sheet").classList.toggle("top", top); $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
     <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking: the egg and sperm, Roth's lovemaking panel, on the plan playing. A lovemaking plan turns it on, any other plan or album opens in the dance: tick this after choosing it.</small></span></label>`;
@@ -930,7 +930,7 @@ function menuSheet(){
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">${esc(SOURCES_LINE)} Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec; the Windows app is v10.4.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
-    <button class="btn" id="mReload">Reset the app ↻</button>`);
+    <button class="btn" id="mReload">Reset the app ↻</button>`, "", "", true);
 }
 async function copy(text, ta){
   try { await navigator.clipboard.writeText(text); toast("Copied"); }
@@ -1053,6 +1053,6 @@ function welcomeSheet(){       // shown once, the first time the app opens on a 
     <p class="d">Tap the wheel to make it smaller or bigger. ☰ has the breath cue, the lengths and full screen.</p>
     <h3>Held with care</h3>
     <p class="d">Everything here is an invitation, never an instruction. Touch only with a clear yes, and every yes can change its mind. Nothing you do here leaves your phone.</p>
-    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>`);
+    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>`, "", "", true);
 }
 window.addEventListener("DOMContentLoaded", init);
