@@ -8,7 +8,7 @@ Version 11.0.6 · 5 December 2026 (the version this doc last changed in). Part o
 
 The 5Rhythms Wave phone app is a web app (a PWA) for Android and iPhone browsers, tablets and Chromebooks: https://m0jpi.github.io/5rhythms-wave/, from John's public repository `M0JPI/5rhythms-wave` (its README welcomes the Radical Faeries). Chrome offers **Install app**, and it then runs in its own window with the Windows app's icon (Chaos's spiral on the plum disc).
 
-A browser can't hear Spotify, so it runs on **plan and clock, taps**: you start a plan's first song in Spotify and tap ▶ together, and the wave runs on a clock; when Spotify moves to the next song early or late, ♪⏭ or a tap on the song in the song list puts the wave back with the music. Nothing is measured or listened to. The wheel, map, starburst, sperm and egg, breath cue and panels are the Windows app's, drawn in canvas (the role icons left out).
+A browser can't hear Spotify, so it runs on **plan and clock, taps**: you start a plan's first song in Spotify and tap ▶ together, and the wave runs on a clock; when Spotify moves to the next song early or late, ♪⏭ or a tap on the song in the song list puts the wave back with the music. Nothing is measured or listened to. The wheel, map, starburst, sperm and egg, breath cue and panels are the Windows app's, drawn in canvas, with the five role icons beside each practice word (v11.0.10: the dancer's footprints, the singer's notes, the poet's nib and writing, the actor's two masks, the healer's hands, drawn as on the Windows wheel).
 
 A web app can't play Spotify itself: Spotify's own player for web pages needs a registered developer app, Premium, and at most five users (Dec 2026). So each album, plan and song has **Open in Spotify** links instead.
 
@@ -45,7 +45,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 ## ☰ (settings)
 
-Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.9 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.10 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
 The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 

@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.9";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.10";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -524,6 +524,102 @@ function ringColour(rh, ring){
   if (rh.key === "chaos" && CHAOS_RINGS[ring]){ const [g, t] = CHAOS_RINGS[ring]; return tint(g ? CHAOS_GREEN : rh.colour, t); }
   return ring === "core" ? rh.colour : tint(rh.colour, TINT[ring]);
 }
+
+// The role icons (Maps to Ecstasy), from the Windows wheel's drawings: dancer's footprints, singer's notes, poet's nib
+// and line of writing, actor's two masks, healer's open hands. Shapes are in units of the oval's half-height, y down.
+const ROLE_ASPECT = 1.5;
+function rEll(cx, cy, rx, ry, rot = 0, a0 = 0, a1 = 2*Math.PI, n = 36){
+  const cr = Math.cos(rot), sr = Math.sin(rot), out = [];
+  for (let k = 0; k <= n; k++){ const t = a0 + (a1-a0)*k/n, x = rx*Math.cos(t), y = ry*Math.sin(t); out.push([cx + x*cr - y*sr, cy + x*sr + y*cr]); }
+  return out;
+}
+function rRot(pts, cx, cy, deg){ const a = rad(deg), ca = Math.cos(a), sa = Math.sin(a);
+  return pts.map(([x,y]) => [cx + (x-cx)*ca - (y-cy)*sa, cy + (x-cx)*sa + (y-cy)*ca]); }
+function rSole(cx, cy, side, tilt){
+  const pts = [], n = 48;
+  for (let k = 0; k < n; k++){ const t = 2*Math.PI*k/n, y = -Math.cos(t), out = Math.sin(t) > 0;
+    let prof = 0.30*Math.exp(-(((y+0.45)/0.45)**2)) + 0.20*Math.exp(-(((y-0.62)/0.40)**2)) + 0.05;
+    if (!out) prof *= 1 - 0.40*Math.exp(-(((y-0.12)/0.28)**2));
+    pts.push([cx + prof*(out ? 1 : -1)*side, cy + y*0.52]); }
+  return rRot(pts, cx, cy, tilt*side);
+}
+function rToes(cx, cy, side, tilt){
+  const spec = [[-0.15,-0.70,0.11],[0.03,-0.74,0.075],[0.15,-0.69,0.065],[0.25,-0.61,0.058],[0.32,-0.50,0.050]];
+  const pts = rRot(spec.map(([dx,dy]) => [cx + dx*side, cy + dy]), cx, cy, tilt*side);
+  return pts.map(([x,y], i) => [x, y, spec[i][2]]);
+}
+function rHand(cx, cy, side){
+  const out = [["ell", cx, cy + 0.32, 0.28, 0.30]];
+  for (const [dx, ln, r] of [[-0.21,0.46,0.048],[-0.07,0.56,0.050],[0.07,0.53,0.048],[0.21,0.40,0.044]]){
+    const x = cx - dx*side, lean = -dx*side*0.85; out.push(["cap", x, cy + 0.16, x + lean, cy + 0.16 - ln, r]); }
+  const tx = cx + 0.24*side; out.push(["cap", tx - 0.02*side, cy + 0.46, tx + 0.24*side, cy + 0.16, 0.065]);
+  return out;
+}
+function rMask(cx, cy, tilt, happy){
+  const face = [];
+  for (let k = 0; k <= 48; k++){ const t = 2*Math.PI*k/48, x = Math.sin(t), y = -Math.cos(t), w = 0.44*(1 - 0.30*Math.pow(Math.max(0, y), 1.6));
+    face.push([cx + x*w, cy + y*(y > 0 ? 0.62 : 0.50)]); }
+  const lines = [[face, true]];
+  for (const sx of [-1, 1]){ const ex = cx + sx*0.18;
+    if (happy){ lines.push([rEll(ex, -0.02 + cy, 0.11, 0.08, 0, Math.PI, 2*Math.PI, 10), false]); lines.push([rEll(ex, -0.18 + cy, 0.12, 0.07, 0, Math.PI*1.1, Math.PI*1.9, 8), false]); }
+    else { lines.push([rEll(ex, -0.10 + cy, 0.11, 0.08, 0, 0, Math.PI, 10), false]); lines.push([[[ex + sx*0.12, -0.18 + cy], [ex - sx*0.10, -0.28 + cy]], false]); } }
+  lines.push(happy ? [rEll(cx, 0.22 + cy, 0.22, 0.17, 0, 0.15, Math.PI - 0.15, 16), false] : [rEll(cx, 0.42 + cy, 0.20, 0.14, 0, Math.PI + 0.2, 2*Math.PI - 0.2, 16), false]);
+  return lines.map(([pts, closed]) => [rRot(pts, cx, cy, tilt), closed]);
+}
+function roleShapes(role){
+  const lines = [], solids = [], dots = [];
+  if (role === "dancer"){
+    for (const [side, cx, cy] of [[-1,-0.36,0.20],[1,0.36,-0.02]]){ solids.push(["poly", rSole(cx, cy + 0.12, side, 8)]); dots.push(...rToes(cx, cy + 0.12, side, 8)); }
+  } else if (role === "singer"){
+    const h1 = [-0.42, 0.42], h2 = [0.34, 0.28];
+    solids.push(["fillpoly", rEll(h1[0], h1[1], 0.20, 0.14, -0.35)], ["fillpoly", rEll(h2[0], h2[1], 0.20, 0.14, -0.35)]);
+    lines.push([[[h1[0] + 0.17, h1[1] - 0.05], [h1[0] + 0.17, -0.46]], false], [[[h2[0] + 0.17, h2[1] - 0.05], [h2[0] + 0.17, -0.60]], false]);
+    solids.push(["fillpoly", [[-0.27,-0.52],[0.53,-0.66],[0.53,-0.52],[-0.27,-0.38]]]);
+    lines.push([[[-0.25,-0.24],[0.51,-0.38]], false]);
+  } else if (role === "poet"){
+    const nib = rRot([[0,0.68],[0.36,0.04],[0.24,-0.36],[-0.24,-0.36],[-0.36,0.04]], 0, 0, 30);
+    lines.push([nib, true], [rRot([[-0.18,-0.36],[-0.18,-0.62],[0.18,-0.62],[0.18,-0.36]], 0, 0, 30), false], [rRot([[0,0.68],[0,0.08]], 0, 0, 30), false]);
+    const [x, y] = rRot([[0,-0.04]], 0, 0, 30)[0]; dots.push([x, y, 0.09]);
+    lines.push([Array.from({length: 19}, (_, j) => [-1.15 + 0.04*j, 0.60 - 0.08*Math.sin(j*0.55)]), false]);
+  } else if (role === "actor"){
+    lines.push(...rMask(-0.50, 0.0, -14, true), ...rMask(0.50, 0.04, 14, false));
+  } else if (role === "healer"){
+    for (const side of [-1, 1]) solids.push(...rHand(0.46*side, 0.08, side));
+  }
+  return {lines, solids, dots};
+}
+// A role icon `size` px tall and ROLE_ASPECT times as wide: drawn at 2x on its own canvas over an oval of `backing`.
+function roleIcon(role, size, colour, width, backing){
+  const ss = 2, H = Math.max(4, Math.round(size))*ss, W = Math.round(H*ROLE_ASPECT);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+  const lw = Math.max(2, width*ss), col = css(colour), k = (H/2)*0.82, P = ([a, b]) => [W/2 + a*k, H/2 + b*k];
+  x.fillStyle = css(backing); x.beginPath(); x.ellipse(W/2, H/2, W/2 - 1, H/2 - 1, 0, 0, 2*Math.PI); x.fill();
+  const {lines, solids, dots} = roleShapes(role);
+  const path = (c, pts, closed) => { c.beginPath(); pts.map(P).forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); if (closed) c.closePath(); };
+  x.strokeStyle = col; x.fillStyle = col; x.lineWidth = lw; x.lineJoin = "round"; x.lineCap = "round";
+  for (const [pts, closed] of lines){ path(x, pts, closed); x.stroke(); }
+  for (const sh of solids) if (sh[0] === "fillpoly"){ path(x, sh[1], true); x.fill(); }
+  for (const [a, b, r] of dots){ const [px, py] = P([a, b]); x.beginPath(); x.arc(px, py, Math.max(lw/2, r*k), 0, 2*Math.PI); x.fill(); }
+  // solid pieces (soles, palms and fingers): the outline of their union, so overlaps leave no lines inside
+  const outl = solids.filter(sh => sh[0] !== "fillpoly");
+  if (outl.length){
+    const shape = (c) => { for (const sh of outl){
+      if (sh[0] === "poly"){ path(c, sh[1], true); c.fill(); }
+      else if (sh[0] === "ell"){ path(c, rEll(sh[1], sh[2], sh[3], sh[4]), true); c.fill(); }
+      else { const [a, b] = P([sh[1], sh[2]]), [a2, b2] = P([sh[3], sh[4]]); c.lineWidth = Math.max(1, sh[5]*k*2); c.beginPath(); c.moveTo(a, b); c.lineTo(a2, b2); c.stroke();
+        for (const [qa, qb] of [[a, b],[a2, b2]]){ c.beginPath(); c.arc(qa, qb, Math.max(1, sh[5]*k), 0, 2*Math.PI); c.fill(); } } } };
+    const m = document.createElement("canvas"); m.width = W; m.height = H; const mc = m.getContext("2d");
+    mc.fillStyle = mc.strokeStyle = "#fff"; mc.lineJoin = mc.lineCap = "round";
+    shape(mc);                                        // the silhouette
+    const grown = document.createElement("canvas"); grown.width = W; grown.height = H; const gc = grown.getContext("2d");
+    gc.drawImage(m, 0, 0); gc.globalCompositeOperation = "source-over";
+    for (let a = 0; a < 16; a++){ const t = 2*Math.PI*a/16; gc.drawImage(m, Math.cos(t)*lw, Math.sin(t)*lw); }   // grown by the line width
+    gc.globalCompositeOperation = "destination-out"; gc.drawImage(m, 0, 0);   // minus the silhouette: its outline
+    gc.globalCompositeOperation = "source-in"; gc.fillStyle = col; gc.fillRect(0, 0, W, H);
+    x.drawImage(grown, 0, 0);
+  }
+  return cv;
+}
 function sectorPath(ctx, c, r0, r1, a0, a1){
   ctx.beginPath(); ctx.arc(c, c, r1, rad(a0-90), rad(a1-90)); ctx.arc(c, c, r0, rad(a1-90), rad(a0-90), true); ctx.closePath();
 }
@@ -541,6 +637,7 @@ function arcText(ctx, text, font, col, c, r, mid, maxDeg, bandH){
       ctx.scale(scale, scale); ctx.fillText(ch, 0, px*0.04); ctx.restore(); }
     th += flip ? -step : step;
   });
+  return th;
 }
 function fitText(ctx, text, x, y, maxW, maxH, px){
   const w = ctx.measureText(text).width, s = Math.min(1, maxW/Math.max(1,w), maxH/Math.max(1,px));
@@ -570,9 +667,20 @@ function buildWheel(state){
     ctx.font = `bold ${fb}px ${SERIF}`; fitText(ctx, rh.name, px, py - fb*0.42, R*0.205, fb, fb);
     ctx.font = `italic ${fs}px ${SERIF}`; fitText(ctx, rh.asks, px, py + fs*0.85, R*0.19, fs, fs);
     const lab = [["part", rh.part.toUpperCase(), `bold ${R*0.058}px ${SANS}`], ["feeling", rh.feeling, `bold ${R*0.058}px ${SANS}`],
-                 ["season", rh.season, `${R*0.056}px ${SANS}`], ["practice", `${rh.practice} · ${rh.role}`, `${R*0.050}px ${SANS}`]];
+                 ["season", rh.season, `${R*0.056}px ${SANS}`]];
     for (const [ring, text, font] of lab){ const [f0, f1] = RINGS[ring];
       arcText(ctx, text, font, css(txtOn), c, R*(f0+f1)/2, mid, 72*0.80, R*(f1-f0)*0.80); }
+    {   // practice · role, then the role's icon standing proud of the band (as on the Windows wheel)
+      const [f0, f1] = RINGS.practice, rm = R*(f0+f1)/2, pf = `${R*0.050}px ${SANS}`, flipP = mid > 90 && mid < 270, sg = flipP ? -1 : 1;
+      const d = R*(f1-f0)*1.7, half = Math.atan2(d*ROLE_ASPECT/2, rm)*180/Math.PI;
+      ctx.font = pf; const wTxt = ctx.measureText(`${rh.practice} · ${rh.role}`).width;
+      const txtDeg = Math.min(72*0.80 - 2*half - 2, wTxt/rm*180/Math.PI);
+      const end = arcText(ctx, `${rh.practice} · ${rh.role}`, pf, css(txtOn), c, rm, mid - (half + 1.2)*sg, txtDeg, R*(f1-f0)*0.80);
+      const at = end + (1.2 + half)*sg;
+      let ringCol = ringColour(rh, "practice"); if (state !== "lit") ringCol = mix(ringCol, BG, 0.72);
+      const ic = roleIcon(rh.role, d, txtOn, Math.max(2, d*0.05), ringCol), [ix, iy] = polar(c, c, rm, at);
+      ctx.save(); ctx.translate(ix, iy); ctx.rotate(rad(at + (flipP ? 180 : 0))); ctx.drawImage(ic, -ic.width/4, -ic.height/4, ic.width/2, ic.height/2); ctx.restore();
+    }
     const [w0, w1] = RINGS.words, ws = R*0.052; ctx.font = `${ws}px ${SANS}`;
     rh.words.forEach((word, j) => {
       const th = a0 + 72*(j + 0.5)/rh.words.length, ang = (th % 360 + 360) % 360 < 180 ? th - 90 : th - 270;
