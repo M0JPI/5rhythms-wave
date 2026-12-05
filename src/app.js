@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.15";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.16";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -748,8 +748,8 @@ const N = 240;
 const P = {x:new Float32Array(N), y:new Float32Array(N), vx:new Float32Array(N), vy:new Float32Array(N), life:new Float32Array(N),
   seed:new Float32Array(N), size:new Float32Array(N), hx:new Float32Array(N), hy:new Float32Array(N), ph:new Float32Array(N), ready:false};
 for (let i = 0; i < N; i++){ P.seed[i] = Math.random()*6.283; P.size[i] = Math.random()*0.8 + 0.6; P.ph[i] = P.seed[i]; P.hx[i] = 1; }
-function respawn(i, low){          // low: below the top (lovemaking's Lyrical, so they swim round to the top)
-  const a = low ? rad(60 + Math.random()*240) : Math.random()*6.283, r = G.R*(1.05 + Math.random()*(low ? 0.12 : 0.25));
+function respawn(i, low){          // low: at the bottom (lovemaking's Lyrical: they swim round the outside to the top)
+  const a = low ? rad(150 + Math.random()*60) : Math.random()*6.283, r = G.R*(low ? 1.12 + Math.random()*0.12 : 1.05 + Math.random()*0.25);
   P.x[i] = G.cx + Math.sin(a)*r; P.y[i] = G.cy - Math.cos(a)*r; P.vx[i] = P.vy[i] = 0; P.life[i] = 1; P.hx[i] = Math.cos(a); P.hy[i] = Math.sin(a);
 }
 function stepParticles(dt, act, t, beat){
@@ -768,10 +768,11 @@ function stepParticles(dt, act, t, beat){
     if ((a = act.chaos) > 0.01){ const g = 520*(0.4 + level + kick)*sc;
       ax += a*((Math.random()*2 - 1)*1.7*g + ux*(R*1.4 - dist)*0.25); ay += a*((Math.random()*2 - 1)*1.7*g + uy*(R*1.4 - dist)*0.25); }
     if ((a = act.lyrical) > 0.01){ const sway = Math.sin(t*1.3 + P.seed[i]*3);
-      ax += a*(sway*55*sc + ux*(R*1.3 - dist)*0.05); ay += a*(-45*sc + uy*(R*1.3 - dist)*0.05);
-      // lovemaking (v11.0.15): below the top, the sperm swim round the wheel, the nearer way, up to the top, held off the rim
-      if (S.mode === "lovemaking" && uy > -0.75){ const sg = ux >= 0 ? -1 : 1;
-        ax += a*(sg*tx*110*sc + ux*(R*1.2 - dist)*0.6); ay += a*(sg*ty*110*sc + uy*(R*1.2 - dist)*0.6); } }
+      // lovemaking (v11.0.16): below the top, the sperm swim round the outside of the wheel, up the nearer side, to the top
+      // (at the very bottom each keeps to its own side, by its seed), held in a band just outside the shadow ring
+      if (S.mode === "lovemaking" && uy > -0.75){ const sg = Math.abs(ux) < 0.2 ? (P.seed[i] < 3.1416 ? 1 : -1) : (ux >= 0 ? -1 : 1);
+        ax += a*(sg*tx*130*sc + sway*20*sc*tx + ux*(R*1.2 - dist)*0.9); ay += a*(sg*ty*130*sc + sway*20*sc*ty + uy*(R*1.2 - dist)*0.9); }
+      else { ax += a*(sway*55*sc + ux*(R*1.3 - dist)*0.05); ay += a*(-45*sc + uy*(R*1.3 - dist)*0.05); } }
     if ((a = act.stillness) > 0.01){ ax += a*(ux*(R*1.18 - dist)*0.25 + tx*6*sc); ay += a*(uy*(R*1.18 - dist)*0.25 + ty*6*sc);
       const d = 1 - a*Math.min(1, dt*2.5); P.vx[i] *= d; P.vy[i] *= d; }
     P.vx[i] += ax*dt; P.vy[i] += ay*dt; const damp = 1 - Math.min(1, dt*0.9); P.vx[i] *= damp; P.vy[i] *= damp;
@@ -789,7 +790,7 @@ function stepParticles(dt, act, t, beat){
     const lyr = S.mode === "lovemaking" ? act.lyrical : 0, top = uy < -0.75;
     if (lyr > 0.5){                                  // lovemaking's Lyrical: they fade out only at the top
       if (top) P.life[i] -= dt*0.5; else P.life[i] = Math.max(P.life[i], 0.25);
-      if (!top && dist < R*1.02){ P.x[i] = cx + ux*R*1.02; P.y[i] = cy + uy*R*1.02; }
+      if (!top && dist < R*1.1){ P.x[i] = cx + ux*R*1.1; P.y[i] = cy + uy*R*1.1; }   // outside the wheel, shadow ring included
       if (P.life[i] <= 0 || P.y[i] < -20 || (top && dist < R*0.95)) respawn(i, true);   // off the sides they swim back in
     } else if (P.life[i] <= 0 || P.x[i] < -20 || P.x[i] > G.W + 20 || P.y[i] < -20 || P.y[i] > G.H + 20 || dist < R*0.95) respawn(i);
   }
