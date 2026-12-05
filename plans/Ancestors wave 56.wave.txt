@@ -3,21 +3,20 @@
 # like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
 
 kind:             wave_plan
-version:          2
+version:          3
 name:             Ancestors wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave
 spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
-spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
-total_seconds:    3477.0
+total_seconds:    3200.0
 gaps:
-  - Version 2 (5 Dec 2026), from John's marks on the first dance of Ancestors wave 30, which shares seven of its songs: Ancestors Dance is Flowing throughout, so it follows Diaraby. To bring the shares near their targets (version 1 was Flowing 28%, Staccato 12%, Chaos 12%, Lyrical 32%, Stillness 16%): Kaira and Helvegen II are out; Wunmpini and Nsuhu Ma Ya (Don Sigli) add Staccato, The Path to Valhalla (Zergananda) adds Chaos, In manus tuas pater adds Stillness
-  - Theme: thinking about all your ancestors: river blues, an ancestors' dance, Dagomba drum songs, Norse roots and the road to Valhalla, what continues, a lullaby, four generations of women, and two quiet chants
-  - Confidence 0.9 where John's marks on Ancestors wave 30 agree; the rest (Wunmpini, Nsuhu Ma Ya, The Path to Valhalla, Ever New, Four Women, In manus tuas pater) are my reading of the style (0.3 to 0.35): mark them 1-5 where they aren't what the plan says
-  - Four Women: the artist (Nina Simone), duration (about 4:27) and tempo are from memory: check them in the app
+  - Version 3 (5 Dec 2026), to bring in your own lines of ancestors (Quaker, Congregationalist, Irish, Roman Catholic) in place of the songs I had chosen only for the general theme: The Lord of the Dance (The Dubliners) replaces Wunmpini, 'How can I keep from singing?' (Eva Cassidy) replaces Ever New, and Dear Lord and Father of Mankind (Whittier's poem, a Quaker and Congregational favourite) replaces Four Women. Every song you marked on Ancestors wave 30 stays where it was; Nada te turbe and In manus tuas pater already carry the Catholic thread
+  - Version 2 (5 Dec 2026), from John's marks on the first dance of Ancestors wave 30, which shares seven of its songs: Ancestors Dance is Flowing throughout, so it follows Diaraby. To bring the shares near their targets (version 1 was Flowing 28%, Staccato 12%, Chaos 12%, Lyrical 32%, Stillness 16%): Kaira and Helvegen II are out; Wunmpini and Nsuhu Ma Ya (Don Sigli) added Staccato (Wunmpini replaced in version 3), The Path to Valhalla (Zergananda) adds Chaos, In manus tuas pater adds Stillness
+  - Theme: thinking about all your ancestors: river blues, an ancestors' dance, Dagomba drum songs, Norse roots and the road to Valhalla, a Quaker hymn, a lullaby handed down, Whittier's hymn, and two quiet chants
+  - Confidence 0.9 where John's marks on Ancestors wave 30 agree; the rest (The Lord of the Dance, Nsuhu Ma Ya, The Path to Valhalla, How can I keep from singing?, Dear Lord and Father of Mankind, In manus tuas pater) are my reading of the style (0.3 to 0.35): mark them 1-5 where they aren't what the plan says
   - The Path to Valhalla has voices (instrumentalness 0.01 on Spotify), which is fine in Chaos; its tempo join is the one to judge by ear
   - New songs taken from John's own playlists (the Exportify export, 2 Dec 2026), not searched: if one won't play in Spotify UK, say so and I'll find another
-  - Plan check, by my count: 57:57 in all; Flowing 17.7%, Staccato 19.8%, Chaos 20.1%, Lyrical 19.5%, Stillness 22.8% (targets 20/20/20/15/25)
+  - Plan check, by my count: 53:20 in all; Flowing 19.2%, Staccato 19.2%, Chaos 21.9%, Lyrical 16.2%, Stillness 23.5% (targets 20/20/20/15/25)
 
 [song 1]
   n:           1
@@ -47,16 +46,16 @@ gaps:
 
 [song 3]
   n:           3
-  title:       Wunmpini
-  artist:      Don Sigli
-  album:       Wunmpini
-  duration:    3:44
+  title:       The Lord Of The Dance
+  artist:      The Dubliners
+  album:       Now
+  duration:    2:28
   segments:    staccato
   confidence:  0.35
   borrowed:    no
-  why:         New in version 2, to bring Staccato up to its share: Dagomba music at 109 bpm (energy 0.88 on Spotify), opening the Staccato a little slower than Gungun'lelgu (staccato, confidence 0.35: a reading of the style; from your Dagomba Musik 2022 playlist)
-  spotify_uri: spotify:track:3dp5xdUxJw4Gum5DJso6i4
-  spotify_url: https://open.spotify.com/track/3dp5xdUxJw4Gum5DJso6i4
+  why:         Version 3, for the ancestral thread: Sydney Carter's words to the Shaker tune Simple Gifts, sung by an Irish group and loved in hymn books, so it touches your Quaker, Irish and chapel sides; at 95 bpm it opens the Staccato slower than Gungun'lelgu, as Wunmpini did (staccato, confidence 0.35: a reading of the style, it may feel Flowing; from your Quaker Songs playlist)
+  spotify_uri: spotify:track:0rFDwOt9u3OuZOQtDphICS
+  spotify_url: https://open.spotify.com/track/0rFDwOt9u3OuZOQtDphICS
 
 [song 4]
   n:           4
@@ -125,16 +124,16 @@ gaps:
 
 [song 9]
   n:           9
-  title:       Ever New
-  artist:      Beverly Glenn-Copeland
-  album:       Keyboard Fantasies
-  duration:    7:09
+  title:       How Can I Keep From Singing? (Eva By Heart)
+  artist:      Eva Cassidy
+  album:       Eva By Heart
+  duration:    4:28
   segments:    lyrical
-  confidence:  0.3
+  confidence:  0.35
   borrowed:    no
-  why:         A warm, layered synth and voice piece about what continues: thankfulness for those who came before. Lyrical is a guess; it could be Flowing (lyrical, confidence 0.3; from Spotify (not on your playlists))
-  spotify_uri: spotify:track:6nXk3XcfNmwtig7acQxRbc
-  spotify_url: https://open.spotify.com/track/6nXk3XcfNmwtig7acQxRbc
+  why:         Version 3, for the ancestral thread: the Quaker hymn 'How can I keep from singing?', 115 bpm on Spotify and probably felt at half that (energy 0.48), warm and sung, in place of Ever New (lyrical, confidence 0.35: a reading of the style, it may feel Flowing; from your Quaker Songs playlist)
+  spotify_uri: spotify:track:5ZEib6AwbB3VDEEhgrTlTY
+  spotify_url: https://open.spotify.com/track/5ZEib6AwbB3VDEEhgrTlTY
 
 [song 10]
   n:           10
@@ -151,16 +150,16 @@ gaps:
 
 [song 11]
   n:           11
-  title:       Four Women
-  artist:      Nina Simone (artist assumed: your link gave the title only)
-  album:       Unchecked
-  duration:    4:27
+  title:       Dear Lord And Father Of Mankind
+  artist:      BBC Radio 4 Daily Service Singers
+  album:       The Daily Service - The Nation's 20 Favourite Hymns
+  duration:    3:47
   segments:    stillness
-  confidence:  0.3
+  confidence:  0.35
   borrowed:    no
-  why:         Four generations of Black women, each a portrait of what was inherited. Duration (about 4:27) and tempo (about 60) are from memory, not Spotify: check them in the app. Stillness is a guess; it could be Lyrical (stillness, confidence 0.3; from your link)
-  spotify_uri: spotify:track:7urjzeGBtfHdwWmfYJjdAp
-  spotify_url: https://open.spotify.com/track/7urjzeGBtfHdwWmfYJjdAp
+  why:         Version 3, for the ancestral thread: Whittier's Quaker poem sung to Parry's tune, as Congregational churches sing it, at 74 bpm with energy 0.09 on Spotify, in place of Four Women, whose details were from memory (stillness, confidence 0.35: a reading of the style; from your Quaker Songs playlist)
+  spotify_uri: spotify:track:0COZjUQohi1kCrSCdC42j3
+  spotify_url: https://open.spotify.com/track/0COZjUQohi1kCrSCdC42j3
 
 [song 12]
   n:           12
