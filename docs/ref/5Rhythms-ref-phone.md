@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.23 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.24 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -20,7 +20,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **Taps on the wheel** (v11.0.12): on the inner wheel (the centre, the rhythm, the part and the feeling) a tap steps the wheel size as above; on a sector's sensations or shadow band it zooms in, so that sector's outer bands fill the wheel's area, drawn sharp at that size, with the map and controls running on (the particles rest while zoomed; the hub, Breathe and what the rhythm asks, stays in its place at the centre of the zoomed wheel, v11.0.13); any tap goes back. The life stages and roles rings are neutral: taps there do nothing.
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
-- **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour).
+- **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
 - **Controls:** ⟲ start again, ◀ back, ▶ play or pause, ▶▏ on, ♪⏭ next song and ♪≡ the song list (both only on a plan; ♪≡ has a bold gold border until first used, then stays gold without one), ⌫ remove the mark now, 0 (twice) clear the marks.
 - **The wheel is in front** (v11.0.21): the particles and the sperm pass behind it in every mode, so they never cross its words; the egg's surface stays behind them, and the one large sperm at the egg and the breath cue stay on top.
 - **Nothing shakes, and no text is doubled or ghosted** (as in the Windows app).

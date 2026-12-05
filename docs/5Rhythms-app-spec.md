@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.23 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.24 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -504,5 +504,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.19 | Web app: lovemaking's Lyrical is calmer; the two streams come back together over the top and cross gently before fading; none stay at the bottom |
 | v11.0.22 | Doc only: Ancestors wave 30 and 56 revised to version 3 (songs tied to John's Quaker, Congregationalist, Irish and Roman Catholic lines); backlog L4 Rename the data folders (`data\waves` to `data\free-waves`, `data\plans` to `data\wave-plans`) |
 | v11.0.23 | Web app: redrawing follows Chrome's guidance for installed web apps: no redraw on returning to the app; a redraw only on canvas context loss (Chrome's events), an emptied layer, a size or pixel-ratio change (ResizeObserver, matchMedia) or the fonts loading, done once in the next frame; nothing polls; saving on hide, `pagehide` and `freeze` |
+| v11.0.24 | Web app: the selected Chaos button's icon is black again (the rule that darkened it still named the old canvas, not the SVG used since v11.0.11) |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.
