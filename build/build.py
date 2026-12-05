@@ -43,15 +43,18 @@ self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c =
 self.addEventListener("activate", e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); }});
 self.addEventListener("fetch", e => {{
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  // the network first, so a new version arrives when online; the cache when offline.
-  // The page itself is asked for under a new address each time (index.html?b=<time>): GitHub Pages' servers keep a
-  // page up to 10 minutes after a new version is published, and ignore "no-cache", so without it Update could reload
-  // the old version while version.json already named the new one (5 Dec 2026, v11.0.18)
+  // Quick return: a plain open of the app shows the saved copy at once and refreshes it in the background, so
+  // coming back after Android closed the app waits for no network. Update and Reset (an address with ?b=) ask the
+  // network first, to be sure of the newest. The page is always fetched under a new address (index.html?b=<time>):
+  // GitHub Pages' servers keep a page up to 10 minutes after a new version is published, and ignore "no-cache"
+  // (5 Dec 2026, v11.0.18). A new build reaches the saved copy in the background; the Update bar offers it.
   const u = new URL(e.request.url), page = e.request.mode === "navigate" || (u.pathname.endsWith("/") || u.pathname.endsWith("/index.html"));
-  const url = page ? new URL("index.html?b=" + Date.now(), self.registration.scope).href : e.request.url;
-  e.respondWith(fetch(url, {{cache: "no-store", credentials: "same-origin"}}).then(r => {{
-      if (r.ok){{ const c = r.clone(); caches.open(CACHE).then(x => x.put(page ? "index.html" : e.request, c)); }} return r; }})
-    .catch(() => caches.match(page ? "index.html" : e.request, {{ignoreSearch: true}}).then(r => r || caches.match("index.html"))));
+  const key = page ? "index.html" : e.request;
+  const fresh = () => fetch(page ? new URL("index.html?b=" + Date.now(), self.registration.scope).href : e.request.url, {{cache: "no-store", credentials: "same-origin"}})
+    .then(r => {{ if (r.ok){{ const c = r.clone(); caches.open(CACHE).then(x => x.put(key, c)); }} return r; }});
+  const saved = () => caches.match(key, {{ignoreSearch: true}}).then(r => r || (page ? caches.match("index.html") : undefined));
+  if (page && /[?&]b=[0-9]/.test(u.search)) e.respondWith(fresh().catch(saved));          // Update, Reset: the network first
+  else e.respondWith(saved().then(r => {{ if (r){{ e.waitUntil(fresh().catch(() => {{}})); return r; }} return fresh(); }}).catch(() => fresh()));
 }});
 """)
 print(len(order), "plans, build", build)

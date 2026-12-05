@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.24 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.25 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -59,7 +59,7 @@ The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 
 ## Installing and updating
 
-- **Service worker** (`sw.js`): network first, the cache when offline, so the app opens without a connection. A new build gets a new cache name. GitHub Pages' servers keep a page up to 10 minutes after a new version is published, whatever the browser asks, so the page is always fetched under a new address (`index.html?b=<time>`, v11.0.18), and Update and Reset reload to `./?b=<time>` (the address is tidied back after loading); before v11.0.18, Update could reload the old version and the bar came straight back.
+- **Service worker** (`sw.js`), from v11.0.25: a plain open shows the saved copy at once and refreshes it in the background (stale while revalidate), so coming back after Android has closed the app in the background waits for no network (Android closing it, and the launch splash with Chrome's logo, are the system's and can't be changed); an address with `?b=` (Update, Reset) asks the network first; offline, the saved copy. A new build reaches the saved copy in the background and the Update bar offers it. Before v11.0.25 it was network first. A new build gets a new cache name. GitHub Pages' servers keep a page up to 10 minutes after a new version is published, whatever the browser asks, so the page is always fetched under a new address (`index.html?b=<time>`, v11.0.18), and Update and Reset reload to `./?b=<time>` (the address is tidied back after loading); before v11.0.18, Update could reload the old version and the bar came straight back.
 - **Version check:** every build is stamped with `APP_BUILD` (a hash of the page) and writes `version.json`; the installed app compares them at start, on coming back to the app and every 30 minutes, and shows an **Update** bar when they differ. Dismissed with ✕, the bar stays away for that build only and comes back when a newer build is out (v11.0.6). Update reloads into the newest version, keeping the settings; Reset also clears them.
 - **The version number** is the spec's (`APP_VERSION` in `src/app.js`): raise it with every change to the spec or the app ("Editing this doc": numbers in the core).
 
