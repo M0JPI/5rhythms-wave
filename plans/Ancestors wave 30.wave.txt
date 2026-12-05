@@ -3,19 +3,19 @@
 # like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
 
 kind:             wave_plan
-version:          2
+version:          3
 name:             Ancestors wave 30
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave 30
 spotify_playlist_url: https://open.spotify.com/playlist/4PMkiPc0bZ5gSam9u7Yhax
-spotify_playlist_url: https://open.spotify.com/playlist/4PMkiPc0bZ5gSam9u7Yhax
-total_seconds:    1972.0
+total_seconds:    1986.0
 gaps:
-  - Version 2 (5 Dec 2026), from John's marks on its first dance: every song he marked agreed with the plan except Ancestors Dance, which is Flowing throughout. As Flowing it sat between Staccato and Chaos, and with Diaraby it would make Flowing a third of 30 minutes, so it moves to Ancestors wave 56 (where Flowing has room) and Samba (Wiz Child) takes the second Staccato place. Retourne, mon âme adds Stillness at the end, which was 9 points short
+  - Version 3 (5 Dec 2026): The Lord of the Dance (The Dubliners) takes Samba's place. Samba had no link to the theme; this song does: Sydney Carter's words to the Shaker tune Simple Gifts (Carter's songs are on your Quaker Songs playlist), sung by an Irish group, and a hymn-book favourite. It is 14 seconds longer, so the plan runs 33:06
+  - Version 2 (5 Dec 2026), from John's marks on its first dance: every song he marked agreed with the plan except Ancestors Dance, which is Flowing throughout. As Flowing it sat between Staccato and Chaos, and with Diaraby it would make Flowing a third of 30 minutes, so it moves to Ancestors wave 56 (where Flowing has room) and Samba (Wiz Child) took the second Staccato place (replaced in version 3). Retourne, mon âme adds Stillness at the end, which was 9 points short
   - Theme: thinking about all your ancestors: a river-blues opening, Dagomba drum songs, two Norse Chaos tracks, a lullaby handed down, and two quiet chants
-  - Confidence 0.9 where John's marks agree; the two new songs (Samba, Retourne, mon âme) are my reading of the style (0.35): mark them 1-5 where they aren't what the plan says
+  - Confidence 0.9 where John's marks agree; the two new songs (The Lord of the Dance, Retourne, mon âme) are my reading of the style (0.35): mark them 1-5 where they aren't what the plan says
   - New songs taken from John's own playlists (the Exportify export, 2 Dec 2026), not searched: if one won't play in Spotify UK, say so and I'll find another
-  - Plan check, by my count: 32:52 in all; Flowing 22.7%, Staccato 19.3%, Chaos 20.8%, Lyrical 12.7%, Stillness 24.6% (targets 20/20/20/15/25)
+  - Plan check, by my count: 33:06 in all; Flowing 22.5%, Staccato 19.9%, Chaos 20.7%, Lyrical 12.6%, Stillness 24.4% (targets 20/20/20/15/25)
 
 [song 1]
   n:           1
@@ -45,16 +45,16 @@ gaps:
 
 [song 3]
   n:           3
-  title:       Samba
-  artist:      Wiz Child
-  album:       I am That I am
-  duration:    2:14
+  title:       The Lord of the Dance
+  artist:      The Dubliners
+  album:       Now
+  duration:    2:28
   segments:    staccato
   confidence:  0.35
   borrowed:    no
-  why:         New in version 2, to bring Staccato up to its share: Dagomba pop at 114 bpm, energy 0.82 and danceability 0.83 on Spotify, the same clipped drive as Gungun'lelgu (staccato, confidence 0.35: a reading of the style; from your Dagomba Musik 2022 playlist)
-  spotify_uri: spotify:track:1Rcr9x17vNCnWQ7qHjLUCH
-  spotify_url: https://open.spotify.com/track/1Rcr9x17vNCnWQ7qHjLUCH
+  why:         Version 3, for the ancestral thread: Sydney Carter's words to the Shaker tune Simple Gifts, sung by an Irish group and loved in hymn books, so it touches your Quaker, Irish and chapel sides; a lively strummed song at 95 bpm (energy 0.62, danceability 0.58 on Spotify), so Staccato is my reading of it and it may feel Flowing (staccato, confidence 0.35: a reading of the style; from your Quaker Songs playlist)
+  spotify_uri: spotify:track:0rFDwOt9u3OuZOQtDphICS
+  spotify_url: https://open.spotify.com/track/0rFDwOt9u3OuZOQtDphICS
 
 [song 4]
   n:           4
