@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.42 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.43 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -22,6 +22,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **When a plan or album finishes** (v11.0.40, the dance): the plan is let go and its last rhythm stays, as the free wave, stopped with the clock at the start. A toast says so. Tap a number to move on, or ▶ to start the clock.
 - **The biggest wheel size** (v11.0.41) is as large as the screen allows: upright, the width of the screen or the height left under the buttons, whichever is smaller; side by side, the height of the screen. The two smaller sizes keep room below as before.
 - **Default wheel sizes** (v11.0.42): a new install starts on the middle size. Full screen switches to the large wheel, and leaving it returns to the size chosen before (kept even if the app is closed while full screen).
+- **Reset it** (v11.0.43) closes its panel at once and cannot be held up: clearing the service worker and the cache each wait at most 2 seconds, then the page reloads fresh. The CI test now presses Reset it for real.
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
