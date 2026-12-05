@@ -7,6 +7,7 @@ version:          1
 name:             Ancestors wave 30
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave 30
+spotify_playlist_url: https://open.spotify.com/playlist/4PMkiPc0bZ5gSam9u7Yhax
 total_seconds:    1805.0
 gaps:
   - Theme: thinking about all your ancestors, in 30 minutes: a river-blues opening, a Dagomba drum song, an ancestors' dance, two Norse Chaos tracks, a lullaby and a quiet chant. 5 of 7 songs come from your own playlists (Dagomba Musik, Norse Instrumental, Quaker Songs, Taizé Instrumental); Diaraby and Ancestors Dance are from Spotify. Links to the theme are through titles, traditions and mood, not literal lyrics
