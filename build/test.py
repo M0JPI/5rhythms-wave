@@ -1,5 +1,5 @@
 """Smoke test of _site/index.html in headless Chrome: no script errors, and the main sheets open."""
-import asyncio, os, shutil, sys
+import asyncio, functools, http.server, os, shutil, sys, threading
 from playwright.async_api import async_playwright
 CHROME = shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
 async def main():
@@ -23,6 +23,22 @@ async def main():
             await step("keep", "#rsNo", "#cv"); await step("play", "#play", "#cv")
             await pg.wait_for_timeout(1200)
             fails += [f"{vw['width']}: script error: {e}" for e in errs]
+        # Reset it, really pressed: served over http (as on the phone), saved state is cleared, the page reloads fresh
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a, **k): pass
+        h = functools.partial(Quiet, directory=os.path.abspath("_site"))
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            pg = await (await b.new_context(viewport={"width": 412, "height": 891})).new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/"); await pg.wait_for_timeout(1200)
+            await pg.click("#welcomeGo", timeout=4000); await pg.evaluate("S.wheel = 0; save()")
+            await pg.click("#menuBtn"); await pg.click("#mReload"); await pg.click("#rsGo", timeout=4000); await pg.wait_for_timeout(2500)
+            if not await pg.is_visible("#welcomeGo"): fails.append("reset: the app did not reload to its welcome")
+            if await pg.evaluate("S.wheel") != 1: fails.append("reset: saved settings were not cleared")
+            fails += [f"reset: script error: {e}" for e in errs]
+        except Exception as e: fails.append("reset: " + str(e)[:150])
+        finally: srv.shutdown()
         await b.close()
     print("\n".join(fails) or "all checks passed"); sys.exit(1 if fails else 0)
 asyncio.run(main())
