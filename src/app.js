@@ -966,7 +966,7 @@ function layout(){
   // the smallest size keeps the wheel big and crops its outer bands: across the full width in portrait (top and
   // bottom cut off), down the full height side by side (left and right cut off)
   const crop = S.wheel === 2, land = document.body.classList.contains("land");
-  const R = crop ? Math.max(60, (land ? H : W)/2/1.10) : Math.max(80, Math.min(W/2/1.26, H/2/1.24));
+  const R = crop ? Math.max(60, land ? H/2/0.95 : W/2/1.10) : Math.max(80, Math.min(W/2/1.26, H/2/1.24));
   const changed = !G.R || Math.abs(G.R - R) > 0.5 || G.dpr !== dpr;
   G = Object.assign(G, {W, H, dpr, cx:W/2, cy:H/2, ctx:cv.getContext("2d")});
   if (changed){ G.R = R; G.wheel = {lit:buildWheel("lit"), dim:buildWheel("dim")}; G.egg = buildEgg(); P.ready = false; }
@@ -978,7 +978,7 @@ function sizeStage(){
   const land = innerWidth > innerHeight*1.05 && innerWidth >= 560;
   document.body.classList.toggle("land", land);
   const st = $("stage");
-  if (land){ st.style.width = Math.round($("main").clientWidth*[0.5, 0.41, 0.32][S.wheel]) + "px"; st.style.height = ""; return; }
+  if (land){ st.style.width = Math.round($("main").clientWidth*[0.5, 0.41, 0.27][S.wheel]) + "px"; st.style.height = ""; return; }
   st.style.width = "100%";
   const fixed = ["hdr","mapwrap","rbtns","transport","foot"].reduce((s,id) => s + $(id).offsetHeight, 0);
   const W = st.clientWidth, avail = $("app").clientHeight - fixed;
