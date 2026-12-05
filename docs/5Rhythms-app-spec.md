@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.26 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.27 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -507,5 +507,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.24 | Web app: the selected Chaos button's icon is black again (the rule that darkened it still named the old canvas, not the SVG used since v11.0.11) |
 | v11.0.25 | Web app: a quicker return: a plain open of the app shows the saved copy at once and refreshes it in the background (after Android closes the app in the background, nothing waits for the network); Update and Reset still ask the network first |
 | v11.0.26 | Doc only: the public `docs/` no longer holds `ref/5Rhythms-ref-code.md` (Windows-only, and it lists the sealed recordings); web app 11.0.26 |
+| v11.0.27 | Web app: the Lovemaking mode checkbox's note is two lines: "The Rhythms of Lovemaking over the plan playing: tick it after choosing one." |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.
