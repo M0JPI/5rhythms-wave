@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.40";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.41";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1183,12 +1183,13 @@ function sizeStage(){
   const st = $("stage");
   if (land){ const mw = $("main").clientWidth;
     // the smallest wheel side by side: a narrow strip, its edges just outside "Childhood" (Staccato) and "Death" (Stillness)
-    st.style.width = Math.round(S.wheel === 2 ? Math.min(mw*0.5, 2*stripHalf($("main").clientHeight/2/0.95)) : mw*[0.5, 0.41][S.wheel]) + "px";
+    st.style.width = Math.round(S.wheel === 2 ? Math.min(mw*0.5, 2*stripHalf($("main").clientHeight/2/0.95)) : (S.wheel === 0 ? Math.min(mw*0.62, $("main").clientHeight) : mw*[0.5, 0.41][S.wheel])) + "px";
     st.style.height = ""; return; }
   st.style.width = "100%";
   const fixed = ["hdr","mapwrap","rbtns","transport","foot"].reduce((s,id) => s + $(id).offsetHeight, 0);
   const W = st.clientWidth, avail = $("app").clientHeight - fixed;
-  const big = Math.min(W*0.98, avail - Math.min(200, avail*0.3));
+  // the biggest wheel: as large as the screen allows, its limit the width or the height; the others keep room below
+  const big = S.wheel === 0 ? Math.min(W, avail) : Math.min(W*0.98, avail - Math.min(200, avail*0.3));
   st.style.height = Math.round(clamp(big*[1, 0.72, 0.5][S.wheel], 150, W*1.05)) + "px";
 }
 function applyFs(){

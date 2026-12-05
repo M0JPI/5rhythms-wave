@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.40 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.41 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -520,6 +520,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.36 | Web app: the 0 button becomes Spotify ↗ (the plan or album chosen, else Roth's Initiation); ⌫ held clears the marks (0 twice on a keyboard still does); ▏◀ and ▶▏ always do something (with no plan they step the rhythm; at the first or last step a pop-up says so) |
 | v11.0.37 | Web app: the Spotify button is solid Spotify green |
 | v11.0.38 | Web app: the Spotify button looks like the ↗ buttons on albums (green tint, pale green arrow), with the word Spotify under the arrow |
+| v11.0.41 | Web app: the biggest wheel size fills the screen, limited only by its width or height |
 | v11.0.40 | Web app: when a plan or album finishes, its last rhythm stays and the dance moves on to the free wave |
 | v11.0.39 | Web app: the map's white dot moves smoothly in every mode: drawn between pixels, and gliding (about a third of a second) when the place jumps instead of leaping between bands |
 
