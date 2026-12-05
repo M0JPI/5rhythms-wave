@@ -118,6 +118,7 @@ body.fs #hdr{display:none}
 .segbar{display:flex;width:100%;height:5px;border-radius:3px;overflow:hidden}
 .segbar i{display:block;height:100%}
 .sp.inl{display:inline-flex;width:38px;height:28px;vertical-align:middle;font-size:16px;border-radius:8px;margin:0 2px}
+.spinl{display:inline;padding:2px 7px;border-radius:6px;background:#1db95433;color:#7ee0a0;text-decoration:none;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .btn.spbig{background:#1db95433;color:#7ee0a0;text-decoration:none;margin:2px 0 4px}
 .sp{display:flex;align-items:center;justify-content:center;width:44px;border-radius:10px;background:#1db95433;color:#7ee0a0;text-decoration:none;font-size:19px}
 .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#3a2647;margin:10px 6px 0 0}
@@ -130,7 +131,7 @@ code{font-size:12.5px;color:var(--gold)}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>window.APP_BUILD = "b018175b";</script>
+<script>window.APP_BUILD = "a6167ac7";</script>
 </head>
 <body>
 <div id="app">
@@ -4814,7 +4815,7 @@ function spotifyLink(p){
 }
 // the green help button: its words inside it, opening the first album or plan listed
 const spChip = (list, words) => { const p = list.find(q => spotifyLink(q));
-  return `<a class="btn spbig"${p ? ` href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify"` : ""}>↗ ${esc(words)}</a>`; };
+  return `<a class="spinl"${p ? ` href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify"` : ""}>↗ ${esc(words)}</a>`; };
 const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
 function openSheet(html, foot = "", kind = ""){ sheetKind = kind; $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
@@ -4833,8 +4834,7 @@ function albumsSheet(){
     <span class="segbar">${p.songs.map(s => s.segments.map(([st,k], j) => { const en = j+1 < s.segments.length ? s.segments[j+1][0] : s.duration;
       return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")).join("")}</span></button>${spA(p)}</div>`; };
   const groups = [...new Set(list.map(who))];
-  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one, start its first song in Spotify and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album.</p>
-    ${spChip(list, "opens the album in Spotify")}
+  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one and tap its ${spChip(list, "opens the album in Spotify")} button, then start its first song and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album.</p>
     ${groups.map(g => `<h3>${esc(g)}</h3>${list.filter(p => who(p) === g).map(row).join("")}`).join("")}`, loveFoot(), "albums");
 }
 function closeSheet(){ $("sheet").hidden = true; }
@@ -4848,8 +4848,7 @@ function plansSheet(){
   const order = S.mode === "massage" ? [["Massage plans", by("massage")], ["Lovemaking plans", by("lovemaking")], ["Dance plans", dance]]
     : S.mode === "lovemaking" ? [["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")], ["Dance plans", dance]]
     : [["Dance plans", dance], ["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")]];
-  openSheet(`<h2>Choose a plan</h2><p class="d">A plan's first song and the ▶ button start together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on.</p>
-    ${spChip(order.flatMap(([, ps]) => ps), "opens its playlist in Spotify")}
+  openSheet(`<h2>Choose a plan</h2><p class="d">Choose one and tap its ${spChip(order.flatMap(([, ps]) => ps), "opens its playlist in Spotify")} button, then start its first song and tap ▶ together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on.</p>
     <button class="row${!cur ? " on" : ""}" data-plan=""><b>${none}</b></button>
     ${order.map(([h, ps]) => ps.length ? `<h3>${h}</h3>${ps.map(row).join("")}` : "").join("")}
     <h3>From your phone</h3><label class="row file"><b>Load a .wave.txt…</b><span>It stays on this phone until you remove it</span>
@@ -4863,8 +4862,7 @@ function songsSheet(){
   const l = spotifyLink(p);
   openSheet(`<h2>${esc(p.name)}</h2>${l ? `<a class="btn spbig" href="${esc(l.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>
     <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : l.what === "its playlist" ? "Opens its playlist: start it at the first song." : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
-    <p class="d">Tap a song when it starts playing, to put the wave there.</p>
-    <a class="btn spbig"${p.songs[0].url ? ` href="${esc(p.songs[0].url)}" target="_blank" rel="noopener"` : ""}>↗ opens the song in Spotify</a>
+    <p class="d">Tap a song when it starts playing, to put the wave there. Its <a class="spinl"${p.songs[0].url ? ` href="${esc(p.songs[0].url)}" target="_blank" rel="noopener"` : ""}>↗ opens the song in Spotify</a> button plays just that song.</p>
     ${p.songs.map((s, i) => `<div class="song${i === i0 ? " on" : ""}"><button class="srow" data-song="${i}"><b>${i+1}. ${esc(s.title)}</b>
       <span>${esc(s.artist)} · ${fmtClock(s.duration)} · ${esc(s.segments.map(([t,k]) => (t ? fmtClock(t) + " " : "") + BY[k].name).join(", "))}</span>${bar(s)}
       ${s.why ? `<em>${esc(s.why)}</em>` : ""}</button>${s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a>` : ""}</div>`).join("")}
