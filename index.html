@@ -133,7 +133,7 @@ code{font-size:12.5px;color:var(--gold)}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>window.APP_BUILD = "7442b1fc";</script>
+<script>window.APP_BUILD = "3282415d";</script>
 </head>
 <body>
 <div id="app">
@@ -4228,7 +4228,8 @@ const curPlan = () => PLANS[S.plan[S.mode]] || null;
 function clockTime(m = S.mode){ const t = S.t[m]; return t.running ? t.base + (now() - t.startedAt)/1000 : t.base; }
 function setClock(sec, m = S.mode){ const t = S.t[m]; t.base = Math.max(0, sec); t.startedAt = now(); }
 function length(){ const p = curPlan(); return p ? Math.max(1, p.total) : (S.mode === "dance" ? S.freeMin*60 : Math.max(60, S.minutes*60)); }
-function save(){ store.set("state", S); }
+let resetting = false;
+function save(){ if (!resetting) store.set("state", S); }
 
 // the music's song now (plan modes), and the session's time (music time plus any step skip within this song)
 function musicSong(){ const p = curPlan(); return p ? songAt(p, Math.min(clockTime(), p.total - 0.01)) : -1; }
@@ -4434,6 +4435,16 @@ async function reloadApp(){
       const sw = reg.installing || reg.waiting;          // a new version: wait (up to 4 s) until it has taken over
       if (sw) await new Promise(res => { const t = setTimeout(res, 4000);
         sw.addEventListener("statechange", () => { if (sw.state === "activated"){ clearTimeout(t); res(); } }); }); } } catch(e){}
+  location.reload();
+}
+// Reset the app: forget everything saved on this phone (settings, clock, dance marks, welcome), empty the cache,
+// drop the service worker, then load the newest version fresh
+async function resetApp(){
+  if (!confirm("Reset the app? This clears your saved settings and any dance marks on this phone, then loads the newest version.")) return;
+  resetting = true; toast("Resetting…");
+  try { Object.keys(localStorage).filter(k => k.startsWith("5rw:")).forEach(k => localStorage.removeItem(k)); } catch(e){}
+  try { const regs = await (navigator.serviceWorker?.getRegistrations() || []); await Promise.all(regs.map(r => r.unregister())); } catch(e){}
+  try { const ks = await (window.caches ? caches.keys() : []); await Promise.all(ks.map(k => caches.delete(k))); } catch(e){}
   location.reload();
 }
 function redrawAll(){ if (!G.ctx) return; G.R = 0; MAP.key = null; layout(); refreshUI("panel"); }
@@ -4885,7 +4896,7 @@ function menuSheet(){
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">${esc(SOURCES_LINE)} Web version 1.3${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, from the Windows app v10.4.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
-    <button class="btn" id="mReload">Reload the app ↻</button>`);
+    <button class="btn" id="mReload">Reset the app ↻</button>`);
 }
 function exportText(){
   const d = new Date(), date = d.toISOString().slice(0,10), lines = [
@@ -4981,7 +4992,7 @@ function init(){
     else if (id === "mFull"){ closeSheet(); goFull(); }
     else if (id === "welcomeGo") closeSheet();
     else if (id === "mWelcome") welcomeSheet();
-    else if (id === "mReload") reloadApp();
+    else if (id === "mReload") resetApp();
     else if (id === "mExport") exportSheet();
     else if (id === "dl") download(`phone_marks_${new Date().toISOString().slice(0,10)}.txt`, exportText());
     else if (id === "cp") copy(exportText(), $("expText"));
