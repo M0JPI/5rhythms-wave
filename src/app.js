@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.13";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.14";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -774,7 +774,11 @@ function stepParticles(dt, act, t, beat){
     P.vx[i] += ax*dt; P.vy[i] += ay*dt; const damp = 1 - Math.min(1, dt*0.9); P.vx[i] *= damp; P.vy[i] *= damp;
     let sp = Math.hypot(P.vx[i], P.vy[i]); const cap = 700*sc; if (sp > cap){ P.vx[i] *= cap/sp; P.vy[i] *= cap/sp; sp = cap; }
     P.x[i] += P.vx[i]*dt; P.y[i] += P.vy[i]*dt;
-    if (sp > 8*sc){ const nowA = Math.atan2(P.hy[i], P.hx[i]); let d = Math.atan2(P.vy[i], P.vx[i]) - nowA;
+    // the heading follows the swim; in lovemaking's Stillness it turns to point inward, at the egg (v11.0.14)
+    const inw = S.mode === "lovemaking" ? act.stillness : 0;
+    if (sp > 8*sc || inw > 0.01){ const nowA = Math.atan2(P.hy[i], P.hx[i]);
+      const vx = sp > 1e-6 ? P.vx[i]/sp : 0, vy = sp > 1e-6 ? P.vy[i]/sp : 0, gx = vx*(1 - inw) - ux*inw, gy = vy*(1 - inw) - uy*inw;
+      let d = Math.atan2(gy, gx) - nowA;
       d = ((d + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; const na = nowA + d*Math.min(1, dt*5);
       P.hx[i] = Math.cos(na); P.hy[i] = Math.sin(na); }
     P.ph[i] = (P.ph[i] + dt*6.283*(2 + Math.min(sp/sc, 400)/160)) % 6.283;
