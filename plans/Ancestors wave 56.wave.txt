@@ -3,115 +3,128 @@
 # like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
 
 kind:             wave_plan
-version:          1
+version:          2
 name:             Ancestors wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave
 spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
-total_seconds:    3394.0
+spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
+total_seconds:    3477.0
 gaps:
-  - Theme: thinking about all your ancestors: the griots and drummers who carried memory, northern and Celtic roots, lullabies handed down, the road of the dead, and a quiet end. 5 of 11 songs come from your own playlists (Dagomba Musik, Norse Instrumental, Quaker Songs, Taizé Instrumental), Four Women is your link, and the other 5 are from Spotify. Links to the theme are through titles, traditions and mood, not literal lyrics
-  - Plan check, by my count: 56:34 in all; Flowing 27.6%, Staccato 12.2%, Chaos 12.1%, Lyrical 31.9%, Stillness 16.2% (targets 20/20/20/15/25: Flowing 8 over, Staccato 8 under, Chaos 8 under, Lyrical 17 over, Stillness 9 under). Chaos is short and rests on two Norse tracks, so mark them carefully
-  - Chief Suallah Saed Sarè (Striker De Donzy) taken out on 4 Dec, not available in Spotify UK; Gungun'lelgu (Don Sigli, from your Dagomba Musik playlist) takes its Staccato slot after Diaraby
-  - Every rhythm is my reading of the style (0.3 to 0.35), not a tag or mark: mark each song 1-5 where it isn't what the plan says
-  - Four Women: your link gave the title only. The artist (Nina Simone), duration (about 4:27) and tempo (about 60) are from memory: check them in the app and fix duration and total_seconds if they differ
-  - Joins, by felt tempo (Spotify's figure for Kaira, Helvegen II and The Crow on the Cradle halved, as they are probably double time; short way round the octave): -8% -14% +12% -0% -4% +15% +32% +29% -6% +7%; flagged over 15%: Sceadugenga into Helvegen II (+15%); Helvegen II into Ever New (+32%); Ever New into The Crow on the Cradle (+29%). Judge the tempo joins by ear: kora, blues and ritual tracks are often misread by Spotify. Energy is unchecked except where your playlists give it
-  - For the detector: wordless Flowing (kora), wordless Chaos, sung Flowing and Stillness, slow tracks under 80 bpm, and a mixed-tradition Staccato
-  - Not included: Heilung's Hamrer Hippyer (14:17, found on Spotify, a long change within one track) for length; available if you want a within-track change wave
+  - Version 2 (5 Dec 2026), from John's marks on the first dance of Ancestors wave 30, which shares seven of its songs: Ancestors Dance is Flowing throughout, so it follows Diaraby. To bring the shares near their targets (version 1 was Flowing 28%, Staccato 12%, Chaos 12%, Lyrical 32%, Stillness 16%): Kaira and Helvegen II are out; Wunmpini and Nsuhu Ma Ya (Don Sigli) add Staccato, The Path to Valhalla (Zergananda) adds Chaos, In manus tuas pater adds Stillness
+  - Theme: thinking about all your ancestors: river blues, an ancestors' dance, Dagomba drum songs, Norse roots and the road to Valhalla, what continues, a lullaby, four generations of women, and two quiet chants
+  - Confidence 0.9 where John's marks on Ancestors wave 30 agree; the rest (Wunmpini, Nsuhu Ma Ya, The Path to Valhalla, Ever New, Four Women, In manus tuas pater) are my reading of the style (0.3 to 0.35): mark them 1-5 where they aren't what the plan says
+  - Four Women: the artist (Nina Simone), duration (about 4:27) and tempo are from memory: check them in the app
+  - The Path to Valhalla has voices (instrumentalness 0.01 on Spotify), which is fine in Chaos; its tempo join is the one to judge by ear
+  - New songs taken from John's own playlists (the Exportify export, 2 Dec 2026), not searched: if one won't play in Spotify UK, say so and I'll find another
+  - Plan check, by my count: 57:57 in all; Flowing 17.7%, Staccato 19.8%, Chaos 20.1%, Lyrical 19.5%, Stillness 22.8% (targets 20/20/20/15/25)
 
 [song 1]
   n:           1
-  title:       Kaira
-  artist:      Toumani Diabaté
-  album:       Kaira
-  duration:    8:09
-  segments:    flowing
-  confidence:  0.3
-  borrowed:    no
-  why:         A kora master's long, rolling solo: the griot tradition of carrying a family's memory. Wordless. Spotify's 154 is probably double time, so it feels about 77 (flowing, confidence 0.3; from Spotify (not on your playlists))
-  spotify_uri: spotify:track:35cTt4VTLameSYHAwsDGjq
-  spotify_url: https://open.spotify.com/track/35cTt4VTLameSYHAwsDGjq
-
-[song 2]
-  n:           2
   title:       Diaraby - with Ry Cooder
   artist:      Ali Farka Touré
   album:       Talking Timbuktu (with Ry Cooder)
   duration:    7:27
   segments:    flowing
-  confidence:  0.3
+  confidence:  0.9
   borrowed:    no
-  why:         Malian desert blues, the music said to hold the spirits of the river and the ancestors. A slow, steady sway with a sung line (flowing, confidence 0.3; from Spotify (not on your playlists)); join -8% felt tempo
+  why:         Malian desert blues, the music said to hold the spirits of the river and the ancestors. A slow, steady sway with a sung line (flowing, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30)
   spotify_uri: spotify:track:5nK18JPh71fznLrmiDT2wo
   spotify_url: https://open.spotify.com/track/5nK18JPh71fznLrmiDT2wo
 
+[song 2]
+  n:           2
+  title:       Ancestors Dance
+  artist:      Yom
+  album:       Celebration
+  duration:    2:48
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         The title is the theme: a clarinet-led klezmer dance. Planned Staccato in version 1; John found it Flowing throughout (flowing, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30). Wordless
+  spotify_uri: spotify:track:3ED7zy3dnnO2rSqHpSMG49
+  spotify_url: https://open.spotify.com/track/3ED7zy3dnnO2rSqHpSMG49
+
 [song 3]
   n:           3
+  title:       Wunmpini
+  artist:      Don Sigli
+  album:       Wunmpini
+  duration:    3:44
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         New in version 2, to bring Staccato up to its share: Dagomba music at 109 bpm (energy 0.88 on Spotify), opening the Staccato a little slower than Gungun'lelgu (staccato, confidence 0.35: a reading of the style; from your Dagomba Musik 2022 playlist)
+  spotify_uri: spotify:track:3dp5xdUxJw4Gum5DJso6i4
+  spotify_url: https://open.spotify.com/track/3dp5xdUxJw4Gum5DJso6i4
+
+[song 4]
+  n:           4
   title:       Gungun'lelgu
   artist:      Don Sigli
   album:       Pagli
   duration:    4:06
   segments:    staccato
-  confidence:  0.35
+  confidence:  0.9
   borrowed:    no
-  why:         Replaces Chief Suallah Saed Sarè (not available in Spotify UK): Dagomba music at the same drive, a clipped beat at 121 bpm (energy 0.78 on Spotify). The title may name the gungon, the Dagomba drum, keeping the thread to the drummers and chiefs who carry lineage; that reading is unchecked (staccato, confidence 0.35; from your Dagomba Musik 2022 playlist); join -14% felt tempo
+  why:         Dagomba music, a clipped beat at 121 bpm (energy 0.78 on Spotify); the title may name the gungon, the Dagomba drum, keeping the thread to the drummers who carry lineage, an unchecked reading (staccato, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30; from your Dagomba Musik 2022 playlist)
   spotify_uri: spotify:track:3AYHIaI46wnT42yOTW1YcY
   spotify_url: https://open.spotify.com/track/3AYHIaI46wnT42yOTW1YcY
 
-[song 4]
-  n:           4
-  title:       Ancestors Dance
-  artist:      Yom
-  album:       Celebration
-  duration:    2:48
-  segments:    staccato
-  confidence:  0.3
-  borrowed:    no
-  why:         The title is the theme: a clarinet-led klezmer dance, bright and clipped. Wordless (staccato, confidence 0.3; from Spotify (not on your playlists)); join +12% felt tempo
-  spotify_uri: spotify:track:3ED7zy3dnnO2rSqHpSMG49
-  spotify_url: https://open.spotify.com/track/3ED7zy3dnnO2rSqHpSMG49
-
 [song 5]
   n:           5
+  title:       Nsuhu Ma Ya
+  artist:      Don Sigli
+  album:       Nsuhu Ma Ya
+  duration:    3:40
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         New in version 2, to bring Staccato up to its share: Don Sigli again, at 124 bpm (energy 0.82 on Spotify), a step up in drive into the Chaos (staccato, confidence 0.35: a reading of the style; from your Dagomba Musik 2022 playlist)
+  spotify_uri: spotify:track:3b5vEtuSh0gSDokqInp5h9
+  spotify_url: https://open.spotify.com/track/3b5vEtuSh0gSDokqInp5h9
+
+[song 6]
+  n:           6
   title:       Berabeorn
   artist:      Sowulo
   album:       Mann
   duration:    3:39
   segments:    chaos
-  confidence:  0.3
+  confidence:  0.9
   borrowed:    no
-  why:         Northern ancestors: a driving, loud, wordless Norse folk piece (energy 0.74, instrumentalness 0.89 on Spotify). Wordless Chaos for the detector (chaos, confidence 0.3; from your Norse Instrumental playlist); join -0% felt tempo
+  why:         Northern ancestors: a driving, loud, wordless Norse folk piece (energy 0.74, instrumentalness 0.89 on Spotify) (chaos, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30; from your Norse Instrumental playlist)
   spotify_uri: spotify:track:5bXHlSagyuAPbtfySZi3qC
   spotify_url: https://open.spotify.com/track/5bXHlSagyuAPbtfySZi3qC
 
-[song 6]
-  n:           6
+[song 7]
+  n:           7
+  title:       The Path to Valhalla
+  artist:      Zergananda
+  album:       The Path to Valhalla
+  duration:    4:50
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         New in version 2, to bring Chaos up to its share: Norse ancestors again, loud and driving (energy 0.77 on Spotify), with voices. Spotify's 176 is probably double time; felt about 88 (chaos, confidence 0.3: a reading of the style; from your Norse Instrumental playlist)
+  spotify_uri: spotify:track:5Y0890ieCPQ7InnCOMbpYm
+  spotify_url: https://open.spotify.com/track/5Y0890ieCPQ7InnCOMbpYm
+
+[song 8]
+  n:           8
   title:       Sceadugenga
   artist:      Sowulo
   album:       Mann
   duration:    3:11
   segments:    chaos
-  confidence:  0.3
+  confidence:  0.9
   borrowed:    no
-  why:         The 'shadow-walker': the loudest Sowulo track in your playlist (energy 0.83), a haunted, pounding dance. Chaos is a guess (chaos, confidence 0.3; from your Norse Instrumental playlist); join -4% felt tempo
+  why:         The 'shadow-walker': the loudest Sowulo track in your playlist (energy 0.83), a haunted, pounding dance (chaos, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30; from your Norse Instrumental playlist)
   spotify_uri: spotify:track:7p3nkSs9QfaxhtzsTZGQfE
   spotify_url: https://open.spotify.com/track/7p3nkSs9QfaxhtzsTZGQfE
 
-[song 7]
-  n:           7
-  title:       Helvegen II
-  artist:      Wardruna
-  album:       Helvegen II
-  duration:    6:44
-  segments:    lyrical
-  confidence:  0.3
-  borrowed:    no
-  why:         The road of the dead in Norse tradition: slow, chanted and sung over frame drums. Spotify's 150 is probably double time; felt about 75 (lyrical, confidence 0.3; from Spotify (not on your playlists)); join +15% felt tempo
-  spotify_uri: spotify:track:77CxkNmZPE71BPeNtnhGhC
-  spotify_url: https://open.spotify.com/track/77CxkNmZPE71BPeNtnhGhC
-
-[song 8]
-  n:           8
+[song 9]
+  n:           9
   title:       Ever New
   artist:      Beverly Glenn-Copeland
   album:       Keyboard Fantasies
@@ -119,25 +132,25 @@ gaps:
   segments:    lyrical
   confidence:  0.3
   borrowed:    no
-  why:         A warm, layered synth and voice piece about what continues: thankfulness for those who came before. Lyrical is a guess; it could be Flowing (lyrical, confidence 0.3; from Spotify (not on your playlists)); join +32% felt tempo
+  why:         A warm, layered synth and voice piece about what continues: thankfulness for those who came before. Lyrical is a guess; it could be Flowing (lyrical, confidence 0.3; from Spotify (not on your playlists))
   spotify_uri: spotify:track:6nXk3XcfNmwtig7acQxRbc
   spotify_url: https://open.spotify.com/track/6nXk3XcfNmwtig7acQxRbc
 
-[song 9]
-  n:           9
+[song 10]
+  n:           10
   title:       The Crow on the Cradle
   artist:      Lady Maisery
   album:       Mayday
   duration:    4:10
   segments:    lyrical
-  confidence:  0.35
+  confidence:  0.9
   borrowed:    no
-  why:         A lullaby handed down the generations, sung in harmony. Spotify's 127 is probably double time; felt about 64 (lyrical, confidence 0.35; from your Quaker Songs playlist); join +29% felt tempo
+  why:         A lullaby handed down the generations, sung in harmony; Spotify's 127 is probably double time, felt about 64 (lyrical, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30; from your Quaker Songs playlist)
   spotify_uri: spotify:track:5ml0tnml9gm5tI2ZgVnX52
   spotify_url: https://open.spotify.com/track/5ml0tnml9gm5tI2ZgVnX52
 
-[song 10]
-  n:           10
+[song 11]
+  n:           11
   title:       Four Women
   artist:      Nina Simone (artist assumed: your link gave the title only)
   album:       Unchecked
@@ -145,20 +158,32 @@ gaps:
   segments:    stillness
   confidence:  0.3
   borrowed:    no
-  why:         Four generations of Black women, each a portrait of what was inherited. Duration (about 4:27) and tempo (about 60) are from memory, not Spotify: check them in the app. Stillness is a guess; it could be Lyrical (stillness, confidence 0.3; from your link); join -6% felt tempo
+  why:         Four generations of Black women, each a portrait of what was inherited. Duration (about 4:27) and tempo (about 60) are from memory, not Spotify: check them in the app. Stillness is a guess; it could be Lyrical (stillness, confidence 0.3; from your link)
   spotify_uri: spotify:track:7urjzeGBtfHdwWmfYJjdAp
   spotify_url: https://open.spotify.com/track/7urjzeGBtfHdwWmfYJjdAp
 
-[song 11]
-  n:           11
+[song 12]
+  n:           12
   title:       Nada te turbe - Accompaniment
   artist:      Taizé
   album:       Taizé Instrumental 1
   duration:    4:44
   segments:    stillness
-  confidence:  0.35
+  confidence:  0.9
   borrowed:    no
-  why:         A slow, wordless chant tune: 'let nothing disturb you', the old prayer of a line of ancestors. A quiet end (stillness, confidence 0.35; from your Taizé Instrumental playlist); join +7% felt tempo
+  why:         A slow, wordless chant tune: 'let nothing disturb you', the old prayer of a line of ancestors (stillness, confidence 0.9: John's mark on the 5 Dec dance of Ancestors wave 30; from your Taizé Instrumental playlist)
   spotify_uri: spotify:track:7K3pCH0miz5DmKL8lBdyxl
   spotify_url: https://open.spotify.com/track/7K3pCH0miz5DmKL8lBdyxl
 
+[song 13]
+  n:           13
+  title:       In manus tuas pater - Accompaniment
+  artist:      Taizé
+  album:       Taizé Instrumental 2
+  duration:    4:02
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         New in version 2, to bring Stillness up to its share: 'into your hands, Father', a wordless Taizé tune at 68 bpm (energy 0.05 on Spotify) (stillness, confidence 0.35: a reading of the style; from your Taizé Instrumental playlist)
+  spotify_uri: spotify:track:1bUWJA4sxJxs4wD1gbbH6v
+  spotify_url: https://open.spotify.com/track/1bUWJA4sxJxs4wD1gbbH6v
