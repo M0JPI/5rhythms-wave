@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.10";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.11";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -509,6 +509,15 @@ function drawGlyph(ctx, key, cx, cy, r, col, lw){
   if (key === "lyrical"){ ctx.beginPath(); ctx.arc(cx + r*0.70, cy - r*0.52, r*0.09, 0, 2*Math.PI); ctx.fill(); }
   if (key === "stillness"){ ctx.beginPath(); ctx.arc(cx, cy, r*0.13, 0, 2*Math.PI); ctx.fill(); }
   ctx.restore();
+}
+// The rhythm buttons' glyphs as SVG, not canvas: the browser keeps vector drawings itself, so they can't be
+// dropped while the app is in the background (Chrome on Android blanked the canvas ones, 5 Dec 2026).
+function glyphSvg(key, col){
+  const r = 10, c = 13, pts = glyphPts(key, r), f = n => n.toFixed(2), sw = 1.56, colour = css(col);
+  let inner = pts.length ? `<path d="${pts.map(([x,y], i) => (i ? "L" : "M") + f(c+x) + " " + f(c+y)).join("")}" fill="none"/>` : "";
+  if (key === "lyrical") inner += `<circle cx="${f(c + r*0.70)}" cy="${f(c - r*0.52)}" r="${f(r*0.09)}" fill="${colour}" stroke="none"/>`;
+  if (key === "stillness") inner += `<circle cx="${c}" cy="${c}" r="${f(r*0.13)}" fill="${colour}" stroke="none"/>`;
+  return `<svg class="gl" viewBox="0 0 26 26" aria-hidden="true" stroke="${colour}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="${c}" cy="${c}" r="${r}"/>${inner}</svg>`;
 }
 function starBurst(ctx, cx, cy, r, col = STAR_GOLD){
   ctx.save(); ctx.strokeStyle = css(col); ctx.fillStyle = css(col); ctx.lineWidth = Math.max(1, r*0.09); ctx.lineCap = "round";
@@ -1057,8 +1066,6 @@ function layout(){
   const changed = !G.R || Math.abs(G.R - R) > 0.5 || G.dpr !== dpr;
   G = Object.assign(G, {W, H, dpr, cx:W/2, cy:H/2, ctx:cv.getContext("2d")});
   if (changed){ G.R = R; G.wheel = {lit:buildWheel("lit"), dim:buildWheel("dim")}; G.egg = buildEgg(); P.ready = false; }
-  document.querySelectorAll(".rb canvas").forEach(c => { const k = c.dataset.k, s = 2*dpr*13; c.width = c.height = Math.round(s*2);
-    const ctx = c.getContext("2d"); drawGlyph(ctx, k, s, s, s*0.78, css(k === "chaos" ? [176,232,64] : tint(BY[k].colour, 0.85)), s*0.12); });
   buildMap(true);
 }
 function stripHalf(R){           // how far "Childhood" (Staccato) and "Death" (Stillness) reach across from the centre, plus a margin
@@ -1104,7 +1111,7 @@ function init(){
   for (const id of Object.values(S.plan)) if (id && !PLANS[id]) for (const m of MODES) if (S.plan[m] === id) S.plan[m] = null;
   const rb = $("rbtns");
   rb.innerHTML = RH.map((r, i) => `<button class="rb${r.key === "chaos" ? " chaos" : ""}" data-k="${r.key}" style="--c:${css(r.colour)};--l:${css(tint(r.colour,0.35))}">
-    <canvas data-k="${r.key}"></canvas><span><small>${i+1}</small>${r.name}</span></button>`).join("");
+    ${glyphSvg(r.key, r.key === "chaos" ? [176,232,64] : tint(r.colour, 0.85))}<span><small>${i+1}</small>${r.name}</span></button>`).join("");
   rb.addEventListener("click", e => { const b = e.target.closest(".rb"); if (b) mark(b.dataset.k); });
   for (const m of ["dance","massage"]) $("tab-" + m).addEventListener("click", () => setMode(m));
   $("albumsBtn").onclick = albumsSheet;

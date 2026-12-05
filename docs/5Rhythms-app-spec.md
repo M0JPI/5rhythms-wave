@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.10 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.11 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -491,5 +491,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.6 | Phone: the update bar, once dismissed, comes back when a newer build is out |
 | v11.0.7–v11.0.9 | Doc only: backlog K3 Split the spec by app (common core, a web app spec and a Windows spec); Ancestors wave 30 and 56 revised to version 2 from the first dance of the 30 (Ancestors Dance is Flowing); the web app takes the number with the spec |
 | v11.0.10 | Web app: the wheel draws the five role icons (footprints, notes, nib, masks, hands) beside each practice word, from the Windows wheel's drawings |
+| v11.0.11 | Web app: the rhythm buttons' glyphs are drawn as SVG, so Android can't blank them while the app is in the background |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.
