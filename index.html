@@ -4790,7 +4790,6 @@ function menuSheet(){
     <button class="row" id="mBreath"><b>Breath cue: ${S.breath[S.mode] ? "on" : "off"}</b><span>In ${S.mode === "dance" ? "the dance" : S.mode}: the wheel brightens over 4 s as you breathe in, dims over 6 s out</span></button>
     <div class="row"><b>${S.mode === "dance" ? "Free wave length" : "Session length without a plan"}</b><span class="seg">${(S.mode === "dance" ? [30,45,50,60,75] : [20,30,45,60]).map(m => `<button data-min="${m}" class="${(S.mode === "dance" ? S.freeMin : S.minutes) === m ? "on" : ""}">${m} min</button>`).join("")}</span></div>
     <button class="row" id="mFull"><b>Full screen</b><span>The buttons at the top hide; Back, or a swipe down from the top edge, or Esc leaves it (F with a keyboard)</span></button>
-    <button class="row" id="mWelcome"><b>The welcome</b><span>What this is, and how to begin</span></button>
     <button class="row" id="mExport"><b>Export dance marks (${n})</b><span>In marks.txt form, to add to the Windows app</span></button>
     <h3>How it works</h3>
     <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a plan's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
@@ -4798,7 +4797,8 @@ function menuSheet(){
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (50 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
     <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Massage and lovemaking marks are never kept. Dance marks on a plan are kept on this phone until you export and clear them.</p>
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
-    <p class="credits">${esc(SOURCES_LINE)} Web version 1.2, from the Windows app v10.4.</p>`);
+    <p class="credits">${esc(SOURCES_LINE)} Web version 1.2, from the Windows app v10.4.</p>
+    <button class="btn" id="mWelcome">Show the welcome 🌈</button>`);
 }
 function exportText(){
   const d = new Date(), date = d.toISOString().slice(0,10), lines = [
@@ -4926,7 +4926,7 @@ function init(){
 }
 function welcomeSheet(){       // shown once, the first time the app opens on a phone
   store.set("welcomed", true);
-  openSheet(`<h2>Welcome, dear one 🌈</h2>
+  openSheet(`<h2>Welcome, Faerie 🌈🧚‍♂️</h2>
     <p>This is the 5Rhythms wave on a wheel: Flowing, Staccato, Chaos, Lyrical and Stillness, Gabrielle Roth's map from inertia to ecstasy, here for you to dance, touch and love by.</p>
     <h3>To begin</h3>
     <p class="d"><b>Albums ▾</b>: choose a whole wave, start its first song in Spotify and tap ▶ together. Or just tap ▶ in <b>Dance</b> for a free wave, and tap 1–5 as the rhythm changes in you.</p>
