@@ -1,8 +1,8 @@
 # 5Rhythms app spec — 5Rhythms Wave
 
-> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
+> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.25 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.26 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -265,7 +265,7 @@ The project is one long conversation, so Claude.ai will compact it: earlier turn
 - **Numbers:** the spec, the phone app and the Windows app share one numbering (from v11.0, 5 Dec 2026): the phone app always carries the spec's number (`APP_VERSION` in `app.js`, shown in ☰), and the Windows app takes the spec's number only when it changes (now v10.4), so a Windows ZIP's number says the spec version it was built with; raise the one at the top on every change (a doc-only change takes a point number, e.g. 7.2.1); a reference doc's version line says the version it last changed in, and its change gets a line in this core's history too.
 - **Privacy:** no encounter sites, sealed-set results or private tracks.
 - **Saving:** the master copies are `5Rhythms-app-spec.md` and the three `ref/` docs in the library; copies ship in the app ZIP's `docs` folder, all four side by side (from v8.5; before, the core was at the ZIP's top and the reference docs in `ref`). Start from a local copy and check it against the library's copy (the version line, and any change another thread made since), keeping those changes. The app ZIP's copy (unzip just the doc concerned) is current only until a doc-only change: `project_read` gives the library's copy as text, not a file, and a long file is never retyped, so when the ZIP's version line is older, ask John to attach the `.md` he was last sent, in one line, before starting. Edit it in place (small edits, never retyping the doc), put it back in the library as that file (`project_write` with `local_path`, to the same path), and in the app thread put the same file in the new ZIP.
-- **The public copy:** after saving, make the repository's `docs/` with `python3 build/public_docs.py <folder holding the core and ref/>` in a clone of `M0JPI/5rhythms-wave`, and push. The public copy leaves out "Your to-do" and the Windows-only procedures (split Test logs, detector analysis, check a Test run, what to collect next, tag the library) and `ref/5Rhythms-ref-detector.md`; never put encounter sites, sealed-set results or private tracks in any copy.
+- **The public copy:** after saving, make the repository's `docs/` with `python3 build/public_docs.py <folder holding the core and ref/>` in a clone of `M0JPI/5rhythms-wave`, and push. The public copy leaves out "Your to-do" and the Windows-only procedures (split Test logs, detector analysis, check a Test run, what to collect next, tag the library) and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md` (Windows-only; the code doc lists the sealed recordings); never put encounter sites, sealed-set results or private tracks in any copy.
 - **Every save** also sends John each changed `.md` file itself, so he can read it rendered, then says in the conversation what changed.
 
 # Part 3 — Procedures
@@ -506,5 +506,6 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.23 | Web app: redrawing follows Chrome's guidance for installed web apps: no redraw on returning to the app; a redraw only on canvas context loss (Chrome's events), an emptied layer, a size or pixel-ratio change (ResizeObserver, matchMedia) or the fonts loading, done once in the next frame; nothing polls; saving on hide, `pagehide` and `freeze` |
 | v11.0.24 | Web app: the selected Chaos button's icon is black again (the rule that darkened it still named the old canvas, not the SVG used since v11.0.11) |
 | v11.0.25 | Web app: a quicker return: a plain open of the app shows the saved copy at once and refreshes it in the background (after Android closes the app in the background, nothing waits for the network); Update and Reset still ask the network first |
+| v11.0.26 | Doc only: the public `docs/` no longer holds `ref/5Rhythms-ref-code.md` (Windows-only, and it lists the sealed recordings); web app 11.0.26 |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.

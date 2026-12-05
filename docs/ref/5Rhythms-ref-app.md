@@ -1,6 +1,6 @@
 # 5Rhythms app spec — reference: app behaviour and files
 
-> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
+> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
 Version 11.0.1 · 5 December 2026 (the version this doc last changed in). One of four reference docs of the spec, this one for the Windows app (its plan file serves the phone app too); its core, `5Rhythms-app-spec.md`, is read first, and its Part 4 index says which doc holds each section named in quotes. Here, as in the core, "this doc" means the spec. This one: how the app chooses the rhythm and draws the map, and the files it keeps (plans, feedback, free waves, the track library, track names), John's Spotify playlist exports, with the borrowing rules: for planning, tagging and what to collect next.
 
