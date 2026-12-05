@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.38";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.39";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -897,9 +897,10 @@ function drawMap(frac){
     if (fw.painted[i] > 0.005){ ctx.fillStyle = css(BY[k].colour, 0.37); ctx.fillRect(x0, top, Math.max(1, bw*fw.painted[i]), MAP.mh*d); } });
   ctx.drawImage(MAP.img, 0, top);
   if (MAP.star != null){ const r = MAP.mh*0.48*d; starBurst(ctx, MAP.star*cv.width, top - r*0.0 + MAP.mh*0.12*d, r); }
-  const mx = Math.round(clamp(frac, 0, 1)*(cv.width - 1)), st = MAP.strand, k = clamp(Math.floor(frac*(st.length - 1)), 0, st.length - 1);
+  const fx = clamp(frac, 0, 1), mx = Math.round(fx*(cv.width - 1)), st = MAP.strand;
+  const fi = fx*(st.length - 1), k0 = Math.min(st.length - 2, Math.floor(fi)), ky = st[k0][1] + (st[k0 + 1][1] - st[k0][1])*(fi - k0);   // between two points of the strand: no stepping
   ctx.strokeStyle = css(mix(BG, INK, 0.35)); ctx.lineWidth = d; ctx.beginPath(); ctx.moveTo(mx + 0.5, top); ctx.lineTo(mx + 0.5, cv.height); ctx.stroke();
-  ctx.fillStyle = "rgb(255,246,230)"; ctx.beginPath(); ctx.arc(mx, top + st[k][1], 4.5*d, 0, 2*Math.PI); ctx.fill();
+  ctx.fillStyle = "rgb(255,246,230)"; ctx.beginPath(); ctx.arc(fx*(cv.width - 1) + 0.5, top + ky, 4.5*d, 0, 2*Math.PI); ctx.fill();
 }
 
 // ------------------------------------------------------------------ the frame
@@ -967,7 +968,12 @@ function frame(ts){
   if (prevKey && fa < 0.5) word(prevKey, 1 - fa*2); else word(key, prevKey ? (fa - 0.5)*2 : 1);
   // the map's marker and the clock line
   const L = length(), el = S.mode === "dance" ? clockTime() : sessTime();
-  drawMap(S.mode === "dance" && !curPlan() ? freeWave(key).x : el/L);
+  // the white dot: follows the music's place exactly while it moves on, and glides (about a third of a second) when
+  // the place jumps (another rhythm marked in the free wave, a step or song skipped, start again, a new plan), so it
+  // never leaps from one band to another
+  const tgt = S.mode === "dance" && !curPlan() ? freeWave(key).x : el/L, dd = tgt - (frame.mapX ?? tgt);
+  frame.mapX = Math.abs(dd) < 0.002 ? tgt : frame.mapX + dd*Math.min(1, dt/0.33);
+  drawMap(frame.mapX);
   if (t - (frame.lab || 0) > 0.25){ frame.lab = t; labels(); }
 }
 
