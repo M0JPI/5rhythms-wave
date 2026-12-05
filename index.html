@@ -46,6 +46,7 @@ body.fs #hdr{display:none}
 .rb.on span{color:#fff}
 .rb.chaos.on{background:repeating-linear-gradient(45deg,#e4a00e 0 9px,#58b69c 9px 18px)}
 .rb.chaos.on span{color:#1b1208;font-weight:600}
+.rb.chaos.on canvas{filter:brightness(.18)}
 #transport{display:flex;gap:5px;padding:3px 8px;flex:none}
 #transport button{flex:1;height:42px;border-radius:10px;background:var(--bg2);font-size:17px}
 #transport #play{flex:1.6;background:#3a2647;color:#fff}
@@ -129,7 +130,7 @@ code{font-size:12.5px;color:var(--gold)}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>window.APP_BUILD = "26b4a732";</script>
+<script>window.APP_BUILD = "52de2af8";</script>
 </head>
 <body>
 <div id="app">
@@ -4921,7 +4922,7 @@ function layout(){
   G = Object.assign(G, {W, H, dpr, cx:W/2, cy:H/2, ctx:cv.getContext("2d")});
   if (changed){ G.R = R; G.wheel = {lit:buildWheel("lit"), dim:buildWheel("dim")}; G.egg = buildEgg(); P.ready = false; }
   document.querySelectorAll(".rb canvas").forEach(c => { const k = c.dataset.k, s = 2*dpr*13; c.width = c.height = Math.round(s*2);
-    const ctx = c.getContext("2d"); drawGlyph(ctx, k, s, s, s*0.78, css(k === "chaos" ? [40,30,20] : tint(BY[k].colour, 0.85)), s*0.12); });
+    const ctx = c.getContext("2d"); drawGlyph(ctx, k, s, s, s*0.78, css(k === "chaos" ? [176,232,64] : tint(BY[k].colour, 0.85)), s*0.12); });
   buildMap(true);
 }
 function sizeStage(){
