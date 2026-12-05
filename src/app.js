@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.19";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.20";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -744,7 +744,7 @@ function buildEgg(){
 }
 
 // ------------------------------------------------------------------ particles (vis_base.Particles), on the phone fewer of them
-const N = 240;
+const N = 600, N_DOTS = 240;   // 600 as on Windows; the dance's dots show the first 240 (fewer on the phone)
 const P = {x:new Float32Array(N), y:new Float32Array(N), vx:new Float32Array(N), vy:new Float32Array(N), life:new Float32Array(N),
   seed:new Float32Array(N), size:new Float32Array(N), hx:new Float32Array(N), hy:new Float32Array(N), ph:new Float32Array(N), ready:false};
 for (let i = 0; i < N; i++){ P.seed[i] = Math.random()*6.283; P.size[i] = Math.random()*0.8 + 0.6; P.ph[i] = P.seed[i]; P.hx[i] = 1; }
@@ -755,6 +755,9 @@ function respawn(i){
 function stepParticles(dt, act, t, beat){
   if (!P.ready){ for (let i = 0; i < N; i++){ respawn(i); P.life[i] = Math.random(); } P.ready = true; }
   const R = G.R, cx = G.cx, cy = G.cy, level = 0.3, kick = 0.35, energy = 0.3 + level, sc = R/300;
+  // lovemaking's Lyrical moves at the Windows app's pace for the wheel's size (its forces are in pixels, on a wheel of
+  // about 650 px radius), so the sperm rise as slowly, against the wheel, as there
+  const lsc = S.mode === "lovemaking" ? R/650 : sc;
   const fade = 0.06 + 0.12*act.chaos + 0.05*act.staccato - 0.03*act.stillness;
   for (let i = 0; i < N; i++){
     const rx = P.x[i] - cx, ry = P.y[i] - cy, dist = Math.hypot(rx, ry) + 1e-3, ux = rx/dist, uy = ry/dist, tx = -uy, ty = ux;
@@ -767,8 +770,8 @@ function stepParticles(dt, act, t, beat){
       const d = 1 - a*Math.min(1, dt*9); P.vx[i] *= d; P.vy[i] *= d; }
     if ((a = act.chaos) > 0.01){ const g = 520*(0.4 + level + kick)*sc;
       ax += a*((Math.random()*2 - 1)*1.7*g + ux*(R*1.4 - dist)*0.25); ay += a*((Math.random()*2 - 1)*1.7*g + uy*(R*1.4 - dist)*0.25); }
-    if ((a = act.lyrical) > 0.01){ const sway = Math.sin(t*1.3 + P.seed[i]*3);   // as the Windows app's (vis_base), sperm included
-      ax += a*(sway*55*sc + ux*(R*1.3 - dist)*0.05); ay += a*(-45*sc + uy*(R*1.3 - dist)*0.05); }
+    if ((a = act.lyrical) > 0.01){ const sway = Math.sin(t*1.3 + P.seed[i]*3), k = lsc;   // as the Windows app's (vis_base)
+      ax += a*(sway*55*k + ux*(R*1.3 - dist)*0.05); ay += a*(-45*k + uy*(R*1.3 - dist)*0.05); }
     if ((a = act.stillness) > 0.01){ ax += a*(ux*(R*1.18 - dist)*0.25 + tx*6*sc); ay += a*(uy*(R*1.18 - dist)*0.25 + ty*6*sc);
       const d = 1 - a*Math.min(1, dt*2.5); P.vx[i] *= d; P.vy[i] *= d; }
     P.vx[i] += ax*dt; P.vy[i] += ay*dt; const damp = 1 - Math.min(1, dt*0.9); P.vx[i] *= damp; P.vy[i] *= damp;
@@ -788,12 +791,14 @@ function stepParticles(dt, act, t, beat){
 }
 function drawSperm(ctx, x, y, hx, hy, ph, size, col, alpha){
   const rr = 2.3*size, len = 15*size, amp = 2.4*size, px = -hy, py = hx;
-  ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(0.6, size*0.55);
+  ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(0.6, size*0.45);
   ctx.beginPath();
   for (let j = 0; j <= 8; j++){ const s = j/8, back = rr*0.9 + len*s, sw = amp*s*Math.sin(ph - s*6.283*1.2);
     const qx = x - hx*back + px*sw, qy = y - hy*back + py*sw; j ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy); }
   ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(x, y, rr*1.25, rr*0.85, Math.atan2(hy, hx), 0, 2*Math.PI); ctx.fill();
+  const bx = x - hx*rr*0.9, by = y - hy*rr*0.9;            // the head: two circles make an oval (as on Windows)
+  ctx.beginPath(); ctx.arc(x, y, rr, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + (bx - x)*0.5, y + (by - y)*0.5, rr*0.8, 0, 2*Math.PI); ctx.fill();
 }
 
 // ------------------------------------------------------------------ the map (ornaments.build_track_map)
@@ -896,9 +901,13 @@ function frame(ts){
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
   if (!Z){
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
-  for (let i = 0; i < N; i++){
+  // the sperm as on Windows (visual._sperm): all 600, pale (the rhythm's colour lightened twice), solid, at full colour
+  // once a quarter into their life; heads a little smaller against the wheel than the phone's first ones
+  const spBase = tint(tint(col, 0.15), 0.5), spBright = 0.22 + 0.32*0.3 + 0.22*0.35;
+  for (let i = 0; i < (sperm ? N : N_DOTS); i++){
     const life = P.life[i], aBase = sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness);
-    if (sperm){ drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*G.R/300*1.1, css(pc), clamp(life*1.5, 0, 0.9)); continue; }
+    if (sperm){ if (life <= 0.05) continue; const k = clamp(spBright*2.8*Math.min(1, life*4), 0, 1);
+      drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*1.25*G.R/430, css(spBase.map(c => c*k)), 1); continue; }
     ctx.globalAlpha = aBase*0.9; ctx.fillStyle = css(pc); ctx.beginPath(); ctx.arc(P.x[i], P.y[i], P.size[i]*1.6*G.R/300 + 0.6, 0, 2*Math.PI); ctx.fill();
   }
   }

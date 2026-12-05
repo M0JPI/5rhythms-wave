@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.19 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.20 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -32,7 +32,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **The Rhythms of Lovemaking** is a switch on the dance, not a tab: the **Lovemaking mode** checkbox at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on the plan playing, sharing its plan and clock. A lovemaking plan (`shape: lovemaking`) turns it on; any other plan or album opens in the dance.
 - **◀ and ▶▏** move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes, as Windows v10.3).
 - **Lovemaking's Stillness** (v11.0.14): the sperm turn to point inward, at the wheel and the egg, while they drift round it (turning smoothly, as in the Windows app's encounter modes).
-- **Lyrical's particles** (v11.0.19): the Windows app's Lyrical exactly, the sperm in lovemaking too: a steady rise, a wide floating sway, a weak pull to a ring at 1.3 R; they start anywhere round the wheel just outside it and fade or leave as in Windows (v11.0.15–v11.0.18 tried other paths and were taken back).
+- **The sperm** (lovemaking; v11.0.20, as the Windows app's `visual._sperm`): 600 of them (the dance shows 240 dots), pale (the rhythm's colour lightened twice), solid, full colour once a quarter into their life, heads made of two circles. **Lyrical** moves them exactly as the Windows app does (a steady rise, a wide floating sway, a weak pull to a ring at 1.3 R; v11.0.19), at the Windows pace for the wheel's size (its forces are in pixels on a wheel of about 650 px radius); v11.0.15–v11.0.18 tried other paths and were taken back.
 - **The breath cue** (☰): the wheel brightens over 4 s as you breathe in and dims over 6 s out; on in massage by default.
 
 ## Albums and Plans
@@ -48,7 +48,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 ## ☰ (settings)
 
-Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.19 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.20 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
 The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 
