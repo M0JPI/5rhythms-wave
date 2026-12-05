@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.2 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.3 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -16,7 +16,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 
 - **Portrait** on a phone: the header, the wheel, the map, the five rhythm buttons, the controls, the footer and the panel, top to bottom.
 - **Side by side** when the screen is wider than tall (at least 560 px; a phone in landscape, a tablet or a Chromebook): the wheel on the left, the rest on the right.
-- **Wheel sizes:** a tap on the wheel steps it large, medium, small, so more of the panel shows. Small keeps the wheel big and crops its outer bands: across the full width in portrait; side by side, a narrow strip 27% of the width with the wheel a little taller than the screen (v10.6.7).
+- **Wheel sizes:** a tap on the wheel steps it large, medium, small, so more of the panel shows. Small keeps the wheel big and crops its outer bands: across the full width in portrait; side by side, a narrow strip with the wheel a little taller than the screen, its width worked out from the wheel's size so its edges sit just outside "Seeing · actor" (Lyrical) and "Knowing · poet" (Chaos), whatever the screen (`stripHalf`, v11.0.3; at most half the width).
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour).
@@ -45,7 +45,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 ## ☰ (settings)
 
-Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.2 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.3 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
 The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 

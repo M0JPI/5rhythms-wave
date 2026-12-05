@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.2";   // the spec's version number: the phone app, the spec and the Windows app share one numbering
+const APP_VERSION = "11.0.3";   // the spec's version number: the phone app, the spec and the Windows app share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -952,11 +952,22 @@ function layout(){
     const ctx = c.getContext("2d"); drawGlyph(ctx, k, s, s, s*0.78, css(k === "chaos" ? [176,232,64] : tint(BY[k].colour, 0.85)), s*0.12); });
   buildMap(true);
 }
+function stripHalf(R){           // how far "Seeing" and "poet" reach from the wheel's centre, across, plus a margin
+  const ctx = stripHalf.ctx || (stripHalf.ctx = document.createElement("canvas").getContext("2d"));
+  const [f0, f1] = RINGS.practice, r = R*(f0 + f1)/2, px = R*0.050; ctx.font = `${px}px ${SANS}`;
+  const reach = (rh, mid) => { const w = ctx.measureText(`${rh.practice} · ${rh.role}`).width,
+    span = w*Math.min(1, rad(72*0.80)*r/Math.max(1, w), R*(f1 - f0)*0.80/(px*0.95))/r*180/Math.PI;
+    return r*Math.abs(Math.sin(rad(mid + (mid > 180 ? span/2 : -span/2)))) + px*0.6; };
+  return Math.max(reach(BY.lyrical, KEYS.indexOf("lyrical")*72), reach(BY.chaos, KEYS.indexOf("chaos")*72)) + R*0.03;
+}
 function sizeStage(){
   const land = innerWidth > innerHeight*1.05 && innerWidth >= 560;
   document.body.classList.toggle("land", land);
   const st = $("stage");
-  if (land){ st.style.width = Math.round($("main").clientWidth*[0.5, 0.41, 0.27][S.wheel]) + "px"; st.style.height = ""; return; }
+  if (land){ const mw = $("main").clientWidth;
+    // the smallest wheel side by side: a narrow strip, its edges just outside "Seeing" (Lyrical) and "poet" (Chaos)
+    st.style.width = Math.round(S.wheel === 2 ? Math.min(mw*0.5, 2*stripHalf($("main").clientHeight/2/0.95)) : mw*[0.5, 0.41][S.wheel]) + "px";
+    st.style.height = ""; return; }
   st.style.width = "100%";
   const fixed = ["hdr","mapwrap","rbtns","transport","foot"].reduce((s,id) => s + $(id).offsetHeight, 0);
   const W = st.clientWidth, avail = $("app").clientHeight - fixed;
