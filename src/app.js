@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.12";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.13";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -888,27 +888,27 @@ function frame(ts){
   // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
   if (S.breath[S.mode]){ const p = t % 10, b = p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : 0.5 + 0.5*Math.cos(Math.PI*(p - 4)/6);
     ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
-  if (Z){ const L = length(), el = S.mode === "dance" ? clockTime() : sessTime();
-    drawMap(S.mode === "dance" && !curPlan() ? freeWave(key).x : el/L); if (t - (frame.lab || 0) > 0.25){ frame.lab = t; labels(); } return; }
-  // the particles
+  // the particles (resting while zoomed in)
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
+  if (!Z){
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
   for (let i = 0; i < N; i++){
     const life = P.life[i], aBase = sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness);
     if (sperm){ drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*G.R/300*1.1, css(pc), clamp(life*1.5, 0, 0.9)); continue; }
     ctx.globalAlpha = aBase*0.9; ctx.fillStyle = css(pc); ctx.beginPath(); ctx.arc(P.x[i], P.y[i], P.size[i]*1.6*G.R/300 + 0.6, 0, 2*Math.PI); ctx.fill();
   }
+  }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-  if (sperm && eggA > 0.01){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
+  if (sperm && eggA > 0.01 && !Z){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
     drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, css(mix([246,244,240], col, 0.15)), 0.92*eggA); ctx.globalAlpha = 1; }
-  // the hub: Breathe, and what the rhythm asks (the old word fades out, then the new one in: never both)
-  const per = BREATH[key], br = 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = G.R*0.165*(0.95 + 0.07*br);
-  for (let i = 6; i > 0; i--){ ctx.fillStyle = css(mix(BG, col, 0.10*(7 - i)/6)); ctx.beginPath(); ctx.arc(G.cx, G.cy, r0 + i*G.R*0.006*(0.5 + br), 0, 2*Math.PI); ctx.fill(); }
-  ctx.fillStyle = "rgb(246,244,240)"; ctx.beginPath(); ctx.arc(G.cx, G.cy, r0, 0, 2*Math.PI); ctx.fill();
+  // the hub: Breathe, and what the rhythm asks; drawn in its place on the zoomed wheel too (the old word fades out, then the new one in: never both)
+  const per = BREATH[key], br = 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
+  for (let i = 6; i > 0; i--){ ctx.fillStyle = css(mix(BG, col, 0.10*(7 - i)/6)); ctx.beginPath(); ctx.arc(zx, zy, r0 + i*zR*0.006*(0.5 + br), 0, 2*Math.PI); ctx.fill(); }
+  ctx.fillStyle = "rgb(246,244,240)"; ctx.beginPath(); ctx.arc(zx, zy, r0, 0, 2*Math.PI); ctx.fill();
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgb(40,40,46)";
-  ctx.font = `bold ${Math.round(G.R*0.068)}px ${SANS}`; ctx.fillText("Breathe", G.cx, G.cy - G.R*0.028);
+  ctx.font = `bold ${Math.round(zR*0.068)}px ${SANS}`; ctx.fillText("Breathe", zx, zy - zR*0.028);
   const fa = clamp((t - keyAt)/0.8, 0, 1), word = (k, a) => { if (!k || a < 0.02) return; ctx.globalAlpha = a;
-    ctx.fillStyle = css(mix([40,40,46], BY[k].colour, 0.7)); ctx.font = `${Math.round(G.R*0.058)}px ${SANS}`; ctx.fillText(BY[k].asks, G.cx, G.cy + G.R*0.05); ctx.globalAlpha = 1; };
+    ctx.fillStyle = css(mix([40,40,46], BY[k].colour, 0.7)); ctx.font = `${Math.round(zR*0.058)}px ${SANS}`; ctx.fillText(BY[k].asks, zx, zy + zR*0.05); ctx.globalAlpha = 1; };
   if (prevKey && fa < 0.5) word(prevKey, 1 - fa*2); else word(key, prevKey ? (fa - 0.5)*2 : 1);
   // the map's marker and the clock line
   const L = length(), el = S.mode === "dance" ? clockTime() : sessTime();
