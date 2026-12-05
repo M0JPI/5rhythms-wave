@@ -1,0 +1,96 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Endless Wave Vol. 1: No Voice-over
+created_by:       Claude.ai
+spotify_playlist: 5R · Album: Endless Wave Vol. 1: No Voice-over
+home_album:       Endless Wave Vol. 1
+spotify_album_url: https://open.spotify.com/album/6j3gIdeMnGz2XVWF83N6sD
+spotify_album_start: 7
+total_seconds:    1713.7
+gaps:
+  - The second wave of Vol. 1 in album order, the same music without the voice-over; Vol. 1 holds two whole waves, counted as two albums
+  - Body Parts is the warm-up before Flowing, so it is placed in Flowing at confidence 0.5; every other track is named by its rhythm
+  - Only the titles and lengths are used (the album is sealed for the detector); nothing measured or guessed from listening
+  - Rhythms are the track titles' own; lengths and links are Spotify's, from John's Exportify export (2 Dec 2026)
+
+[song 1]
+  n:           1
+  title:       Body Parts - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    4:55.1
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         A warm-up before the wave: Flowing, from the title and its place
+  spotify_uri: spotify:track:0sB3vC5z0L5asfDgapv2O0
+  spotify_url: https://open.spotify.com/track/0sB3vC5z0L5asfDgapv2O0
+
+[song 2]
+  n:           2
+  title:       Flowing - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    4:26.6
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:25tTsK8rVn5UumRtBrRW56
+  spotify_url: https://open.spotify.com/track/25tTsK8rVn5UumRtBrRW56
+
+[song 3]
+  n:           3
+  title:       Staccato - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    3:53.8
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:37kky7DG5ThB8prAmX5hQK
+  spotify_url: https://open.spotify.com/track/37kky7DG5ThB8prAmX5hQK
+
+[song 4]
+  n:           4
+  title:       Chaos - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    3:58.6
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:5X8iUm7EkqAI4AgR0DcZTU
+  spotify_url: https://open.spotify.com/track/5X8iUm7EkqAI4AgR0DcZTU
+
+[song 5]
+  n:           5
+  title:       Lyrical - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    4:55.4
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:45rcceaGSQJgnevprojDlQ
+  spotify_url: https://open.spotify.com/track/45rcceaGSQJgnevprojDlQ
+
+[song 6]
+  n:           6
+  title:       Stillness - No Voice-over
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 1
+  duration:    6:24.2
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:73yHF7VfZFkEwZxFcs4UVK
+  spotify_url: https://open.spotify.com/track/73yHF7VfZFkEwZxFcs4UVK

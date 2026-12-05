@@ -1,0 +1,110 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Gay Daddy wave 36
+created_by:       Claude.ai
+spotify_playlist: 5R · Gay Daddy wave 36
+total_seconds:    2190.5
+gaps:
+  - Theme: Gay Daddy, from the swagger and heat of the dance floor to the tender, protective father. The links are through titles, moods and the singers' stance, not literal lyrics. Songs are from Spotify, none in your library or any earlier plan from this chat
+  - Plan check, by my count: 36:31 in all; Flowing 26.4%, Staccato 28.5%, Chaos 19.8%, Lyrical 14.3%, Stillness 11.0% (targets 20/20/20/15/25: Flowing 6 over, Staccato 9 over, Chaos 0, Lyrical 1 under, Stillness 14 under)
+  - Every rhythm is my reading of the style (0.3 to 0.4), not a tag or mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (short way round the octave): +8% +11% +10% -4% -22% +21%; flagged over 15%: Papa Was A Rolling Stone into The Boxer (-22%); The Boxer into Beautiful Boy (Darling Boy) - 2010 Remastered (+21%). Energy is unchecked: none of these songs is in your export
+  - Every song is sung and Chaos is one long live track (7:13), so the plan check will flag sung Flowing and Stillness, short Stillness and a Chaos that rests on one guess
+  - For the detector: sung Flowing, sung Stillness, funk and disco Staccato, and a long live track that may change rhythm within itself
+  - Left out for time: Cher's Strong Enough (3:44, Staccato, 123 bpm, found on Spotify). Daddy Lessons (Beyoncé) is on Spotify and is used in the separate Daddy Lessons wave; other country picks were not found or are restricted
+
+[song 1]
+  n:           1
+  title:       Sexual Healing
+  artist:      Marvin Gaye
+  album:       Midnight Love
+  duration:    3:59
+  segments:    flowing
+  confidence:  0.35
+  borrowed:    no
+  why:         A slow, warm, grown-man groove: sensual and unhurried, the Daddy as lover (flowing, confidence 0.35, 94 bpm on Spotify, sung)
+  spotify_uri: spotify:track:3VZmChrnVW8JK6ano4gSED
+  spotify_url: https://open.spotify.com/track/3VZmChrnVW8JK6ano4gSED
+
+[song 2]
+  n:           2
+  title:       Father Figure - Remastered
+  artist:      George Michael
+  album:       Ladies & Gentlemen
+  duration:    5:40
+  segments:    flowing
+  confidence:  0.35
+  borrowed:    no
+  why:         The title is the theme: a slow, smouldering plea to a protector and lover. Flowing or Lyrical: mark it (flowing, confidence 0.35, 102 bpm on Spotify, sung); join +8% tempo
+  spotify_uri: spotify:track:6eL7t6s1AL4l982wfAU8pv
+  spotify_url: https://open.spotify.com/track/6eL7t6s1AL4l982wfAU8pv
+
+[song 3]
+  n:           3
+  title:       I Want Your Love
+  artist:      CHIC
+  album:       Dance, Dance, Dance: The Best of Chic
+  duration:    6:55
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         A disco-funk classic with a sharp, clipped guitar groove: want and swagger on the floor (staccato, confidence 0.4, 113 bpm on Spotify, sung); join +11% tempo
+  spotify_uri: spotify:track:3gEO96MkIShkDIQuJRry0S
+  spotify_url: https://open.spotify.com/track/3gEO96MkIShkDIQuJRry0S
+
+[song 4]
+  n:           4
+  title:       Daddy Cool
+  artist:      Boney M.
+  album:       Take The Heat Off Me
+  duration:    3:29
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         The cheeky title song: a strutting, punchy disco beat with a shouted hook (staccato, confidence 0.4, 125 bpm on Spotify, sung); join +10% tempo
+  spotify_uri: spotify:track:3WMbD1OyfKuwWDWMNbPQ4g
+  spotify_url: https://open.spotify.com/track/3WMbD1OyfKuwWDWMNbPQ4g
+
+[song 5]
+  n:           5
+  title:       Papa Was A Rolling Stone
+  artist:      The Temptations
+  album:       Live As It Gets
+  duration:    7:13
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         A long live version of the father-leaving song: it builds and loosens over seven minutes. Chaos is a guess: mark it (chaos, confidence 0.3, 120 bpm on Spotify, sung); join -4% tempo
+  spotify_uri: spotify:track:5Lno0hPhvo7BzXVLQzDIS3
+  spotify_url: https://open.spotify.com/track/5Lno0hPhvo7BzXVLQzDIS3
+
+[song 6]
+  n:           6
+  title:       The Boxer
+  artist:      Simon & Garfunkel
+  album:       Bridge Over Troubled Water
+  duration:    5:13
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    no
+  why:         A weathered man's story, sung with warmth and a big drum fill: the older man who keeps going (lyrical, confidence 0.35, 93 bpm on Spotify, sung); join -22% tempo
+  spotify_uri: spotify:track:76TZCvJ8GitQ2FA1q5dKu0
+  spotify_url: https://open.spotify.com/track/76TZCvJ8GitQ2FA1q5dKu0
+
+[song 7]
+  n:           7
+  title:       Beautiful Boy (Darling Boy) - 2010 Remastered
+  artist:      John Lennon
+  album:       Beautiful Boy (Original Motion Picture Soundtrack)
+  duration:    4:02
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         A father's lullaby: the tender, protective side of Daddy. Spotify's 113 is probably double time; felt about 56 (stillness, confidence 0.35, 113 bpm on Spotify, sung); join +21% tempo
+  spotify_uri: spotify:track:5GMQdzgtI7vtpmtps2YiYx
+  spotify_url: https://open.spotify.com/track/5GMQdzgtI7vtpmtps2YiYx
+

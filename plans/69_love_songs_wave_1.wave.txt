@@ -1,0 +1,162 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             69 Love Songs wave 1 (31 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · 69 Love Songs wave 1
+spotify_playlist_url: https://open.spotify.com/playlist/0X83VweS1zF1mZCvDGd21M
+home_album:       69 Love Songs
+total_seconds:    1874.3
+gaps:
+  - Wave 2 plus Punk Love (0:58) as a third Chaos track after Strange Eyes. All album tracks are from 69 Love Songs wave 1 except Punk Love.
+  - Every album label comes from the offline detector in library.json (about 53% right per second), cross-checked against Spotify features and pulse steadiness; confidences are 0.35-0.55. Trust your marks over this plan.
+  - Track 3 (Fido) is moved from Chaos to Staccato, and track 7 (Punk Love) from Flowing to Chaos, against the detector; both are low confidence.
+  - Track 11 is borrowed from Initiation at your request; 81% of the wave is from the home album.
+  - The Spotify playlist must be built by hand from the links.
+
+[song 1]
+  n:           1
+  title:       Time Enough for Rocking When We're Old
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:03.8
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         detector Flowing 0.88 (its most confident Flowing on the album); gentle, round opening
+  spotify_uri: spotify:track:5IGgp7QqLatU6cXhB1uBbA
+  spotify_url: https://open.spotify.com/track/5IGgp7QqLatU6cXhB1uBbA
+
+[song 2]
+  n:           2
+  title:       Busby Berkeley Dreams
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    3:36.6
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         detector Flowing 0.69; spacious, low energy, no hard pulse
+  spotify_uri: spotify:track:4RFdqUOn0YT5DPfnOi9vGI
+  spotify_url: https://open.spotify.com/track/4RFdqUOn0YT5DPfnOi9vGI
+
+[song 3]
+  n:           3
+  title:       Fido, Your Leash Is Too Long
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:33.9
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         detector says Chaos, but the pulse is very steady (0.81) and percussive (0.59), which is how Staccato looks in your library
+  spotify_uri: spotify:track:6jps06D9dm8GKTL2hu28yZ
+  spotify_url: https://open.spotify.com/track/6jps06D9dm8GKTL2hu28yZ
+
+[song 4]
+  n:           4
+  title:       No One Will Ever Love You
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    3:14.5
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         detector moves to Staccato after 80 s; steady (0.83) and percussive (0.54), mid energy
+  spotify_uri: spotify:track:3jbxCQwXskBGfIXgZxVQe5
+  spotify_url: https://open.spotify.com/track/3jbxCQwXskBGfIXgZxVQe5
+
+[song 5]
+  n:           5
+  title:       I Think I Need a New Heart
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:32.7
+  segments:    chaos
+  confidence:  0.5
+  borrowed:    no
+  why:         detector Chaos 0.77; unsteady pulse (0.16), Spotify energy 0.83
+  spotify_uri: spotify:track:3aK3ILajqjf3rjMtDgbF5E
+  spotify_url: https://open.spotify.com/track/3aK3ILajqjf3rjMtDgbF5E
+
+[song 6]
+  n:           6
+  title:       Strange Eyes
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:01.9
+  segments:    chaos
+  confidence:  0.55
+  borrowed:    no
+  why:         detector Chaos 0.80 (its most confident Chaos on the album); unsteady pulse (0.30), energy 0.87; the peak
+  spotify_uri: spotify:track:4jfb9nB457rUDH771kdzxb
+  spotify_url: https://open.spotify.com/track/4jfb9nB457rUDH771kdzxb
+
+[song 7]
+  n:           7
+  title:       Punk Love
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    0:58.1
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         detector says Flowing but with very low confidence (0.20, Flowing score only 0.37); its features point to Chaos instead: Spotify energy 0.79, unsteady pulse (0.28), percussive 0.45. A one-minute burst as the top of the peak, straight after Strange Eyes
+  spotify_uri: spotify:track:4yMc3pznwY1ykiXgLHH0nF
+  spotify_url: https://open.spotify.com/track/4yMc3pznwY1ykiXgLHH0nF
+
+[song 8]
+  n:           8
+  title:       I Can't Touch You Anymore
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    3:05.7
+  segments:    lyrical
+  confidence:  0.45
+  borrowed:    no
+  why:         detector Lyrical 0.81; light and bright (valence 0.98), tension let go
+  spotify_uri: spotify:track:43NDh7rzgzmTi0aHcLeK3O
+  spotify_url: https://open.spotify.com/track/43NDh7rzgzmTi0aHcLeK3O
+
+[song 9]
+  n:           9
+  title:       Let's Pretend We're Bunny Rabbits
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:25.3
+  segments:    lyrical
+  confidence:  0.5
+  borrowed:    no
+  why:         detector Lyrical 0.89 (its most confident Lyrical); playful, skipping
+  spotify_uri: spotify:track:6HgKuPeBxgDsx6hdwWuVFt
+  spotify_url: https://open.spotify.com/track/6HgKuPeBxgDsx6hdwWuVFt
+
+[song 10]
+  n:           10
+  title:       The Book of Love
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    2:42.4
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         requested; detector Stillness 0.74, Spotify energy 0.26; the album's best landing
+  spotify_uri: spotify:track:1xulVUlt4ip3iu2EjrV4ZT
+  spotify_url: https://open.spotify.com/track/1xulVUlt4ip3iu2EjrV4ZT
+
+[song 11]
+  n:           11
+  title:       Dancing Path: Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    5:59.4
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    yes
+  why:         requested ending; title-labelled Stillness in your library, energy 0.23, pulse steadiness 0.01; never danced. Fit: its tempo reads 156 bpm against 188 for The Book of Love (about 17% apart, just outside the 15% rule), but both are slow and soft, so the join should hold
+  spotify_uri: spotify:track:09fyAKoeimZEprC1yRoY6Q
+  spotify_url: https://open.spotify.com/track/09fyAKoeimZEprC1yRoY6Q
+

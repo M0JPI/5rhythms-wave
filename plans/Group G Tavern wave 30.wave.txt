@@ -1,0 +1,108 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Group G Tavern wave 30
+created_by:       Claude.ai
+spotify_playlist: 5R · Group G Tavern wave 30
+total_seconds:    1820.6
+gaps:
+  - Plan check, by my count: 30:20 in all; Flowing 25.8%, Staccato 19.7%, Chaos 19.6%, Lyrical 11.6%, Stillness 23.3% (targets 20/20/20/15/25: Flowing 6 points over, Lyrical 3 under, the rest within 2)
+  - No song is in Group G, wave 1, wave 2, Our Quaker Wave or any other plan, and no artist appears twice; every song is one you haven't marked yet, so each mark you make adds a new Group G label
+  - Every rhythm here is a cultural tag (0.35 to 0.55), not a mark or a title: treat the order as a guess to be marked, and press 1-5 rather than Enter where you are sure
+  - Joins, using Spotify's tempo and energy from your export (the library holds only placeholder figures for unheard tracks, so the app's own plan check can't judge these joins yet): +3%/+0.13 -6%/+0.11 -2%/+0.06 +2%/-0.26 +14%/-0.20 +4%/+0.08 (tempo the short way round the octave / energy step on Spotify's 0-1 scale); the largest is Highway to Hell into Smells Like Teen Spirit (energy -0.26)
+  - Sung words in Flowing or Stillness: none. Five of the seven songs are sung (Brat Boy, Chain of Fools, the two Chaos covers, May It Be)
+
+[song 1]
+  n:           1
+  title:       Swimming
+  artist:      Monika
+  album:       Corsair Bay & Other Stories
+  duration:    7:48.9
+  segments:    flowing
+  confidence:  0.35
+  borrowed:    no
+  why:         No sung words, steady 120 bpm and gentle: a long, slow Flowing opening. Cultural tag only (0.35), so listen and mark
+  spotify_uri: spotify:track:4Wgiac3MHUw63N3PaIsCLM
+  spotify_url: https://open.spotify.com/track/4Wgiac3MHUw63N3PaIsCLM
+
+[song 2]
+  n:           2
+  title:       Brat Boy
+  artist:      Blue Franklin
+  album:       Brat Boy
+  duration:    3:11.2
+  segments:    staccato
+  confidence:  0.55
+  borrowed:    no
+  why:         Crisp, driving Staccato at 124 bpm (+3% on Swimming). Cultural tag 0.55, unmarked so far
+  spotify_uri: spotify:track:4TUEdHT2G6ZX4cZxaWZADb
+  spotify_url: https://open.spotify.com/track/4TUEdHT2G6ZX4cZxaWZADb
+
+[song 3]
+  n:           3
+  title:       Chain of Fools
+  artist:      Aretha Franklin
+  album:       Lady Soul (With Bonus Selections)
+  duration:    2:47.1
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         Aretha's punchy second Staccato song at 117 bpm (-6%): a soul sound the detector has little of. Cultural tag 0.5
+  spotify_uri: spotify:track:2oZmMp5M6L0Rh7G84Um2tF
+  spotify_url: https://open.spotify.com/track/2oZmMp5M6L0Rh7G84Um2tF
+
+[song 4]
+  n:           4
+  title:       Highway to Hell
+  artist:      Stary Olsa
+  album:       Medieval Classic Rock
+  duration:    3:23.5
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         First Chaos song, a medieval-style rock cover at 115 bpm (-2%): loud and heavy. Cultural tag 0.4, so mark it
+  spotify_uri: spotify:track:3XFeuyNNuq5G1IxSRrpuEj
+  spotify_url: https://open.spotify.com/track/3XFeuyNNuq5G1IxSRrpuEj
+
+[song 5]
+  n:           5
+  title:       Smells Like Teen Spirit - Medieval Style
+  artist:      Sir Palmeris
+  album:       Smells Like Teen Spirit (Medieval Style)
+  duration:    2:33.8
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Second Chaos song at 117 bpm (+2%), quieter than Highway to Hell (energy -0.26): the drop is deliberate, as a Chaos-to-Lyrical step. Cultural tag 0.4
+  spotify_uri: spotify:track:6D3apV4b62YbTB0d2LoXLt
+  spotify_url: https://open.spotify.com/track/6D3apV4b62YbTB0d2LoXLt
+
+[song 6]
+  n:           6
+  title:       May It Be
+  artist:      Enya
+  album:       May It Be
+  duration:    3:31.1
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Soft, sung Lyrical song at 133 bpm (+14% on the Chaos track's 117), energy 0.17. Cultural tag 0.55
+  spotify_uri: spotify:track:7LAJWSKK8JMIZAcblgUMS6
+  spotify_url: https://open.spotify.com/track/7LAJWSKK8JMIZAcblgUMS6
+
+[song 7]
+  n:           7
+  title:       Sound Your Senses Heal Your Mind (Alpha)
+  artist:      Espen Kjendlie
+  album:       Sound Your Senses Heal Your Mind (Alpha)
+  duration:    7:05
+  segments:    stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         Wordless Stillness to finish: 69 bpm (the tempo join is +4% the short way round the octave from 133). Cultural tag 0.5
+  spotify_uri: spotify:track:0VAi567TgV9cBUBiQdt0by
+  spotify_url: https://open.spotify.com/track/0VAi567TgV9cBUBiQdt0by
+

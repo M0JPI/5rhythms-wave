@@ -1,0 +1,82 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Initiation
+created_by:       Claude.ai
+spotify_playlist: 5R · Album: Initiation
+home_album:       Initiation
+spotify_album_url: https://open.spotify.com/album/1yiR7oVpxoKm31eHYjvaK9
+spotify_album_start: 1
+total_seconds:    1494.7
+gaps:
+  - Roth's own wave in album order: Flowing, Staccato, Chaos, Lyrical, Stillness, each track named by its rhythm
+  - The CD's last two tracks (Body Jazz, Initiation) aren't on Spotify, so this is the five Dancing Path tracks
+  - Rhythms are the track titles' own; lengths and links are Spotify's, from John's Exportify export (2 Dec 2026)
+
+[song 1]
+  n:           1
+  title:       Dancing Path: Flowing
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    6:20.7
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:6Nf7qfNuKIejAgPwriG2o2
+  spotify_url: https://open.spotify.com/track/6Nf7qfNuKIejAgPwriG2o2
+
+[song 2]
+  n:           2
+  title:       Dancing Path: Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    2:56.6
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:0fdOisZGllFQcruizt8ppV
+  spotify_url: https://open.spotify.com/track/0fdOisZGllFQcruizt8ppV
+
+[song 3]
+  n:           3
+  title:       Dancing Path: Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    4:24.4
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:75TJ5pr4S3wPkXjFOrHGuv
+  spotify_url: https://open.spotify.com/track/75TJ5pr4S3wPkXjFOrHGuv
+
+[song 4]
+  n:           4
+  title:       Dancing Path: Lyrical
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    5:13.5
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:2maU4SMHy01c0VQqbvHkqa
+  spotify_url: https://open.spotify.com/track/2maU4SMHy01c0VQqbvHkqa
+
+[song 5]
+  n:           5
+  title:       Dancing Path: Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    5:59.4
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:09fyAKoeimZEprC1yRoY6Q
+  spotify_url: https://open.spotify.com/track/09fyAKoeimZEprC1yRoY6Q

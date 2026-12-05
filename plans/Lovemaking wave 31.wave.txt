@@ -1,0 +1,108 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          2
+name:             Lovemaking wave 31
+created_by:       Claude.ai
+spotify_playlist: 5R · Lovemaking wave 31
+shape:            lovemaking
+total_seconds:    1908.9
+gaps:
+  - For E: the Rhythms of Lovemaking, in Roth's order: slow, build, surrender, cherish, rest, with real time after the peak
+  - Sade in Flowing is sung: kept on purpose as the slow, sensual way in (the only sung song)
+  - From v10.1 a lovemaking session follows this plan while it plays. The plan check puts Staccato, Chaos, Lyrical and Stillness at 33%, 56%, 70% and 85% (Roth's 35, 55, 70, 82); Stillness was 3.3 points late; revised 5 Dec: Eliana changes to Stillness at 3:52, which puts it at 82%
+  - Revised 4 Dec: Dancing Path: Staccato added before Tsunami Staccato; Dancing Path: Chaos (your Chaos mark; softer, 4:24) replaces Tsunami -- Chaos (5:43), which put Chaos at 48%; Hairpins and Fruit Trees (your confirmed Flowing) replaces Fireflies, which your library has as Lyrical. Keeping Tsunami's Chaos and Eliana would need about 38 minutes to reach the same points
+  - Joins to feel: song 2 to 3 and 3 to 4 are big steps in pulse and energy (the build), and Tsunami Staccato into Dancing Path: Chaos drops in energy (0.88 to 0.45) while its tempo roughly doubles
+
+[song 1]
+  n:           1
+  title:       No Ordinary Love
+  artist:      Sade
+  album:       The Best Of Sade
+  duration:    7:20.3
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         Slow: open every part, the massage way in, weighted caresses (Flowing heard in your library; sung, kept as the slow sensual opening the poster asks for, energy 0.35)
+  spotify_uri: spotify:track:64QRxTfQmTNmxXmSFWB2Rf
+  spotify_url: https://open.spotify.com/track/64QRxTfQmTNmxXmSFWB2Rf
+
+[song 2]
+  n:           2
+  title:       Hairpins and Fruit Trees
+  artist:      Scott William Urquhart
+  album:       Golden Sunlight Mountain Snow
+  duration:    3:14.6
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Slow still, lighter: the flowing carries on inside the embrace (your confirmed mark Flowing; instrumental, energy 0.21). Replaces Fireflies, which your library has as Lyrical from plan feedback
+  spotify_uri: spotify:track:1LTFQjHsUhjw0dUtpvBSOr
+  spotify_url: https://open.spotify.com/track/1LTFQjHsUhjw0dUtpvBSOr
+
+[song 3]
+  n:           3
+  title:       Dancing Path: Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    2:56.6
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Build: the first insistence, Roth's own Staccato (title names Staccato; energy 0.56, instrumental), so Staccato starts at Roth's 35% and Tsunami Staccato carries it up
+  spotify_uri: spotify:track:0fdOisZGllFQcruizt8ppV
+  spotify_url: https://open.spotify.com/track/0fdOisZGllFQcruizt8ppV
+
+[song 4]
+  n:           4
+  title:       Tsunami -- Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    4:17.0
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Build: let it rise by itself (your mark Staccato; the Tsunami wave's own climb into its Chaos)
+  spotify_uri: spotify:track:6sokxcqEmr5J3WPHLPTRR9
+  spotify_url: https://open.spotify.com/track/6sokxcqEmr5J3WPHLPTRR9
+
+[song 5]
+  n:           5
+  title:       Dancing Path: Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    4:24.4
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Surrender: the crest, the starburst on the map (your mark Chaos; energy 0.45, softer than Tsunami's Chaos but on Roth's 55%; Tsunami Staccato into it is a driving join, so give it room)
+  spotify_uri: spotify:track:75TJ5pr4S3wPkXjFOrHGuv
+  spotify_url: https://open.spotify.com/track/75TJ5pr4S3wPkXjFOrHGuv
+
+[song 6]
+  n:           6
+  title:       Eliana
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Selected Works 1985 - 2005
+  duration:    4:53.5
+  segments:    0:00 lyrical, 3:52 stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         Cherish, then rest: still joined, lightness, taking each other in (Lyrical heard in your library; instrumental, energy 0.34); Stillness begins at 3:52 so it starts at Roth's 82%, placed by time as the library's features don't show where the music turns
+  spotify_uri: spotify:track:6yZhHWyiCoEnV2DZYJ8va7
+  spotify_url: https://open.spotify.com/track/6yZhHWyiCoEnV2DZYJ8va7
+
+[song 7]
+  n:           7
+  title:       Descending
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Still Chillin'
+  duration:    4:42.5
+  segments:    stillness
+  confidence:  0.55
+  borrowed:    no
+  why:         Rest whole: stay close, let the breath calm (Stillness heard in your library; energy 0.27)
+  spotify_uri: spotify:track:71sb32rQHA6lbRlQS5iXyg
+  spotify_url: https://open.spotify.com/track/71sb32rQHA6lbRlQS5iXyg

@@ -1,0 +1,150 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Daddy Lessons
+created_by:       Claude.ai
+spotify_playlist: 5R · Daddy Lessons
+total_seconds:    2636.3
+gaps:
+  - Theme: healing from Daddy wounds and becoming a good gay Daddy. It runs from the wound (absent fathers, naming the hurt), through what the father taught (Daddy Lessons), anger and shaking it off, to being the steady, protective one: a shoulder, a promise, and the oldest wound sung back at the end. Links are through titles, mood and the stories the songs tell, not literal lyrics
+  - Plan check, by my count: 43:56 in all; Flowing 18.3%, Staccato 10.9%, Chaos 28.8%, Lyrical 16.8%, Stillness 25.2% (targets 20/20/20/15/25: Flowing 2 under, Staccato 9 under, Chaos 9 over, Lyrical 2 over, Stillness 0 over). Chaos is deliberately high: two full Chaos songs plus the end of Fix You, for the detector
+  - Shake It Out and Hurt are your two links. I could only read their titles, so the artists, durations and tempos are from memory: check them in the app and fix duration and total_seconds if they differ
+  - Every rhythm is my reading of the style (0.3 to 0.35), not a tag or mark: mark each song 1-5 where it isn't what the plan says
+  - Fix You changes rhythm inside the song (lyrical, then chaos from about 3:05 by my estimate): move the time to where you feel the shift
+  - Joins, by felt tempo (Spotify's figure for Daddy Lessons and Lean on Me halved, as they are double time; short way round the octave): +9% +7% +19% +4% +7% +15% -3% -33%; flagged over 15%: Daddy Lessons into Shake It Out (+19%); Lean on Me into Fix You (+15%); I'll Stand by You into Hurt (-33%). Energy is unchecked
+  - Ending: Gymnopedie No. 1 (Satie, solo piano) closes the wave, wordless and slow. It is the only instrumental song in the plan
+  - Left out: Man in the Mirror and Landslide, for length
+
+[song 1]
+  n:           1
+  title:       Cat's in the Cradle
+  artist:      Harry Chapin
+  album:       Verities & Balderdash
+  duration:    3:43
+  segments:    flowing
+  confidence:  0.3
+  borrowed:    no
+  why:         The wound: a father too busy to be there, and a son who grows up the same. Steady folk narrative (78 bpm on Spotify) (confidence 0.3, sung)
+  spotify_uri: spotify:track:2obblQ6tcePeOEVJV6nEGD
+  spotify_url: https://open.spotify.com/track/2obblQ6tcePeOEVJV6nEGD
+
+[song 2]
+  n:           2
+  title:       Daddy Issues
+  artist:      The Neighbourhood
+  album:       Wiped Out!
+  duration:    4:20
+  segments:    flowing
+  confidence:  0.3
+  borrowed:    no
+  why:         Naming the hurt out loud: a hazy, slow-burning song that sways rather than hits. Flowing is a guess (85 bpm on Spotify) (confidence 0.3, sung); join +9% felt tempo
+  spotify_uri: spotify:track:5E30LdtzQTGqRvNd7l6kG5
+  spotify_url: https://open.spotify.com/track/5E30LdtzQTGqRvNd7l6kG5
+
+[song 3]
+  n:           3
+  title:       Daddy Lessons
+  artist:      Beyoncé
+  album:       Lemonade
+  duration:    4:48
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         The title track: what the father taught, good and bad, turned into a stomping, clapped country-blues. Spotify's 182 is double time, so it feels about 91; the stomp and claps are the Staccato (confidence 0.35, sung); join +7% felt tempo
+  spotify_uri: spotify:track:71OvX5NNLrmz7rpq1ANTQn
+  spotify_url: https://open.spotify.com/track/71OvX5NNLrmz7rpq1ANTQn
+
+[song 4]
+  n:           4
+  title:       Shake It Out
+  artist:      Florence + The Machine (artist assumed from the title: your link gave no artist)
+  album:       Unchecked
+  duration:    4:37
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         Shaking off the old hurt: a pounding, choral build that tips into release. Duration (about 4:37) and tempo (about 108) are from memory, not Spotify: check them in the app. Chaos is a guess (confidence 0.3, sung); join +19% felt tempo
+  spotify_uri: spotify:track:71iSmEeF0qRVyULABxP75P
+  spotify_url: https://open.spotify.com/track/71iSmEeF0qRVyULABxP75P
+
+[song 5]
+  n:           5
+  title:       Heroes
+  artist:      David Bowie
+  album:       Stranger Things: Soundtrack from the Netflix Series, Season 5
+  duration:    6:10
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         Anger and release: a long build to a cry, with a driving pulse. A second Chaos track for the detector (112 bpm on Spotify). Chaos is a guess (confidence 0.3, sung); join +4% felt tempo
+  spotify_uri: spotify:track:0WkxEasbtL1Z6KKxerPDtG
+  spotify_url: https://open.spotify.com/track/0WkxEasbtL1Z6KKxerPDtG
+
+[song 6]
+  n:           6
+  title:       Lean on Me
+  artist:      Bill Withers
+  album:       Lean on Me: The Best of Bill Withers
+  duration:    4:18
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    no
+  why:         The Daddy who offers a shoulder: warm, sung and easy. Spotify's 120 is probably double time, so it feels about 60 (confidence 0.35, sung); join +7% felt tempo
+  spotify_uri: spotify:track:5zCJvrT3C7cIfHsR5iG95l
+  spotify_url: https://open.spotify.com/track/5zCJvrT3C7cIfHsR5iG95l
+
+[song 7]
+  n:           7
+  title:       Fix You
+  artist:      Coldplay
+  album:       X&Y
+  duration:    4:56
+  segments:    0:00 lyrical, 3:05 chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         Holding someone through their pain: quiet organ and voice, then the whole band enters (about 3:05, my estimate). The change inside the track is the detector point: set the time by ear (69 bpm on Spotify) (confidence 0.3, sung); join +15% felt tempo
+  spotify_uri: spotify:track:7LVHVU3tWfcxj5aiPFEW4Q
+  spotify_url: https://open.spotify.com/track/7LVHVU3tWfcxj5aiPFEW4Q
+
+[song 8]
+  n:           8
+  title:       I'll Stand by You
+  artist:      Pretenders
+  album:       Last of the Independents
+  duration:    4:01
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         The promise a good Daddy makes: I won't leave. Slow and tender (67 bpm on Spotify) (confidence 0.35, sung); join -3% felt tempo
+  spotify_uri: spotify:track:3Nf8oGn1okobzjDcFCvT6n
+  spotify_url: https://open.spotify.com/track/3Nf8oGn1okobzjDcFCvT6n
+
+[song 9]
+  n:           9
+  title:       Hurt
+  artist:      Johnny Cash (artist assumed from the title: your link gave no artist)
+  album:       Unchecked
+  duration:    3:38
+  segments:    stillness
+  confidence:  0.3
+  borrowed:    no
+  why:         The oldest wound, sung by a man at the end of his life: sparse and slow, then a swell near the end. Duration (about 3:38) and tempo are from memory, not Spotify: check them. Stillness is a guess, it could be Lyrical (confidence 0.3, sung); join -33% felt tempo
+  spotify_uri: spotify:track:28cnXtME493VX9NOw9cIUh
+  spotify_url: https://open.spotify.com/track/28cnXtME493VX9NOw9cIUh
+
+[song 10]
+  n:           10
+  title:       Gymnopédie No. 1
+  artist:      Erik Satie
+  album:       Erik Satie & Friends
+  duration:    3:26
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         The peaceful, resolved ending: solo piano, no words, slow and spacious. Wordless Stillness for the detector (72 bpm on Spotify, Philippe Entremont's recording); join -20% from Hurt's guessed tempo, which is unchecked
+  spotify_uri: spotify:track:5NGtFXVpXSvwunEIGeviY3
+  spotify_url: https://open.spotify.com/track/5NGtFXVpXSvwunEIGeviY3
+

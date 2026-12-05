@@ -1,0 +1,124 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Group G Pilgrimage wave 30
+created_by:       Claude.ai
+spotify_playlist: 5R · Group G Pilgrimage wave 30
+total_seconds:    1799.2
+gaps:
+  - Plan check, by my count: 29:59 in all; Flowing 22.3%, Staccato 20.2%, Chaos 18.4%, Lyrical 14.9%, Stillness 24.2% (targets 20/20/20/15/25: all within 3 points)
+  - Marked Group G tracks hold only about 4½ minutes of Chaos (Iron Man), so Punk Love, a plan-feedback track, fills the rest; with Albatross it is one of two songs resting on plan feedback rather than a mark
+  - Six of eight rest on your marks, but several marks start part-way (Denna 1:52, Imperial March 0:25, Astronomia 0:46, Iron Man 3:51, Third Eye 0:36): your next dance will show whether the earlier parts hold
+  - Joins by the library's tempos: the widest is Imperial March to Astronomia +19%; all others within 13%. Spotify's own energy figures fall steeply into Albatross (0.26 to 0.10) and into Third Eye (0.48 to 0.12), and rise at Imperial March (0.10 to 0.64); the app's check uses the library profiles, where these are smoother
+  - No Flowing or Stillness song is sung. Sung songs: Punk Love and Iron Man (Chaos), Eva Cassidy (Lyrical)
+  - Left out for Chaos: I Could Have Danced All Night (your marks run Chaos, Lyrical, Chaos; no Spotify link in your export, so it needs a search) and We Know The Way (Te Fenua te Malie) (25 s of Chaos only)
+  - Left out because Our Quaker Wave already holds them: Simple Gifts, Lord of the Dance, Glad to Be Gay, Lean in Toward the Light, One More Step, Keep Within, Serenity
+  - Five of the eight were danced two days ago or tonight (Albatross, Imperial March, Astronomia, Iron Man, Eva Cassidy): a mix, as you chose
+
+[song 1]
+  n:           1
+  title:       Denna
+  artist:      Finnegan Tui
+  album:       Lost Tales, Vol. 1
+  duration:    3:30.7
+  segments:    flowing
+  confidence:  0.85
+  borrowed:    no
+  why:         Opens the wave: your Flowing mark (from 1:52), an instrumental folk glide at about 100 bpm. Group G marked, not a 5Rhythms track
+  spotify_uri: spotify:track:1CUoQSxNsKl99B01em9J6l
+  spotify_url: https://open.spotify.com/track/1CUoQSxNsKl99B01em9J6l
+
+[song 2]
+  n:           2
+  title:       Albatross
+  artist:      Fleetwood Mac
+  album:       English Rose
+  duration:    3:10.1
+  segments:    flowing
+  confidence:  0.6
+  borrowed:    no
+  why:         Second Flowing track: instrumental, 113 bpm, a long slow roll; Flowing rests on plan feedback only (0.6), not a mark. Keeps Flowing free of sung words
+  spotify_uri: spotify:track:3iZ5twPwvFeOUQA4Deu8tP
+  spotify_url: https://open.spotify.com/track/3iZ5twPwvFeOUQA4Deu8tP
+
+[song 3]
+  n:           3
+  title:       Imperial March (Medieval Style)
+  artist:      Samuel Kim
+  album:       Star Wars: Medieval Collection (Cover)
+  duration:    3:12.9
+  segments:    staccato
+  confidence:  0.85
+  borrowed:    no
+  why:         Your Staccato mark (from 0:25): a measured, stamping march at about 110 bpm, the same tempo as Albatross, so the join holds while the energy lifts
+  spotify_uri: spotify:track:2Xhw8cUblN1TCT0ul5Vs1o
+  spotify_url: https://open.spotify.com/track/2Xhw8cUblN1TCT0ul5Vs1o
+
+[song 4]
+  n:           4
+  title:       Astronomia - Medieval Style
+  artist:      Cornelius Link
+  album:       Astronomia (Medieval Style)
+  duration:    2:51.2
+  segments:    staccato
+  confidence:  0.85
+  borrowed:    no
+  why:         Your Staccato mark (from 0:46): the drive rises to about 130 bpm (+19%) and carries the medieval thread on
+  spotify_uri: spotify:track:4h2lJOhFPV9aNVxNYjdUQK
+  spotify_url: https://open.spotify.com/track/4h2lJOhFPV9aNVxNYjdUQK
+
+[song 5]
+  n:           5
+  title:       Punk Love
+  artist:      The Magnetic Fields
+  album:       69 Love Songs
+  duration:    0:58.1
+  segments:    chaos
+  confidence:  0.5
+  borrowed:    no
+  why:         A one-minute burst that tips the wave into Chaos (about 141 bpm, +8%). Chaos from plan feedback, so lower confidence; Group G has too little marked Chaos to do without it
+  spotify_uri: spotify:track:4yMc3pznwY1ykiXgLHH0nF
+  spotify_url: https://open.spotify.com/track/4yMc3pznwY1ykiXgLHH0nF
+
+[song 6]
+  n:           6
+  title:       Iron Man
+  artist:      Stary Olsa
+  album:       Medieval Classic Rock
+  duration:    4:32.1
+  segments:    chaos
+  confidence:  0.8
+  borrowed:    no
+  why:         The Chaos peak: your Chaos mark (at 3:51; the library holds the whole track as Chaos), a heavy medieval-rock cover at about 126 bpm. Sung, which suits Chaos
+  spotify_uri: spotify:track:7uStGMbQHnD1NmLgPEWR3n
+  spotify_url: https://open.spotify.com/track/7uStGMbQHnD1NmLgPEWR3n
+
+[song 7]
+  n:           7
+  title:       How Can I Keep From Singing? (Eva By Heart)
+  artist:      Eva Cassidy
+  album:       Eva By Heart
+  duration:    4:28.1
+  segments:    lyrical
+  confidence:  0.85
+  borrowed:    no
+  why:         Release after Chaos: your Lyrical mark (from 0:26), 123 bpm, almost the pulse of Iron Man (-3%), a sung line to float on
+  spotify_uri: spotify:track:5ZEib6AwbB3VDEEhgrTlTY
+  spotify_url: https://open.spotify.com/track/5ZEib6AwbB3VDEEhgrTlTY
+
+[song 8]
+  n:           8
+  title:       Third Eye Chakra Chants for Beginners
+  artist:      Meditative Mind
+  album:       7 Chakra Chants for Beginners
+  duration:    7:16
+  segments:    stillness
+  confidence:  0.85
+  borrowed:    no
+  why:         Stillness for the last quarter: your Stillness mark (from 0:36), a wordless chant at about 107 bpm (-13%), sparse and dark, a long space with no sung words
+  spotify_uri: spotify:track:6FoLy6FhUdyO0upPKyuVNO
+  spotify_url: https://open.spotify.com/track/6FoLy6FhUdyO0upPKyuVNO
+

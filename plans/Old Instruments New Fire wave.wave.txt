@@ -1,0 +1,107 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Old Instruments, New Fire: fresh adventurous wave (29 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Old Instruments, New Fire
+total_seconds:    1745.6
+gaps:
+  - Chaos rests on judgement: Iron Man (Stary Olsa) is tagged Chaos at only 0.35 and is sung. If it feels wrong, swap in Highway to Hell or Child in Time from the same Stary Olsa album.
+  - Lyrical is two Taylor Davis tags at 0.4 and 0.45; the detector leans Flowing on both, so the Lyrical pair is a bet.
+  - Staccato, Lyrical and Chaos are all medieval or folk retellings of famous tunes (the thread), so breadth within the wave is narrow by choice.
+  - Total is 29:06, under 30 by 54 seconds. The Spotify playlist must be built by hand from the links.
+
+[song 1]
+  n:           1
+  title:       Night Whisper
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Selected Works 1985 - 2005
+  duration:    5:22.4
+  segments:    flowing
+  confidence:  0.45
+  borrowed:    no
+  why:         the night opens: Roth's own groove, instrumental, never danced; tagged Flowing 0.45 (cultural); BPM 122, energy 0.69
+  spotify_uri: spotify:track:0Qw3hmycvKXJVHNb55KCe6
+  spotify_url: https://open.spotify.com/track/0Qw3hmycvKXJVHNb55KCe6
+
+[song 2]
+  n:           2
+  title:       Imperial March (Medieval Style)
+  artist:      Samuel Kim
+  album:       Star Wars: Medieval Collection (Cover)
+  duration:    3:12.9
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         a famous march played on old instruments: the thread begins; tagged Staccato 0.5, instrumental; BPM 111 (-9%), energy 0.74
+  spotify_uri: spotify:track:2Xhw8cUblN1TCT0ul5Vs1o
+  spotify_url: https://open.spotify.com/track/2Xhw8cUblN1TCT0ul5Vs1o
+
+[song 3]
+  n:           3
+  title:       Astronomia - Medieval Style
+  artist:      Cornelius Link
+  album:       Astronomia (Medieval Style)
+  duration:    2:51.2
+  segments:    staccato
+  confidence:  0.45
+  borrowed:    no
+  why:         a second sharp, stepping tune on the same old instruments; tagged Staccato 0.45, detector leans Staccato 0.53; BPM 120, energy 0.68
+  spotify_uri: spotify:track:4h2lJOhFPV9aNVxNYjdUQK
+  spotify_url: https://open.spotify.com/track/4h2lJOhFPV9aNVxNYjdUQK
+
+[song 4]
+  n:           4
+  title:       Iron Man
+  artist:      Stary Olsa
+  album:       Medieval Classic Rock
+  duration:    4:32.1
+  segments:    chaos
+  confidence:  0.35
+  borrowed:    no
+  why:         the riff stomps through fiddles and drums: the wave breaks; a bet on judgement (0.35), sung, so the least certain song; BPM 124, energy 0.59
+  spotify_uri: spotify:track:7uStGMbQHnD1NmLgPEWR3n
+  spotify_url: https://open.spotify.com/track/7uStGMbQHnD1NmLgPEWR3n
+
+[song 5]
+  n:           5
+  title:       Toss a Coin to Your Witcher - Instrumental
+  artist:      Taylor Davis
+  album:       Toss a Coin to Your Witcher (Instrumental)
+  duration:    3:05.3
+  segments:    lyrical
+  confidence:  0.4
+  borrowed:    no
+  why:         fiddle takes the tune and lets it sing after the stomp; tagged Lyrical 0.4, instrumental; BPM 115, energy 0.65
+  spotify_uri: spotify:track:252riWdLwIdP5XKJAfu4sh
+  spotify_url: https://open.spotify.com/track/252riWdLwIdP5XKJAfu4sh
+
+[song 6]
+  n:           6
+  title:       Concerning Hobbits Folk Version (from "The Lord of the Rings")
+  artist:      Taylor Davis
+  album:       Concerning Hobbits Folk Version (from "The Lord of the Rings")
+  duration:    2:45.7
+  segments:    lyrical
+  confidence:  0.45
+  borrowed:    no
+  why:         a warm, light folk fiddle on the way home; tagged Lyrical 0.45, instrumental; BPM 100, energy 0.73
+  spotify_uri: spotify:track:6rN7iXSkSTjYOhprbbhQkY
+  spotify_url: https://open.spotify.com/track/6rN7iXSkSTjYOhprbbhQkY
+
+[song 7]
+  n:           7
+  title:       Third Eye Chakra Chants for Beginners
+  artist:      Meditative Mind
+  album:       7 Chakra Chants for Beginners
+  duration:    7:16
+  segments:    stillness
+  confidence:  1.0
+  borrowed:    no
+  why:         your own mark: Stillness 0.0-end; the fire settles into long chanting; BPM 110, energy 0.74
+  spotify_uri: spotify:track:6FoLy6FhUdyO0upPKyuVNO
+  spotify_url: https://open.spotify.com/track/6FoLy6FhUdyO0upPKyuVNO
+

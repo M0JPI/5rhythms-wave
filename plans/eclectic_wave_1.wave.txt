@@ -1,0 +1,153 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          3
+name:             Eclectic wave 1 (36 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Eclectic wave 1
+spotify_playlist_url: https://open.spotify.com/playlist/5p1Rvy5N8x0wl1MGaPHVF9
+total_seconds:    2154.7
+changes_from_v1:
+  - Removed Philip Selway - Coming Up for Air (Flowing, 3:39).
+  - Added Gabrielle Roth - Chaos - High Energy (Endless Wave Vol. 2, 5:45) after Let Forever Be, as a borrowed, title-labelled Chaos track from library.json.
+  - Confidences lowered 0.1 on Spotify-feature-only Flowing, Staccato and Lyrical tracks, after library.json showed energy alone does not separate Roth rhythms; pulse steadiness does, and Spotify does not give it. Stillness kept high because Stillness is the lowest-energy rhythm in the library. Let Forever Be 0.6 to 0.5.
+gaps:
+  - Free mix drawn from Bardcore Essentials, Liked Songs and Saved Albums, so there is no home_album; track 5 is the only borrowed track (from Endless Wave Vol. 2, danced 0 times, not in the sealed test set).
+  - Flowing is two tracks again (Ysa and Coming Up for Air, 6:49, about 19% of the wave). Track 6 (Chaos - High Energy) is still the only borrowed track.
+  - Eight of nine tracks are not in library.json, so their segments are judged from Spotify audio features (energy, danceability, tempo, instrumentalness) and are guesses until you have danced them and marked them.
+  - The Spotify playlist must be built by hand from the links (the connector here cannot create a playlist from a track list).
+changes_from_v2:
+  - Philip Selway - Coming Up for Air put back as track 2, before Smooth Criminal, at your request (Flowing is now two tracks, 6:49).
+
+[song 1]
+  n:           1
+  title:       Ysa
+  artist:      Danheim
+  album:       Domadagr
+  duration:    3:31.1
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         round, steady drum-folk pulse at ~100 bpm; instrumental, grounds the start
+  spotify_uri: spotify:track:4CxCjJRIxS0muZOPD2aPVG
+  spotify_url: https://open.spotify.com/track/4CxCjJRIxS0muZOPD2aPVG
+
+[song 2]
+  n:           2
+  title:       Coming Up for Air
+  artist:      Philip Selway
+  album:       Weatherhouse
+  duration:    3:38.9
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         soft instrumental groove at ~130 bpm (can feel half-time); keeps circling without pushing; second Flowing track, put back at your request
+  spotify_uri: spotify:track:6LN6M0vPyT0wQwDTuniisk
+  spotify_url: https://open.spotify.com/track/6LN6M0vPyT0wQwDTuniisk
+
+[song 3]
+  n:           3
+  title:       Smooth Criminal
+  artist:      2CELLOS
+  album:       2Cellos
+  duration:    4:10.8
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         clipped, percussive cello strokes; instrumental; sharp on the beat
+  spotify_uri: spotify:track:41B5pgb2nOO4QYXAOaAQGm
+  spotify_url: https://open.spotify.com/track/41B5pgb2nOO4QYXAOaAQGm
+
+[song 4]
+  n:           4
+  title:       Christiana
+  artist:      Dele Ojo
+  album:       The Classics Vol.1
+  duration:    3:19
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         bright, hard-edged highlife groove; Spotify energy 0.91 so it doubles as the ramp into Chaos
+  spotify_uri: spotify:track:1BmSmD1dgYZkIolR5NAreM
+  spotify_url: https://open.spotify.com/track/1BmSmD1dgYZkIolR5NAreM
+
+[song 5]
+  n:           5
+  title:       Let Forever Be
+  artist:      The Chemical Brothers
+  album:       Surrender
+  duration:    3:56.4
+  segments:    chaos
+  confidence:  0.5
+  borrowed:    no
+  why:         dense, churning, no easy groove; low Spotify danceability (0.25) fits the unsteady pulse of Chaos; the one eclectic peak
+  spotify_uri: spotify:track:3m1JFLpKLYgMi1jf6Bu16P
+  spotify_url: https://open.spotify.com/track/3m1JFLpKLYgMi1jf6Bu16P
+
+[song 6]
+  n:           6
+  title:       Chaos - High Energy
+  artist:      Gabrielle Roth
+  album:       Endless Wave Vol. 2
+  duration:    5:44.8
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    yes
+  why:         title-labelled Chaos in your library (141 bpm, pulse steadiness 0.39); borrowed to give the peak more length; chosen to sit near Let Forever Be (~127 bpm) and just before the Lyrical pair
+  spotify_uri: spotify:track:5oKqau5cQWNjoJBGhB2ZjW
+  spotify_url: https://open.spotify.com/track/5oKqau5cQWNjoJBGhB2ZjW
+
+[song 7]
+  n:           7
+  title:       Never Going Back Again - Instrumental
+  artist:      Fleetwood Mac
+  album:       Rumours (Super Deluxe)
+  duration:    2:36.9
+  segments:    lyrical
+  confidence:  0.4
+  borrowed:    no
+  why:         light fingerpicked melody, instrumental; tension gone but still lifts
+  spotify_uri: spotify:track:3h6lMYfnBwx2rpeAsi6eO9
+  spotify_url: https://open.spotify.com/track/3h6lMYfnBwx2rpeAsi6eO9
+
+[song 8]
+  n:           8
+  title:       Fireflies
+  artist:      Cullen Vance
+  album:       Fireflies
+  duration:    2:35.2
+  segments:    lyrical
+  confidence:  0.4
+  borrowed:    no
+  why:         playful, bright, skipping bardcore tune at ~117 bpm; mostly instrumental
+  spotify_uri: spotify:track:09oKY3qx9K10zYO2CAx58Y
+  spotify_url: https://open.spotify.com/track/09oKY3qx9K10zYO2CAx58Y
+
+[song 9]
+  n:           9
+  title:       Logn
+  artist:      Hugar
+  album:       Varða
+  duration:    3:02.9
+  segments:    stillness
+  confidence:  0.7
+  borrowed:    no
+  why:         slow Icelandic neoclassical, Spotify energy ~0.1, instrumental; first landing
+  spotify_uri: spotify:track:3kldNlcWl5qQO1eCjmLTHC
+  spotify_url: https://open.spotify.com/track/3kldNlcWl5qQO1eCjmLTHC
+
+[song 10]
+  n:           10
+  title:       Fold
+  artist:      Hugar
+  album:       Varða
+  duration:    3:18.7
+  segments:    stillness
+  confidence:  0.75
+  borrowed:    no
+  why:         ~42 bpm, energy ~0.05, near-silent; the quietest ending in the exports
+  spotify_uri: spotify:track:1ybYNxy4KxET2WnHYamKOu
+  spotify_url: https://open.spotify.com/track/1ybYNxy4KxET2WnHYamKOu
+

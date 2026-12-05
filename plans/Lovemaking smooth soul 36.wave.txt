@@ -1,0 +1,110 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Lovemaking smooth soul 36
+created_by:       Claude.ai
+spotify_playlist: 5R · Lovemaking smooth soul 36
+shape:            lovemaking
+total_seconds:    2135.0
+gaps:
+  - For E: the Rhythms of Lovemaking, in Roth's order (slow, build, surrender, cherish, rest), in the smooth 70s soul groove without the comedy or wah-wah clichés: Barry White, Marvin Gaye, D'Angelo, The Weeknd
+  - Adventurous style: every rhythm but the closing Stillness rests on judgement (confidence 0.3 to 0.4); nothing here is in your library or has been heard, so the plan check will flag them and your marks settle them
+  - All but the closing Stillness are sung, as you chose; Stillness is Roth's wordless Dancing Path: Stillness from your library
+  - Roth's points by the plan's length (35:35.0): Staccato, Chaos, Lyrical and Stillness fall at 35.0%, 55.0%, 70.0% and 82.0% (Roth's 35, 55, 70, 82). All four are placed by time inside songs 3, 5 and 6, since the music's own turns aren't known; D'Angelo's Untitled is 7:11 against a Chaos slot of about 5 min, so it carries Chaos and the start of Lyrical
+  - Durations of your links are from Spotify's page, to the nearest second; check the first run's unmatched log and the song lengths
+  - Not used: Al Green, Frank Ocean and The Weeknd's Blinding Lights (found or sent, but this order didn't need them; Blinding Lights is driving synth-pop, less smooth)
+  - Joins to feel: song 3 to 4 and 4 to 5 are same-feel grooves; Untitled's long build into One Of The Girls, then wordless Stillness (70 bpm), is the softest step
+
+[song 1]
+  n:           1
+  title:       Never, Never Gonna Give Ya Up
+  artist:      Barry White
+  album:       Barry White's Greatest Hits
+  duration:    4:51.0
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    yes
+  why:         Slow: the way in, a deep, unhurried 70s soul groove with lush strings, no novelty (sung; your link; length from Spotify's page, to the second; unheard)
+  spotify_uri: spotify:track:3pepZAOvUCBt3qWi9Ax6Aq
+  spotify_url: https://open.spotify.com/track/3pepZAOvUCBt3qWi9Ax6Aq
+
+[song 2]
+  n:           2
+  title:       You're The First, The Last, My Everything
+  artist:      Barry White
+  album:       Can't Get Enough
+  duration:    4:36.0
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    yes
+  why:         Slow still: the groove carries on inside the embrace, warm and held (sung; your link; unheard)
+  spotify_uri: spotify:track:5dXJ1SoksFkgdx3yxIoYNO
+  spotify_url: https://open.spotify.com/track/5dXJ1SoksFkgdx3yxIoYNO
+
+[song 3]
+  n:           3
+  title:       Let's Get It On
+  artist:      Marvin Gaye
+  album:       Let's Get It On (Deluxe Edition)
+  duration:    4:54.0
+  segments:    0:00 flowing, 3:00 staccato
+  confidence:  0.4
+  borrowed:    yes
+  why:         Slow into build: the classic steady groove; Staccato from 3:00 puts the build at Roth's 35%, placed by time, not by where the music turns (sung; your link; unheard)
+  spotify_uri: spotify:track:5yr8pi3uCjTYOnTqstBBdm
+  spotify_url: https://open.spotify.com/track/5yr8pi3uCjTYOnTqstBBdm
+
+[song 4]
+  n:           4
+  title:       Sexual Healing
+  artist:      Marvin Gaye
+  album:       Midnight Love
+  duration:    3:58.6
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    yes
+  why:         Build: insistent drum-machine pulse carries it up (Spotify's tempo 94; sung; unheard)
+  spotify_uri: spotify:track:3VZmChrnVW8JK6ano4gSED
+  spotify_url: https://open.spotify.com/track/3VZmChrnVW8JK6ano4gSED
+
+[song 5]
+  n:           5
+  title:       Untitled (How Does It Feel)
+  artist:      D'Angelo
+  album:       Voodoo
+  duration:    7:11.0
+  segments:    0:00 staccato, 1:15 chaos, 6:35 lyrical
+  confidence:  0.3
+  borrowed:    yes
+  why:         Surrender: a slow-burn that builds to a long crest, the studio version; Chaos from 1:15 and Lyrical from 6:35 are placed by time (Roth's 55% and 70%), as the music's own turns aren't known, so your marks should settle it (sung; your link; unheard)
+  spotify_uri: spotify:track:4oPNN7syJYSjzDhRerF966
+  spotify_url: https://open.spotify.com/track/4oPNN7syJYSjzDhRerF966
+
+[song 6]
+  n:           6
+  title:       One Of The Girls (with JENNIE, Lily Rose Depp)
+  artist:      The Weeknd
+  album:       The Idol Episode 4 (Music from the HBO Original Series)
+  duration:    4:05.0
+  segments:    0:00 lyrical, 3:40 stillness
+  confidence:  0.3
+  borrowed:    yes
+  why:         Cherish: after the peak, a slow, dark-silk synth ballad, taking each other in; Stillness from 3:40 puts rest at Roth's 82%, placed by time (sung; your link; unheard)
+  spotify_uri: spotify:track:7CyPwkp0oE8Ro9Dd5CUDjW
+  spotify_url: https://open.spotify.com/track/7CyPwkp0oE8Ro9Dd5CUDjW
+
+[song 7]
+  n:           7
+  title:       Dancing Path: Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    5:59.4
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Rest whole: wordless, stay close, let the breath calm (your library: title-named Stillness, instrumental, danced once)
+  spotify_uri: spotify:track:09fyAKoeimZEprC1yRoY6Q
+  spotify_url: https://open.spotify.com/track/09fyAKoeimZEprC1yRoY6Q

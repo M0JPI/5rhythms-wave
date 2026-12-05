@@ -1,0 +1,134 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Transitions
+created_by:       Claude.ai
+spotify_playlist: 5R · Album: Transitions
+home_album:       Transitions
+spotify_album_url: https://open.spotify.com/album/6h4Eb3jup8MIBhuEcYnJok
+spotify_album_start: 1
+total_seconds:    4695.6
+gaps:
+  - Avital Califa's full wave in album order, two tracks for Flowing, two for Staccato and two for Lyrical; each is named by its rhythm
+  - Physical Self Awakening is the Warm Up, placed in Flowing at confidence 0.5
+  - Rhythms are the track titles' own; lengths and links are Spotify's, from John's Exportify export (2 Dec 2026)
+
+[song 1]
+  n:           1
+  title:       Physical Self Awakening (Warm Up)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    7:50.0
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         A warm-up before the wave: Flowing, from the title and its place
+  spotify_uri: spotify:track:1OzhRKwgZ56pwumNLxxJ3t
+  spotify_url: https://open.spotify.com/track/1OzhRKwgZ56pwumNLxxJ3t
+
+[song 2]
+  n:           2
+  title:       Finding a Way (Flowing 1)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    6:54.3
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:0VD8yWZog9XrZOIt2zRQzJ
+  spotify_url: https://open.spotify.com/track/0VD8yWZog9XrZOIt2zRQzJ
+
+[song 3]
+  n:           3
+  title:       Walking Trail (Flowing 2)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    6:34.7
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:4KwvCnmCjEFgnqLSPpdhoo
+  spotify_url: https://open.spotify.com/track/4KwvCnmCjEFgnqLSPpdhoo
+
+[song 4]
+  n:           4
+  title:       Grounding (Staccato 1)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    11:29.6
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:480iSQd5d0nA7BqeS0tT14
+  spotify_url: https://open.spotify.com/track/480iSQd5d0nA7BqeS0tT14
+
+[song 5]
+  n:           5
+  title:       Intensification (Staccato 2)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    12:30.2
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:6y4B8utYStVyDkbxtDni5k
+  spotify_url: https://open.spotify.com/track/6y4B8utYStVyDkbxtDni5k
+
+[song 6]
+  n:           6
+  title:       Attendance By Storm (Chaos)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    13:40.7
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:6kmq8R35XPtFcoW8aWDb1C
+  spotify_url: https://open.spotify.com/track/6kmq8R35XPtFcoW8aWDb1C
+
+[song 7]
+  n:           7
+  title:       Reverberation (Lyrical 1)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    5:34.1
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:1hRv1yPCZLwZ5GjCvDUPer
+  spotify_url: https://open.spotify.com/track/1hRv1yPCZLwZ5GjCvDUPer
+
+[song 8]
+  n:           8
+  title:       Joy (Lyrical 2)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    3:50.8
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:1Qe2XyxVqXlUtNepSuAgrk
+  spotify_url: https://open.spotify.com/track/1Qe2XyxVqXlUtNepSuAgrk
+
+[song 9]
+  n:           9
+  title:       Serenity (Stillness)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    9:51.3
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:5FoEnRkoTRbFA3HHM8QEXa
+  spotify_url: https://open.spotify.com/track/5FoEnRkoTRbFA3HHM8QEXa

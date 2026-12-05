@@ -1,0 +1,187 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Chaos wave 1 (Afro and West African, 60 min, v3)
+created_by:       Claude.ai
+spotify_playlist: 5R · Chaos wave 1 Afro and West African v3
+total_seconds:    3679.7
+gaps:
+  - A full five-rhythm wave built around three songs from Chaos playlist 1 (Soubour, Wunmpini, Free My People), now Afro and West African in every block: Ethio-jazz and kora Flowing, Afrobeat and township-jive Staccato, guitar and kora Lyrical, solo-kora Stillness
+  - Plan check, by my count: 61:19 in all; Flowing 20.7%, Staccato 22.6%, Chaos 20.1%, Lyrical 16.4%, Stillness 20.2% (targets 20/20/20/15/25: Staccato 3 over, Stillness 5 under)
+  - No song is in Group G or any other plan. Two artists appear twice (Mulatu Astatke in Flowing; Toumani Diabaté in Bi Lamban and Elyne Road). Every rhythm is a cultural tag or my reading of the style (confidence 0.35 to 0.7), not a mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (the short way round the octave): Emnete into Bi Lamban -14%, then +13%, +3%; Secret Agent into Pata Pata +5%, then -8%, -12% into Soubour; Chaos +8%, +9%; Free My People into Kala +11%; Kala into Kemet -15.4% (just over the 15% limit: the one flagged join); Kemet into Elyne Road -4%, then -10%. Spotify's kora tempos are unreliable (often double or half), so judge those joins by ear
+  - Energy isn't checked for any of the new Afro songs (they aren't in your export): the steps into and out of Secret Agent, Pata Pata and Thanayi, and Free My People into Kala, are the ones to watch
+  - Wordless: Emnete, Bi Lamban, Yèkèrmo Sèw, Kemet, Elyne Road and Maimouna (and likely most of Secret Agent). Pata Pata, Thanayi, Kala and the Chaos songs have voices
+
+[song 1]
+  n:           1
+  title:       Emnete
+  artist:      Mulatu Astatke
+  album:       New York - Addis - London: The Story of Ethio Jazz 1965-1975
+  duration:    3:29.6
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Wordless Ethio-jazz at 120 bpm: a light, rolling opening. My reading of the style, not a library tag; not in the library yet
+  spotify_uri: spotify:track:3TLUXlQmfTboGRlH5AtBmF
+  spotify_url: https://open.spotify.com/track/3TLUXlQmfTboGRlH5AtBmF
+
+[song 2]
+  n:           2
+  title:       Bi Lamban
+  artist:      Toumani Diabaté
+  album:       New Ancient Strings
+  duration:    5:00.5
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Wordless kora duet (Toumani Diabaté and Ballaké Sissoko) at 103 bpm (-14% on Emnete), the softest Flowing song. My reading, not a library tag
+  spotify_uri: spotify:track:6zONDwWrSN3qynCci8v98d
+  spotify_url: https://open.spotify.com/track/6zONDwWrSN3qynCci8v98d
+
+[song 3]
+  n:           3
+  title:       Yèkèrmo Sèw
+  artist:      Mulatu Astatke
+  album:       New York - Addis - London: The Story of Ethio Jazz 1965-1975
+  duration:    4:13.4
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Wordless Ethio-jazz at 116 bpm (+13% on Bi Lamban), lifting the energy before Staccato. My reading, not a library tag
+  spotify_uri: spotify:track:4CwAgkBoKAGT6UMas89F0v
+  spotify_url: https://open.spotify.com/track/4CwAgkBoKAGT6UMas89F0v
+
+[song 4]
+  n:           4
+  title:       Secret Agent - 2022 Remaster
+  artist:      Tony Allen
+  album:       Secret Agent (2022 Remaster)
+  duration:    5:18.4
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         Afrobeat drumming at 120 bpm (+3% on Yèkèrmo Sèw), the drummer's own record: tight, percussive Staccato. Mostly instrumental by my reading of the style; not a library tag, not in the library yet
+  spotify_uri: spotify:track:2iDBHgfEK3mVKO4z3EpLrm
+  spotify_url: https://open.spotify.com/track/2iDBHgfEK3mVKO4z3EpLrm
+
+[song 5]
+  n:           5
+  title:       Pata Pata - Stereo Version
+  artist:      Miriam Makeba
+  album:       Pata Pata
+  duration:    3:00.2
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         South African township jive at 126 bpm (+5%), sung, bright and bouncy. My reading, not a library tag; not in the library yet
+  spotify_uri: spotify:track:1BLXxFPDL2BT37nHKD7KrA
+  spotify_url: https://open.spotify.com/track/1BLXxFPDL2BT37nHKD7KrA
+
+[song 6]
+  n:           6
+  title:       Thanayi
+  artist:      Hugh Masekela
+  album:       Sixty
+  duration:    5:31.5
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         Jazz-afrobeat at 116 bpm (-8%), with sung chant over a driving groove; leads into Soubour at 102 bpm (-12%). My reading, not a library tag
+  spotify_uri: spotify:track:3X0yUX34odra8Xd5lL65Uo
+  spotify_url: https://open.spotify.com/track/3X0yUX34odra8Xd5lL65Uo
+
+[song 7]
+  n:           7
+  title:       Soubour
+  artist:      Africa Express
+  album:       Africa Express Presents: Maison Des Jeunes (Deluxe Edition)
+  duration:    3:38.7
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Saharan guitar rock at 102 bpm (-12% on Thanayi): the first Chaos song, from your Chaos playlist 1
+  spotify_uri: spotify:track:5IzKHeTWk0A8VFf2ZLP49T
+  spotify_url: https://open.spotify.com/track/5IzKHeTWk0A8VFf2ZLP49T
+
+[song 8]
+  n:           8
+  title:       Wunmpini
+  artist:      Don Sigli
+  album:       Wunmpini
+  duration:    3:44.7
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Dagomba dance track at 109 bpm (+8%), from Chaos playlist 1
+  spotify_uri: spotify:track:3dp5xdUxJw4Gum5DJso6i4
+  spotify_url: https://open.spotify.com/track/3dp5xdUxJw4Gum5DJso6i4
+
+[song 9]
+  n:           9
+  title:       Free My People
+  artist:      Joni Haastrup
+  album:       Wake Up Your Mind
+  duration:    4:54.8
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Nigerian Afro-rock at 119 bpm (+9%), the Chaos peak of this wave, from Chaos playlist 1
+  spotify_uri: spotify:track:0PlJCzYwsiPkGe7Sv5ovTQ
+  spotify_url: https://open.spotify.com/track/0PlJCzYwsiPkGe7Sv5ovTQ
+
+[song 10]
+  n:           10
+  title:       Kala
+  artist:      Ali Farka Touré
+  album:       In the Heart of the Moon
+  duration:    5:06.7
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    no
+  why:         Ali Farka Touré and Toumani Diabaté, guitar and kora, at 132 bpm by Spotify (+11% on Free My People); a gentle step down after Chaos. My reading, not a library tag; not in the library yet
+  spotify_uri: spotify:track:7qUQssZl3aIb1PcyUKtfK8
+  spotify_url: https://open.spotify.com/track/7qUQssZl3aIb1PcyUKtfK8
+
+[song 11]
+  n:           11
+  title:       Kemet
+  artist:      Sona Jobarteh
+  album:       Motherland - The Score
+  duration:    4:56.7
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    no
+  why:         Kora film score at 112 bpm (-15.4% on Kala: just over the 15% limit, but Spotify reads kora tempos unreliably, so judge by ear); softer still. My reading, not a library tag
+  spotify_uri: spotify:track:1fguCBrZAbobpJSwJoWftJ
+  spotify_url: https://open.spotify.com/track/1fguCBrZAbobpJSwJoWftJ
+
+[song 12]
+  n:           12
+  title:       Elyne Road
+  artist:      Toumani Diabaté
+  album:       The Mandé Variations
+  duration:    8:50.3
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         Solo kora, wordless, at 107 bpm (-4% on Kemet); long, spacious Stillness at 8:50. My reading, not a library tag
+  spotify_uri: spotify:track:05vXC7L4SSUS2XqkOofvl6
+  spotify_url: https://open.spotify.com/track/05vXC7L4SSUS2XqkOofvl6
+
+[song 13]
+  n:           13
+  title:       Maimouna
+  artist:      Ballaké Sissoko
+  album:       At Peace
+  duration:    3:34.2
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         Solo kora, wordless, at 96 bpm (-10%): a short, quiet close. My reading, not a library tag
+  spotify_uri: spotify:track:1QJTBTHxAjjOaFrXi66k3B
+  spotify_url: https://open.spotify.com/track/1QJTBTHxAjjOaFrXi66k3B
+

@@ -1,0 +1,129 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Rhythm Massage wave 30
+created_by:       Claude.ai
+spotify_playlist: 5R · Rhythm Massage wave 30
+shape:            massage
+total_seconds:    1852.8
+gaps:
+  - For E: Rhythm Massage. The songs follow the route of the hands in order: hold the feet, the legs, the back, hold the hands, thumbs up the spine, the neck and the front, the face, a hand on the belly
+  - Every song is instrumental, so no words pull attention from the hands
+  - No Chaos: the route has none (on the poster, Chaos is letting the plan go)
+  - From v10.1 a massage session follows this plan while it plays: each song's steps: set the step on the panel (Walking Trail turns from the neck to the front at 1:50, by time: 6% of the session, as the route gives the neck); the clock runs the route only on other music
+
+[song 1]
+  n:           1
+  title:       Piano Album I: For a Perfect Friend
+  artist:      Ned Rorem;Carolyn Enger
+  album:       Rorem: Piano Album I & Six Friends
+  duration:    1:50.8
+  segments:    stillness
+  steps:       1
+  confidence:  0.5
+  borrowed:    no
+  why:         1 Hold the feet: solo piano, near silent (your mark Stillness; energy 0.02); breathe until your breath falls in with theirs
+  spotify_uri: spotify:track:1EXq6HSXPbwIUaGSxmGDeQ
+  spotify_url: https://open.spotify.com/track/1EXq6HSXPbwIUaGSxmGDeQ
+
+[song 2]
+  n:           2
+  title:       Night Whisper
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Trance
+  duration:    5:22.6
+  segments:    flowing
+  steps:       2
+  confidence:  0.6
+  borrowed:    no
+  why:         2 One leg, then the other: long slow circles toe to thigh (your mark Flowing; instrumental, energy 0.13)
+  spotify_uri: spotify:track:4jlTnUGXS4cU22YTpGvGaI
+  spotify_url: https://open.spotify.com/track/4jlTnUGXS4cU22YTpGvGaI
+
+[song 3]
+  n:           3
+  title:       Albatross
+  artist:      Fleetwood Mac
+  album:       English Rose
+  duration:    3:10.1
+  segments:    flowing
+  steps:       3
+  confidence:  0.55
+  borrowed:    no
+  why:         3 The back: each side to the shoulder, the guitar's slow swell under weighted strokes (Flowing from your plan feedback; energy 0.10)
+  spotify_uri: spotify:track:3iZ5twPwvFeOUQA4Deu8tP
+  spotify_url: https://open.spotify.com/track/3iZ5twPwvFeOUQA4Deu8tP
+
+[song 4]
+  n:           4
+  title:       Straumnes
+  artist:      Sigur Rós
+  album:       Með suð í eyrum við spilum endalaust
+  duration:    2:01.2
+  segments:    stillness
+  steps:       3
+  confidence:  0.45
+  borrowed:    no
+  why:         3 Hold each hand, two minutes (Stillness heard in your library; energy 0.01)
+  spotify_uri: spotify:track:16f0oRsBHo88vgUbVqcteK
+  spotify_url: https://open.spotify.com/track/16f0oRsBHo88vgUbVqcteK
+
+[song 5]
+  n:           5
+  title:       Talking Sticks -- Joey B
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    2:14.4
+  segments:    staccato
+  steps:       3
+  confidence:  0.5
+  borrowed:    no
+  why:         3 Thumbs up the long muscles beside the spine: the gentlest of the talking sticks (Staccato heard; energy 0.43, the softest of them)
+  spotify_uri: spotify:track:1v1kgU3TC3eELdGiGPbDk8
+  spotify_url: https://open.spotify.com/track/1v1kgU3TC3eELdGiGPbDk8
+
+[song 6]
+  n:           6
+  title:       Walking Trail (Flowing 2)
+  artist:      Avital Califa
+  album:       Transitions
+  duration:    6:34.7
+  segments:    flowing
+  steps:       0:00 4, 1:50 5
+  confidence:  0.9
+  borrowed:    no
+  why:         4-5 The neck, then turn, and the front: chest, arms and hands in long strokes (title names Flowing; energy 0.25)
+  spotify_uri: spotify:track:4KwvCnmCjEFgnqLSPpdhoo
+  spotify_url: https://open.spotify.com/track/4KwvCnmCjEFgnqLSPpdhoo
+
+[song 7]
+  n:           7
+  title:       Denna
+  artist:      Finnegan Tui
+  album:       Lost Tales, Vol. 1
+  duration:    3:30.7
+  segments:    lyrical
+  steps:       5
+  confidence:  0.5
+  borrowed:    no
+  why:         5 The face last, a feather touch (your mark Lyrical; instrumental, energy 0.26)
+  spotify_uri: spotify:track:1CUoQSxNsKl99B01em9J6l
+  spotify_url: https://open.spotify.com/track/1CUoQSxNsKl99B01em9J6l
+
+[song 8]
+  n:           8
+  title:       Tsunami -- Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    6:08.2
+  segments:    stillness
+  steps:       6
+  confidence:  0.9
+  borrowed:    no
+  why:         6 A hand on the belly, and wait until it rises to meet it (your mark Stillness, rated 4)
+  spotify_uri: spotify:track:1A5NwSv4Ea0Dld9nRAORKF
+  spotify_url: https://open.spotify.com/track/1A5NwSv4Ea0Dld9nRAORKF
+

@@ -1,0 +1,200 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Chaos wave 2 (Electronic and rock Chaos, 60 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Chaos wave 2 Electronic and rock
+total_seconds:    3562.1
+gaps:
+  - A full five-rhythm wave built around three songs from Chaos playlist 2 (Plug in Baby, Born Slippy, Firestarter)
+  - Plan check, by my count: 59:22 in all; Flowing 16.1%, Staccato 19.8%, Chaos 21.4%, Lyrical 18.0%, Stillness 24.7% (targets 20/20/20/15/25)
+  - No song is in Group G or any other plan, and no artist appears twice. Every rhythm is a cultural tag or my reading of Spotify's figures (confidence 0.3 to 0.7), not a mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (the short way round the octave) and energy on its 0-1 scale (the app can't judge unheard tracks until played): none flagged (all within 15% tempo and 0.3 energy)
+  - Staccato is the synth-pop and new-wave run (Cars, Just Can't Get Enough, Blue Monday), which leads naturally into the electronic Chaos block
+  - Flowing includes one sung song (Let's Go Out Tonight), which the plan check will flag; the wordless Flowing options joined worse
+
+[song 1]
+  n:           1
+  title:       Over Ocean Waves
+  artist:      Hollie Kenniff
+  album:       Over Ocean Waves
+  duration:    4:10.7
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Flowing by cultural tag (0.4), 67 bpm, energy 0.26, no sung words
+  spotify_uri: spotify:track:6W7VUWThQ9N0UQKH0ooqwx
+  spotify_url: https://open.spotify.com/track/6W7VUWThQ9N0UQKH0ooqwx
+
+[song 2]
+  n:           2
+  title:       Let's Go Out Tonight
+  artist:      The Blue Nile
+  album:       Hats
+  duration:    5:21.7
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Flowing by cultural tag (0.4), 123 bpm, energy 0.29, sung words; join -8% tempo, +0.03 energy
+  spotify_uri: spotify:track:72YSXnRqU2Gzw0CZ38ARRG
+  spotify_url: https://open.spotify.com/track/72YSXnRqU2Gzw0CZ38ARRG
+
+[song 3]
+  n:           3
+  title:       Cars
+  artist:      Gary Numan
+  album:       Cars
+  duration:    3:58.9
+  segments:    staccato
+  confidence:  0.55
+  borrowed:    no
+  why:         Staccato by cultural tag (0.55), 128 bpm, energy 0.58, sung words; join +4% tempo, +0.28 energy
+  spotify_uri: spotify:track:4QQEzkxcONBthDLfzqIh9S
+  spotify_url: https://open.spotify.com/track/4QQEzkxcONBthDLfzqIh9S
+
+[song 4]
+  n:           4
+  title:       Just Can't Get Enough
+  artist:      Depeche Mode
+  album:       Speak and Spell (Deluxe)
+  duration:    3:40.9
+  segments:    staccato
+  confidence:  0.55
+  borrowed:    no
+  why:         Staccato by cultural tag (0.55), 128 bpm, energy 0.77, sung words; join +0% tempo, +0.19 energy
+  spotify_uri: spotify:track:0qi4b1l0eT3jpzeNHeFXDT
+  spotify_url: https://open.spotify.com/track/0qi4b1l0eT3jpzeNHeFXDT
+
+[song 5]
+  n:           5
+  title:       Blue Monday '88
+  artist:      New Order
+  album:       Blue Monday '88
+  duration:    4:04.7
+  segments:    staccato
+  confidence:  0.6
+  borrowed:    no
+  why:         Staccato by cultural tag (0.6), 130 bpm, energy 0.89, sung words; join +2% tempo, +0.12 energy
+  spotify_uri: spotify:track:31MOjWj3CT3dCQsMV2b8Wu
+  spotify_url: https://open.spotify.com/track/31MOjWj3CT3dCQsMV2b8Wu
+
+[song 6]
+  n:           6
+  title:       Plug in Baby
+  artist:      Muse
+  album:       Origin of Symmetry
+  duration:    3:38
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Guitar rock at 136 bpm, from Chaos playlist 2. Spotify figures only; not in the library yet; join +4% tempo, +0.07 energy
+  spotify_uri: spotify:track:2UKARCqDrhkYDoVR4FN5Wi
+  spotify_url: https://open.spotify.com/track/2UKARCqDrhkYDoVR4FN5Wi
+
+[song 7]
+  n:           7
+  title:       Born Slippy (Nuxx) - Radio Edit
+  artist:      Underworld
+  album:       Born Slippy (Nuxx) [Radio Edit]
+  duration:    4:24.2
+  segments:    chaos
+  confidence:  0.65
+  borrowed:    no
+  why:         Big-beat electronic at 140 bpm, from Chaos playlist 2: library tag Chaos 0.65; join +3% tempo, +0.00 energy
+  spotify_uri: spotify:track:3bUNyRrTFJDd4mqvUcb1Aa
+  spotify_url: https://open.spotify.com/track/3bUNyRrTFJDd4mqvUcb1Aa
+
+[song 8]
+  n:           8
+  title:       Firestarter
+  artist:      The Prodigy
+  album:       The Fat of the Land
+  duration:    4:39.8
+  segments:    chaos
+  confidence:  0.7
+  borrowed:    no
+  why:         Industrial big beat at 142 bpm, from Chaos playlist 2: library tag Chaos 0.7; join +1% tempo, -0.02 energy
+  spotify_uri: spotify:track:79CUrU5o2KAVDTNm4x3eGU
+  spotify_url: https://open.spotify.com/track/79CUrU5o2KAVDTNm4x3eGU
+
+[song 9]
+  n:           9
+  title:       One Day Like This
+  artist:      Elbow
+  album:       One Day Like This
+  duration:    6:34.2
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Lyrical by cultural tag (0.55), 159 bpm, energy 0.65, sung words; join +13% tempo, -0.30 energy
+  spotify_uri: spotify:track:1OZSVl0JJ1MBzibpuhmmXb
+  spotify_url: https://open.spotify.com/track/1OZSVl0JJ1MBzibpuhmmXb
+
+[song 10]
+  n:           10
+  title:       Wild World
+  artist:      Yusuf
+  album:       Wild World
+  duration:    4:07.6
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Lyrical by cultural tag (0.55), 153 bpm, energy 0.54, sung words; join -4% tempo, -0.11 energy
+  spotify_uri: spotify:track:7mjSHL2Eb0kAwiKbvNNyD9
+  spotify_url: https://open.spotify.com/track/7mjSHL2Eb0kAwiKbvNNyD9
+
+[song 11]
+  n:           11
+  title:       Futaba, Fukushima II
+  artist:      Jun Futamata
+  album:       music from fukushima
+  duration:    4:59.7
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         Stillness by cultural tag (0.4), 77 bpm, energy 0.29, no sung words; join +1% tempo, -0.25 energy
+  spotify_uri: spotify:track:2efnWmPfyzoAeF5dwPtTpG
+  spotify_url: https://open.spotify.com/track/2efnWmPfyzoAeF5dwPtTpG
+
+[song 12]
+  n:           12
+  title:       Part 1, W. 5th Beach Access
+  artist:      Chad Crouch
+  album:       Preston Island Soundwalk
+  duration:    3:24
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         Stillness by cultural tag (0.45), 82 bpm, energy 0.07, no sung words; join +6% tempo, -0.23 energy
+  spotify_uri: spotify:track:5sIpXj2Ijto10lIiHT7cok
+  spotify_url: https://open.spotify.com/track/5sIpXj2Ijto10lIiHT7cok
+
+[song 13]
+  n:           13
+  title:       Water Ambience
+  artist:      The Hermit
+  album:       Water Ambience
+  duration:    2:37.7
+  segments:    stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         Stillness by cultural tag (0.5), 78 bpm, energy 0.01, no sung words; join -4% tempo, -0.05 energy
+  spotify_uri: spotify:track:4zdG6S7zNU9NGZo46xbokP
+  spotify_url: https://open.spotify.com/track/4zdG6S7zNU9NGZo46xbokP
+
+[song 14]
+  n:           14
+  title:       Culmination - Spa
+  artist:      Imaginary Landscapes
+  album:       Culmination
+  duration:    3:40
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         Stillness by cultural tag (0.4), 86 bpm, energy 0.01, no sung words; join +10% tempo, -0.00 energy
+  spotify_uri: spotify:track:0VhT7d3UP1ugfYD8vWD522
+  spotify_url: https://open.spotify.com/track/0VhT7d3UP1ugfYD8vWD522
+

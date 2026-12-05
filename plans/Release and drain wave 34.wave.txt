@@ -1,0 +1,135 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Release and drain wave (34 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Release and drain wave
+total_seconds:    2030.3
+gaps:
+  - An arc built from your timeline: arrival and drive, a first peak (the -2:52 release), a drained tender dip (-1:17), a slower heavier second drive and peak (-1:07 and -0:41), a tender close (-0:08), then Stillness
+  - Plan check, by my count: 33:50 in all; Flowing 13.0%, Staccato 18.8%, Chaos 17.5%, Lyrical 28.9%, Stillness 21.8%. The rhythm order is deliberate and the plan check will flag the repeats
+  - No song is in Group G or any earlier plan from this chat. Every rhythm is a cultural tag (0.3 to 0.6), not a mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (short way round the octave) and energy on its 0-1 scale: none flagged (all within 15% tempo and 0.3 energy)
+  - Two peaks, the second lower in energy than the first, as the arc says: Gimme Some Lovin' (0.56) after Hong Kong Garden (0.72)
+  - For the detector: it adds fast Chaos (147-148 bpm), a wordless Staccato (Apache), sung Flowing (Are You OK?) and slow sung Stillness (Only Time, The Sound of Silence), all gaps in Group G
+
+[song 1]
+  n:           1
+  title:       Are You OK?
+  artist:      Wasuremono
+  album:       Are You OK?
+  duration:    4:23.7
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         Arrival: the pull begins (flowing by cultural tag 0.5, 163 bpm, energy 0.68, sung)
+  spotify_uri: spotify:track:2JyLY2fBsiV4ZoYkIuk9qi
+  spotify_url: https://open.spotify.com/track/2JyLY2fBsiV4ZoYkIuk9qi
+
+[song 2]
+  n:           2
+  title:       Chaise Longue
+  artist:      Wet Leg
+  album:       Chaise Longue
+  duration:    3:28.1
+  segments:    staccato
+  confidence:  0.6
+  borrowed:    no
+  why:         Drive builds (staccato by cultural tag 0.6, 160 bpm, energy 0.75, sung); join -2% tempo, +0.06 energy
+  spotify_uri: spotify:track:0nys6GusuHnjSYLW0PYYb7
+  spotify_url: https://open.spotify.com/track/0nys6GusuHnjSYLW0PYYb7
+
+[song 3]
+  n:           3
+  title:       Hong Kong Garden
+  artist:      Siouxsie and the Banshees
+  album:       The Scream
+  duration:    2:55.9
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         First peak and release (chaos by cultural tag 0.4, 147 bpm, energy 0.72, sung); join -8% tempo, -0.03 energy
+  spotify_uri: spotify:track:5bxBosfOC3upyOK9tjxZ35
+  spotify_url: https://open.spotify.com/track/5bxBosfOC3upyOK9tjxZ35
+
+[song 4]
+  n:           4
+  title:       Rocket Man (I Think It's Going To Be A Long Long Time)
+  artist:      Elton John
+  album:       Rocket Man (I Think It's Going To Be A Long Long Time)
+  duration:    4:41.6
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Drained and tender: energy falls (lyrical by cultural tag 0.55, 137 bpm, energy 0.53, sung); join -7% tempo, -0.19 energy
+  spotify_uri: spotify:track:3gdewACMIVMEWVbyb8O9sY
+  spotify_url: https://open.spotify.com/track/3gdewACMIVMEWVbyb8O9sY
+
+[song 5]
+  n:           5
+  title:       Apache
+  artist:      The Shadows
+  album:       The Shadows' Greatest Hits
+  duration:    2:54.2
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         A slower second drive, wordless (staccato by cultural tag 0.5, 134 bpm, energy 0.45, no sung words); join -2% tempo, -0.08 energy
+  spotify_uri: spotify:track:1aAxg5rWVFy6p94IWzO9pN
+  spotify_url: https://open.spotify.com/track/1aAxg5rWVFy6p94IWzO9pN
+
+[song 6]
+  n:           6
+  title:       Gimme Some Lovin' - Single Mix
+  artist:      The Spencer Davis Group
+  album:       Gimme Some Lovin' / Blues In F
+  duration:    2:58.8
+  segments:    chaos
+  confidence:  0.5
+  borrowed:    no
+  why:         The second peak, lower than the first (chaos by cultural tag 0.5, 148 bpm, energy 0.56, sung); join +10% tempo, +0.11 energy
+  spotify_uri: spotify:track:3Z4ZuDrY684IFTBz2ze708
+  spotify_url: https://open.spotify.com/track/3Z4ZuDrY684IFTBz2ze708
+
+[song 7]
+  n:           7
+  title:       Just Like That
+  artist:      Bonnie Raitt
+  album:       Just Like That...
+  duration:    5:05.2
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Tender close, the kiss (lyrical by cultural tag 0.55, 81 bpm, energy 0.32, sung); join +9% tempo, -0.24 energy
+  spotify_uri: spotify:track:4yYi79a3MEQ0pCRCvuxcuU
+  spotify_url: https://open.spotify.com/track/4yYi79a3MEQ0pCRCvuxcuU
+
+[song 8]
+  n:           8
+  title:       Only Time
+  artist:      Enya
+  album:       A Day Without Rain
+  duration:    3:38.5
+  segments:    stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         Stillness: spent and quiet (stillness by cultural tag 0.5, 83 bpm, energy 0.25, sung); join +3% tempo, -0.07 energy
+  spotify_uri: spotify:track:6FLwmdmW77N1Pxb1aWsZmO
+  spotify_url: https://open.spotify.com/track/6FLwmdmW77N1Pxb1aWsZmO
+
+[song 9]
+  n:           9
+  title:       The Sound of Silence
+  artist:      Malukah
+  album:       The Sound of Silence
+  duration:    3:44.3
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         Stillness: spent and quiet (stillness by cultural tag 0.4, 85 bpm, energy 0.17, sung); join +3% tempo, -0.08 energy
+  spotify_uri: spotify:track:5mN9KWSqY6YottzoKZpG2n
+  spotify_url: https://open.spotify.com/track/5mN9KWSqY6YottzoKZpG2n
+

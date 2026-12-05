@@ -1,0 +1,135 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Water and rain wave (35 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Water and rain wave
+total_seconds:    2101.2
+gaps:
+  - Seed, rain and water as a theme, kept to what the titles can honestly carry: rain, water, life and body (there are few unmarked songs literally about seed)
+  - Plan check, by my count: 35:01 in all; Flowing 20.8%, Staccato 20.9%, Chaos 18.3%, Lyrical 19.5%, Stillness 20.5%. The rhythm order is deliberate and the plan check will flag the repeats
+  - No song is in Group G or any earlier plan from this chat. Every rhythm is a cultural tag (0.3 to 0.6), not a mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (short way round the octave) and energy on its 0-1 scale: none flagged (all within 15% tempo and 0.3 energy)
+  - Theme songs: Back To Life, Down By The Water, Spending My Day Watching The Rain Fall, My Body My Temple. The rest are chosen for the arc and the training gaps, not the theme
+  - For the detector: it adds sung Flowing (Aretha Franklin, Soul II Soul), sung Staccato and Lyrical, and slow Stillness at 79-86 bpm
+
+[song 1]
+  n:           1
+  title:       Until You Come Back to Me (That's What I'm Gonna Do)
+  artist:      Aretha Franklin
+  album:       Let Me In Your Life
+  duration:    3:28.5
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Chosen for the arc and training gaps: Until You Come Back to Me (That's What I'm Gonna Do) (flowing by cultural tag 0.4, 94 bpm, energy 0.63, sung)
+  spotify_uri: spotify:track:3iX0BMs9dX9CsgrHhiB173
+  spotify_url: https://open.spotify.com/track/3iX0BMs9dX9CsgrHhiB173
+
+[song 2]
+  n:           2
+  title:       Back To Life
+  artist:      Soul II Soul
+  album:       Keep On Movin'
+  duration:    3:48.3
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         Theme: Back To Life (flowing by cultural tag 0.5, 101 bpm, energy 0.48, sung); join +8% tempo, -0.15 energy
+  spotify_uri: spotify:track:7vvRkLPIvfjjmCIqNxBuEZ
+  spotify_url: https://open.spotify.com/track/7vvRkLPIvfjjmCIqNxBuEZ
+
+[song 3]
+  n:           3
+  title:       Walking on Broken Glass
+  artist:      Annie Lennox
+  album:       Walking on Broken Glass
+  duration:    4:13.3
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         Chosen for the arc and training gaps: Walking on Broken Glass (staccato by cultural tag 0.5, 115 bpm, energy 0.56, sung); join +14% tempo, +0.08 energy
+  spotify_uri: spotify:track:4CcSw8wQAHYf4XNckayPoc
+  spotify_url: https://open.spotify.com/track/4CcSw8wQAHYf4XNckayPoc
+
+[song 4]
+  n:           4
+  title:       Downtown
+  artist:      Petula Clark
+  album:       The Classic Collection
+  duration:    3:05.1
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         Chosen for the arc and training gaps: Downtown (staccato by cultural tag 0.5, 118 bpm, energy 0.54, sung); join +3% tempo, -0.02 energy
+  spotify_uri: spotify:track:2PaRgKXIroJJ351nwLmIe0
+  spotify_url: https://open.spotify.com/track/2PaRgKXIroJJ351nwLmIe0
+
+[song 5]
+  n:           5
+  title:       Child in Time
+  artist:      Stary Olsa
+  album:       Medieval Classic Rock
+  duration:    6:24.3
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    no
+  why:         Chosen for the arc and training gaps: Child in Time (chaos by cultural tag 0.4, 119 bpm, energy 0.46, sung); join +0% tempo, -0.08 energy
+  spotify_uri: spotify:track:245YVQvw6pS2klAZYT3hKf
+  spotify_url: https://open.spotify.com/track/245YVQvw6pS2klAZYT3hKf
+
+[song 6]
+  n:           6
+  title:       Down By The Water
+  artist:      PJ Harvey
+  album:       Down By The Water
+  duration:    3:31
+  segments:    lyrical
+  confidence:  0.45
+  borrowed:    no
+  why:         Theme: Down By The Water (lyrical by cultural tag 0.45, 125 bpm, energy 0.62, sung); join +6% tempo, +0.16 energy
+  spotify_uri: spotify:track:48mJX8glOrQkrSdVBjc0Wb
+  spotify_url: https://open.spotify.com/track/48mJX8glOrQkrSdVBjc0Wb
+
+[song 7]
+  n:           7
+  title:       a letter to myself at 17
+  artist:      Baby Queen
+  album:       Quarter Life Crisis (Deluxe)
+  duration:    3:19.7
+  segments:    lyrical
+  confidence:  0.3
+  borrowed:    no
+  why:         Chosen for the arc and training gaps: a letter to myself at 17 (lyrical by cultural tag 0.3, 143 bpm, energy 0.37, sung); join +14% tempo, -0.25 energy
+  spotify_uri: spotify:track:0kU2hNsMbTPHOMDD7qKQS8
+  spotify_url: https://open.spotify.com/track/0kU2hNsMbTPHOMDD7qKQS8
+
+[song 8]
+  n:           8
+  title:       My Body, My Temple
+  artist:      Well-Being Center
+  album:       Spa Relaxation - Healing Background Music for Well-Being, Wellness, Massage Room, Sauna & Relax
+  duration:    3:47
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         Theme: My Body, My Temple (stillness by cultural tag 0.4, 79 bpm, energy 0.22, no sung words); join +11% tempo, -0.15 energy
+  spotify_uri: spotify:track:0cNd7f4cd4RPdV1F34CNGy
+  spotify_url: https://open.spotify.com/track/0cNd7f4cd4RPdV1F34CNGy
+
+[song 9]
+  n:           9
+  title:       Spending My Day Watching The Rain Fall
+  artist:      Le Code
+  album:       Into The Wild
+  duration:    3:24
+  segments:    stillness
+  confidence:  0.3
+  borrowed:    no
+  why:         Theme: Spending My Day Watching The Rain Fall (stillness by cultural tag 0.3, 86 bpm, energy 0.21, no sung words); join +9% tempo, -0.02 energy
+  spotify_uri: spotify:track:49UoGZWtTAD5nsqjGUoqFK
+  spotify_url: https://open.spotify.com/track/49UoGZWtTAD5nsqjGUoqFK
+

@@ -1,0 +1,94 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Endless Wave Vol. 3
+created_by:       Claude.ai
+spotify_playlist: 5R · Album: Endless Wave Vol. 3
+home_album:       Endless Wave, Vol. 3
+spotify_album_url: https://open.spotify.com/album/4boVMqpzwEOQXXKhxwm0Pz
+spotify_album_start: 1
+total_seconds:    3590.9
+gaps:
+  - One long wave of ten-minute tracks in album order; the Warmup comes first and is placed in Flowing at confidence 0.5; every other track is named by its rhythm
+  - Rhythms are the track titles' own; lengths and links are Spotify's, from John's Exportify export (2 Dec 2026)
+
+[song 1]
+  n:           1
+  title:       Warmup
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    9:15.0
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         A warm-up before the wave: Flowing, from the title and its place
+  spotify_uri: spotify:track:3baXW9jOSTV5bwoflV1nBw
+  spotify_url: https://open.spotify.com/track/3baXW9jOSTV5bwoflV1nBw
+
+[song 2]
+  n:           2
+  title:       Flowing
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    10:23.3
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:7wqd538yG3qOAej5C4jeX0
+  spotify_url: https://open.spotify.com/track/7wqd538yG3qOAej5C4jeX0
+
+[song 3]
+  n:           3
+  title:       Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    9:45.1
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:2VYEpCe8yLDQgjidiuBgeP
+  spotify_url: https://open.spotify.com/track/2VYEpCe8yLDQgjidiuBgeP
+
+[song 4]
+  n:           4
+  title:       Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    10:09.9
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:74q8RwCoBax5eWeebbqSbD
+  spotify_url: https://open.spotify.com/track/74q8RwCoBax5eWeebbqSbD
+
+[song 5]
+  n:           5
+  title:       Lyrical
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    10:26.2
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:43QIEXiXYvJMjySAKWWt8P
+  spotify_url: https://open.spotify.com/track/43QIEXiXYvJMjySAKWWt8P
+
+[song 6]
+  n:           6
+  title:       Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Endless Wave, Vol. 3
+  duration:    9:51.3
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:7I1FQGZNhzjdxJsCGO2yV7
+  spotify_url: https://open.spotify.com/track/7I1FQGZNhzjdxJsCGO2yV7

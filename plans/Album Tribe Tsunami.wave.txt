@@ -1,0 +1,82 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Tribe: Tsunami
+created_by:       Claude.ai
+spotify_playlist: 5R · Album: Tribe: Tsunami
+home_album:       Tribe
+spotify_album_url: https://open.spotify.com/album/7nlBxpyGXzlBV34OyEjp8K
+spotify_album_start: 1
+total_seconds:    1636.6
+gaps:
+  - The five Tsunami tracks that open Tribe, in album order, each named by its rhythm
+  - Left out: the seven short Talking Sticks tracks (1 to 2 minutes each) that close the album; they are spoken-and-drummed pieces, not a wave
+  - Rhythms are the track titles' own; lengths and links are Spotify's, from John's Exportify export (2 Dec 2026)
+
+[song 1]
+  n:           1
+  title:       Tsunami -- Flowing
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    5:24.5
+  segments:    flowing
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:021uZBZh7mkw6QZsofYVLD
+  spotify_url: https://open.spotify.com/track/021uZBZh7mkw6QZsofYVLD
+
+[song 2]
+  n:           2
+  title:       Tsunami -- Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    4:17.0
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:6sokxcqEmr5J3WPHLPTRR9
+  spotify_url: https://open.spotify.com/track/6sokxcqEmr5J3WPHLPTRR9
+
+[song 3]
+  n:           3
+  title:       Tsunami -- Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    5:43.3
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:2H9HHb1cFpXclvTmx6lJv1
+  spotify_url: https://open.spotify.com/track/2H9HHb1cFpXclvTmx6lJv1
+
+[song 4]
+  n:           4
+  title:       Tsunami -- Lyrical
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    5:43.6
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:4jygTMlNEWrwspLIT8tOy5
+  spotify_url: https://open.spotify.com/track/4jygTMlNEWrwspLIT8tOy5
+
+[song 5]
+  n:           5
+  title:       Tsunami -- Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    6:08.2
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Named by its title
+  spotify_uri: spotify:track:1A5NwSv4Ea0Dld9nRAORKF
+  spotify_url: https://open.spotify.com/track/1A5NwSv4Ea0Dld9nRAORKF

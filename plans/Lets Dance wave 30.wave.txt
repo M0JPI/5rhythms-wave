@@ -1,0 +1,135 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Let's Dance wave 30
+created_by:       Claude.ai
+spotify_playlist: 5R · Let's Dance wave 30
+total_seconds:    1942.0
+gaps:
+  - Theme: built around David Bowie's Let's Dance (Nile Rodgers, 1983, 115 bpm): two grooves to warm up, two clipped funk Staccato tracks at 115 to 116 bpm, two driving Chaos tracks, then Bowie's Without You and two wordless ambient pieces to land. 7 of 9 songs come from your own playlists; Let's Dance and Without You are from Spotify
+  - Plan check, by my count: 32:22 in all (2:22 over 30); Flowing 23.6%, Staccato 26.1%, Chaos 23.4%, Lyrical 9.8%, Stillness 17.1% (targets 20/20/20/15/25: Flowing 4 over, Staccato 6 over, Chaos 3 over, Lyrical 5 under, Stillness 8 under). Lyrical and Stillness are short, and Stillness is two wordless drones
+  - Every rhythm is my reading of the style (0.3 to 0.4), not a tag or mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (short way round the octave): +11% 0% +1% +11% -1% -6% +9% -8%; none flagged. Without You's tempo feel is unchecked: judge that join by ear. Energy is from your Exportify figures where the song is in your playlists
+  - For the detector: two sung Flowing grooves, a funk-pop Staccato run at one tempo (115 to 116), 1980s rock and Zambian rock Chaos, a sung Lyrical ballad, and wordless Stillness
+  - Left out: Modern Love (Bowie, found on Spotify, 3:58; Spotify reads it at 184 bpm, so its feel is unclear)
+
+[song 1]
+  n:           1
+  title:       Could You Be Loved
+  artist:      Bob Marley & The Wailers
+  album:       Uprising
+  duration:    3:57
+  segments:    flowing
+  confidence:  0.3
+  borrowed:    no
+  why:         A loose, swaying reggae groove: the easy start that lets the body warm up before Let's Dance (103 bpm; danceability 0.92 on Spotify). Sung (flowing, confidence 0.3; from your Sailing Songs playlist)
+  spotify_uri: spotify:track:5O4erNlJ74PIF6kGol1ZrC
+  spotify_url: https://open.spotify.com/track/5O4erNlJ74PIF6kGol1ZrC
+
+[song 2]
+  n:           2
+  title:       Best of My Love
+  artist:      The Emotions
+  album:       Rejoice
+  duration:    3:41
+  segments:    flowing
+  confidence:  0.3
+  borrowed:    no
+  why:         A warm, rolling disco-soul groove at 115 bpm (danceability 0.78, energy 0.71 on Spotify): a second easy Flowing track that carries the body from the reggae start into Let's Dance at the same tempo (flowing, confidence 0.3; from your Your Top Songs playlist); join +11% tempo
+  spotify_uri: spotify:track:2M2WJ7gBlcKNxdhyfPp9zY
+  spotify_url: https://open.spotify.com/track/2M2WJ7gBlcKNxdhyfPp9zY
+
+[song 3]
+  n:           3
+  title:       Let's Dance - 2002 Remaster
+  artist:      David Bowie
+  album:       Let's Dance
+  duration:    4:08
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         The seed track: Nile Rodgers' crisp, clipped funk-pop guitar and horn stabs at 115 bpm. Join +0% from Best of My Love before it (staccato, confidence 0.4; from Spotify (the wave's seed)); join +0% tempo
+  spotify_uri: spotify:track:4cVHMHgmWgudD399ZdhQ3L
+  spotify_url: https://open.spotify.com/track/4cVHMHgmWgudD399ZdhQ3L
+
+[song 4]
+  n:           4
+  title:       Word Up
+  artist:      Cameo
+  album:       Word Up
+  duration:    4:20
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         Same decade and tempo as Let's Dance: a sharp, synth-funk beat with a shouted hook (energy 0.84 on Spotify) (staccato, confidence 0.4; from your Gym UK playlist); join +1% tempo
+  spotify_uri: spotify:track:7LoGfKBAaOl0nxhodJ1240
+  spotify_url: https://open.spotify.com/track/7LoGfKBAaOl0nxhodJ1240
+
+[song 5]
+  n:           5
+  title:       Running
+  artist:      Blackfoot
+  album:       Welcome To Zamrock!
+  duration:    3:55
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         Zambian rock: fuzzy, loud and driving, the dance floor turning wild (energy 0.86 on Spotify). Chaos is a guess (chaos, confidence 0.3; from your Afro Psychedelica playlist); join +11% tempo
+  spotify_uri: spotify:track:2TBhRXwBxfIJwhrB9gLlnn
+  spotify_url: https://open.spotify.com/track/2TBhRXwBxfIJwhrB9gLlnn
+
+[song 6]
+  n:           6
+  title:       Hungry Like the Wolf - 2009 Remaster
+  artist:      Duran Duran
+  album:       Rio (Collector's Edition)
+  duration:    3:41
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         Early-80s new-wave chase, a pounding rock-dance track at 128 bpm (energy 0.81). Chaos is a guess; it could be Staccato (chaos, confidence 0.3; from your Gym UK playlist); join -1% tempo
+  spotify_uri: spotify:track:39lSeqnyjZJejRuaREfyLL
+  spotify_url: https://open.spotify.com/track/39lSeqnyjZJejRuaREfyLL
+
+[song 7]
+  n:           7
+  title:       Without You - 2018 Remaster
+  artist:      David Bowie
+  album:       Let's Dance (2018 Remaster)
+  duration:    3:09
+  segments:    lyrical
+  confidence:  0.3
+  borrowed:    no
+  why:         The soft, sung track from the same album: a slow, sweet ballad. Spotify's 119 is probably the wrong feel for it: judge the join by ear (lyrical, confidence 0.3; from Spotify (the same album as the seed)); join -6% tempo
+  spotify_uri: spotify:track:316nCXXZsSSc5fGk1bsS1x
+  spotify_url: https://open.spotify.com/track/316nCXXZsSSc5fGk1bsS1x
+
+[song 8]
+  n:           8
+  title:       Rainwood
+  artist:      Still Echo
+  album:       Rainwood
+  duration:    2:45
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         A wordless ambient piece (instrumentalness 0.94, energy 0.02 on Spotify), a slow release after the dance (stillness, confidence 0.35; from your Wild Ambience playlist); join +9% tempo
+  spotify_uri: spotify:track:6RmQq2D0SatwvLSYpuh4g8
+  spotify_url: https://open.spotify.com/track/6RmQq2D0SatwvLSYpuh4g8
+
+[song 9]
+  n:           9
+  title:       Winding Down, Letting Go
+  artist:      Healing Sounds Hz
+  album:       Winding Down, Letting Go
+  duration:    2:47
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         A wordless drone to end on (instrumentalness 0.99, about 60 bpm) (stillness, confidence 0.35; from your Wild Ambience playlist); join -8% tempo
+  spotify_uri: spotify:track:7p3Hvzs9fnCD6OrmI9rI07
+  spotify_url: https://open.spotify.com/track/7p3Hvzs9fnCD6OrmI9rI07
+

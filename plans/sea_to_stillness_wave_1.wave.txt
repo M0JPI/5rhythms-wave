@@ -1,0 +1,96 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Sea to Stillness, fresh adventurous wave (29 min)
+created_by:       Claude.ai
+spotify_playlist: 5R · Sea to Stillness
+spotify_playlist_url: https://open.spotify.com/playlist/4u6G5pUbEo5Z8B1ZMZwmaI
+total_seconds:    1739.7
+gaps:
+  - Staccato is short: 4:17 (14.8%) against a 20% target. The library's original Emerald Hill Zone (Masato Nakamura, marked Staccato) is not on Spotify, only a guitar-trio cover with a different length, so I left it out.
+  - The Chaos to Lyrical join (BPM -18%, energy -23%) and the Lyrical to Stillness join (energy -18%) are over 15%. They follow Roth's own order in Tribe's Tsunami set, so I kept them.
+  - Four of six songs come from one Roth album (Tribe); the breadth bet is only the two Flowing songs (Fleetwood Mac, Susannah Darling Khan). Albatross and First Light rest on tags at 0.45-0.5, so Flowing is the least certain part.
+  - Total is 29:00, a minute short of 30. Nothing else in the library fits as a Staccato or Chaos extra without a bigger jump.
+  - The Spotify playlist must be built by hand from the links.
+
+[song 1]
+  n:           1
+  title:       Albatross
+  artist:      Fleetwood Mac
+  album:       English Rose
+  duration:    3:10.1
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         tagged Flowing 0.5 (cultural, instrumental, never danced); a bird gliding over open water opens the sea thread; BPM 119, energy 0.96
+  spotify_uri: spotify:track:3iZ5twPwvFeOUQA4Deu8tP
+  spotify_url: https://open.spotify.com/track/3iZ5twPwvFeOUQA4Deu8tP
+
+[song 2]
+  n:           2
+  title:       First Light
+  artist:      Susannah Darling Khan and Be-Attitude
+  album:       Still Waves
+  duration:    3:57.6
+  segments:    flowing
+  confidence:  0.45
+  borrowed:    no
+  why:         tagged Flowing 0.45, instrumental, never danced; dawn after the albatross, a different kind of music from Roth (breadth bet); BPM 122 into Staccato 137 (+12%)
+  spotify_uri: spotify:track:6qeD8wkQrgjivmUhSOYwQP
+  spotify_url: https://open.spotify.com/track/6qeD8wkQrgjivmUhSOYwQP
+
+[song 3]
+  n:           3
+  title:       Tsunami -- Staccato
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    4:17
+  segments:    staccato
+  confidence:  0.9
+  borrowed:    no
+  why:         named Staccato in its title; the wave arrives; BPM 137, energy 0.89
+  spotify_uri: spotify:track:6sokxcqEmr5J3WPHLPTRR9
+  spotify_url: https://open.spotify.com/track/6sokxcqEmr5J3WPHLPTRR9
+
+[song 4]
+  n:           4
+  title:       Tsunami -- Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    5:43.3
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         named Chaos in its title; the wave breaks; BPM 129, energy 0.80, a gentle step down from Staccato
+  spotify_uri: spotify:track:2H9HHb1cFpXclvTmx6lJv1
+  spotify_url: https://open.spotify.com/track/2H9HHb1cFpXclvTmx6lJv1
+
+[song 5]
+  n:           5
+  title:       Tsunami -- Lyrical
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    5:43.6
+  segments:    lyrical
+  confidence:  0.9
+  borrowed:    no
+  why:         named Lyrical in its title; the water pulling back. BPM 106 is 18% below Chaos, energy 23% lower: a deliberate drop, flagged
+  spotify_uri: spotify:track:4jygTMlNEWrwspLIT8tOy5
+  spotify_url: https://open.spotify.com/track/4jygTMlNEWrwspLIT8tOy5
+
+[song 6]
+  n:           6
+  title:       Tsunami -- Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Tribe
+  duration:    6:08.2
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         named Stillness in its title; the sea after the wave; BPM 121.5, energy 0.50, instrumental so no voice in the quiet end
+  spotify_uri: spotify:track:1A5NwSv4Ea0Dld9nRAORKF
+  spotify_url: https://open.spotify.com/track/1A5NwSv4Ea0Dld9nRAORKF
+

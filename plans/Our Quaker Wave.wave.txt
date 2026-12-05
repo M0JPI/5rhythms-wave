@@ -1,0 +1,138 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Our Quaker Wave
+created_by:       Claude.ai
+spotify_playlist: 5R · Our Quaker Wave
+spotify_playlist_url: https://open.spotify.com/playlist/5NKDbFWcEgTWtxqSjvGI75
+gaps:
+  - Plan check, by my count: 29:40 in all; Flowing 21.6%, Staccato 24.5%, Chaos 14.8%, Lyrical 20.3%, Stillness 18.9% (targets 20/20/20/15/25: all within 7 points; Chaos and Stillness near the lower edge)
+  - Every Quaker song is sung, and you asked them to carry the wave: 2 sung songs in Flowing and 2 in Stillness will be flagged (One More Step, Lean in Toward the Light, Serenity, Keep Within)
+  - No Quaker song has Chaos's drive, so Chaos is Gabrielle Roth's Dancing Path: Chaos from the library
+  - Joins (Spotify's tempos): Lean in Toward the Light into The Lord of the Dance drops 144 to 95 bpm (-34%); The Lord of the Dance into Glad to Be Gay +24%; How Can I Keep From Singing into Simple Gifts the energy falls steeply (Spotify 0.48 to 0.06). The app's check uses the library profiles, which for these never-played tracks are rough
+  - Eight of the ten rest on judgement or cultural tags (confidence under 0.6): only Simple Gifts (your mark) and Dancing Path: Chaos (its title) are sure. Your marks will settle them
+  - Clothe Yourself in Righteousness (Jon Watts) isn't in your library, so it wasn't considered
+
+[song 1]
+  n:           1
+  title:       One More Step Along the World I Go - Southcote
+  artist:      Sydney Carter
+  album:       Hymns Collection (Wedding - Love Divine. All Loves Excelling)
+  duration:    2:30.7
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         Settling into meeting: a steady walking 3/4, the first step on the way (Our Quaker Way ch. 1, worship). Sung, kept in Flowing as you asked for the Quaker songs to carry the wave; a hymn's even tread suits the feet
+  spotify_uri: spotify:track:4nsjYbj3o2UroUIZ4iUQb4
+
+[song 2]
+  n:           2
+  title:       Lean in Toward the Light
+  artist:      Carrie Newcomer
+  album:       The Beautiful Not Yet
+  duration:    3:53.2
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    no
+  why:         The Light within (ch. 2–3): a rolling folk groove at about the same pulse as the hymn before (144 against 142), lifting the energy for Staccato. Sung, so the plan check will flag it
+  spotify_uri: spotify:track:7qZ8VyJFu7rLj53jBDiuDO
+
+[song 3]
+  n:           3
+  title:       The Lord Of The Dance
+  artist:      The Dubliners
+  album:       Now
+  duration:    2:28.3
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         The call to dance: Sydney Carter's words on the Shaker tune of Simple Gifts, with a clear stamping beat. The tempo drops from 144 to 95, the wave's weakest join; the energy holds
+  spotify_uri: spotify:track:0rFDwOt9u3OuZOQtDphICS
+
+[song 4]
+  n:           4
+  title:       Glad to Be Gay
+  artist:      Tom Robinson Band
+  album:       Power In The Darkness
+  duration:    4:47.1
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         Testimony to equality and identity (ch. 5, 7 and 26): a punchy singalong with sharp edges, its tempo (118) handing on exactly to Chaos
+  spotify_uri: spotify:track:15mRglwFDmZEF5D0HfsiaQ
+
+[song 5]
+  n:           5
+  title:       Dancing Path: Chaos
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    4:24.4
+  segments:    chaos
+  confidence:  0.9
+  borrowed:    no
+  why:         The quaking that gave Friends their name: titled Chaos, never danced, 119 bpm against Glad to Be Gay's 118. The one track from outside the Quaker Songs playlist, as none of them has Chaos's drive
+  spotify_uri: spotify:track:75TJ5pr4S3wPkXjFOrHGuv
+
+[song 6]
+  n:           6
+  title:       How Can I Keep From Singing? (Eva By Heart)
+  artist:      Eva Cassidy
+  album:       Eva By Heart
+  duration:    4:28.1
+  segments:    lyrical
+  confidence:  0.55
+  borrowed:    no
+  why:         Out of the storm, the song: the hymn's own answer to Chaos is an inner calm no storm can shake, light and rising at 115 bpm
+  spotify_uri: spotify:track:5ZEib6AwbB3VDEEhgrTlTY
+
+[song 7]
+  n:           7
+  title:       Simple Gifts
+  artist:      Judy Collins
+  album:       Whales & Nightingales
+  duration:    1:32.9
+  segments:    lyrical
+  confidence:  1.0
+  borrowed:    no
+  why:         Your own mark (Lyrical). Simplicity testimony, and the tune Lord of the Dance borrowed: the wave turns round to it, and its quiet voice leads down into Stillness
+  spotify_uri: spotify:track:1t4Hf0vsGRlH8KUhVIOy2v
+
+[song 8]
+  n:           8
+  title:       Five Songs: Serenity
+  artist:      Charles Ives
+  album:       Portraying Passion
+  duration:    2:03.7
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         Whittier, the Quaker poet the book quotes (2.09): his prayer for stillness, almost motionless. Sung, so flagged; words are thinning out from here
+  spotify_uri: spotify:track:73s8QqYBAHR8OZsO9TyEuy
+
+[song 9]
+  n:           9
+  title:       Keep Within
+  artist:      Paulette Meier
+  album:       Timeless Quaker Wisdom in Plainsong
+  duration:    1:41.5
+  segments:    stillness
+  confidence:  0.4
+  borrowed:    no
+  why:         George Fox's counsel to be still and cool in thy own mind (the book's 2.42), as one unaccompanied chanting voice, near silence. The library's tag says Lyrical (0.35); placed here on judgement
+  spotify_uri: spotify:track:6q0c6dNspxXTZMMAo1Sr2T
+
+[song 10]
+  n:           10
+  title:       Piano Album I: For a Perfect Friend
+  artist:      Ned Rorem
+  album:       Rorem: Piano Album I & Six Friends
+  duration:    1:50.8
+  segments:    stillness
+  confidence:  0.45
+  borrowed:    no
+  why:         No words at last: a short quiet piano piece for a Friend, the gathered silence the meeting ends in
+  spotify_uri: spotify:track:1EXq6HSXPbwIUaGSxmGDeQ
+

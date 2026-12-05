@@ -1,0 +1,123 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Gay Fecundity wave 36
+created_by:       Claude.ai
+spotify_playlist: 5R · Gay Fecundity wave 36
+total_seconds:    2162.3
+gaps:
+  - Gay men's generative abundance (love, desire, creativity, chosen family: your "90% fecundity") alongside the small share of biological children ("18% fertility"). I've taken those figures as your framing, not checked them, and carried the theme in songs by and about gay men, from Spotify, not from your playlists
+  - Plan check, by my count: 36:02 in all; Flowing 11.5%, Staccato 26.6%, Chaos 21.9%, Lyrical 27.8%, Stillness 12.1% (targets 20/20/20/15/25: Flowing 9 under, Staccato 7 over, Chaos 2 over, Lyrical 13 over, Stillness 13 under)
+  - No song is in Group G, in your library, in wave 1 or wave 2 or in any earlier plan from this chat. Every rhythm is my reading of the style (0.3 to 0.4), not a tag or mark: mark each song 1-5 where it isn't what the plan says
+  - Joins, by Spotify tempo (short way round the octave): +10% +4% +12% -4% +2% -31% +11%; flagged over 15%: Smalltown Boy into Hunger of the Pine (-31%). Queen is read at about 132 felt, not Spotify's 66. Energy is unchecked: none of these songs is in your export
+  - Every song is sung, and Stillness is one song (4:21), so the plan check will flag the short Stillness and sung words in Flowing and Stillness
+  - For the detector: sung Flowing and sung Stillness, which Group G lacks, and queer-disco and synth-pop Staccato and Chaos
+  - Not found: Rina Sawayama's Chosen Family, Robyn's Dancing On My Own and Hozier's Take Me to Church (restricted on Spotify here), so the chosen-family side rests on Smalltown Boy and Hope There's Someone
+
+[song 1]
+  n:           1
+  title:       Mystery of Love
+  artist:      Sufjan Stevens
+  album:       Call Me By Your Name (Original Motion Picture Soundtrack)
+  duration:    4:09
+  segments:    flowing
+  confidence:  0.35
+  borrowed:    no
+  why:         A gay love song from the film Call Me By Your Name: soft and open, a tender start where love is the thing being sown (flowing, confidence 0.35, 108 bpm on Spotify, sung)
+  spotify_uri: spotify:track:4HbeGjbt7u3pvwDk1vN7P0
+  spotify_url: https://open.spotify.com/track/4HbeGjbt7u3pvwDk1vN7P0
+
+[song 2]
+  n:           2
+  title:       Blind
+  artist:      Hercules & Love Affair
+  album:       Hercules & Love Affair
+  duration:    6:17
+  segments:    staccato
+  confidence:  0.35
+  borrowed:    no
+  why:         A queer disco dance anthem at 119 bpm: abundant, generative joy on the floor (staccato, confidence 0.35, 119 bpm on Spotify, sung); join +10% tempo
+  spotify_uri: spotify:track:7rWS1umX04r7zzWnGNDu8w
+  spotify_url: https://open.spotify.com/track/7rWS1umX04r7zzWnGNDu8w
+
+[song 3]
+  n:           3
+  title:       Boys Keep Swinging - 2017 Remaster
+  artist:      David Bowie
+  album:       Lodger (2017 Remaster)
+  duration:    3:18.5
+  segments:    staccato
+  confidence:  0.4
+  borrowed:    no
+  why:         A bright, swaggering song about boys and masculine roles, played with a wink (staccato, confidence 0.4, 123 bpm on Spotify, sung); join +4% tempo
+  spotify_uri: spotify:track:5NXCDF2wyPv06X54abGTcp
+  spotify_url: https://open.spotify.com/track/5NXCDF2wyPv06X54abGTcp
+
+[song 4]
+  n:           4
+  title:       Why ?
+  artist:      Bronski Beat
+  album:       The Age of Consent
+  duration:    4:03.8
+  segments:    chaos
+  confidence:  0.35
+  borrowed:    no
+  why:         The angry, fast peak: a gay protest anthem at 138 bpm, the fertility that is refused or denied (chaos, confidence 0.35, 138 bpm on Spotify, sung); join +12% tempo
+  spotify_uri: spotify:track:7vOLJwP5O0woITaIQWOoUX
+  spotify_url: https://open.spotify.com/track/7vOLJwP5O0woITaIQWOoUX
+
+[song 5]
+  n:           5
+  title:       Queen
+  artist:      Perfume Genius
+  album:       Too Bright
+  duration:    3:50.7
+  segments:    chaos
+  confidence:  0.3
+  borrowed:    no
+  why:         A slow, stomping queer anthem: Spotify reads 66 bpm, so I treat it as about 132 felt; Chaos is a guess, so mark it (chaos, confidence 0.3, 66 bpm on Spotify, sung); join -4% tempo
+  spotify_uri: spotify:track:1DfRCC2qpjjzc6l5DmTjkG
+  spotify_url: https://open.spotify.com/track/1DfRCC2qpjjzc6l5DmTjkG
+
+[song 6]
+  n:           6
+  title:       Smalltown Boy
+  artist:      Bronski Beat
+  album:       The Age of Consent
+  duration:    5:02.4
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    no
+  why:         The leaving-home song of many gay men: yearning, falsetto and a steady synth pulse. The fecundity that moves away to find chosen family (lyrical, confidence 0.35, 134 bpm on Spotify, sung); join +2% tempo
+  spotify_uri: spotify:track:5vmRQ3zELMLUQPo2FLQ76x
+  spotify_url: https://open.spotify.com/track/5vmRQ3zELMLUQPo2FLQ76x
+
+[song 7]
+  n:           7
+  title:       Hunger of the Pine
+  artist:      alt-J
+  album:       This Is All Yours
+  duration:    4:59.7
+  segments:    lyrical
+  confidence:  0.3
+  borrowed:    no
+  why:         Hunger and growth in the title; art-pop that moves between a murmur and a swell. Lyrical is a guess (lyrical, confidence 0.3, 93 bpm on Spotify, sung); join -31% tempo
+  spotify_uri: spotify:track:6M6WUVfoh3BhBGNCweKjEC
+  spotify_url: https://open.spotify.com/track/6M6WUVfoh3BhBGNCweKjEC
+
+[song 8]
+  n:           8
+  title:       Hope There's Someone
+  artist:      Antony and the Johnsons
+  album:       I Am A Bird Now
+  duration:    4:21.2
+  segments:    stillness
+  confidence:  0.35
+  borrowed:    no
+  why:         A hushed song of mortality and hope for company: the fertility of love given to those who have no children. Slow piano and voice (stillness, confidence 0.35, 104 bpm on Spotify, sung); join +11% tempo
+  spotify_uri: spotify:track:1AHPsqF3EtHeWpOM06Y3Y4
+  spotify_url: https://open.spotify.com/track/1AHPsqF3EtHeWpOM06Y3Y4
+

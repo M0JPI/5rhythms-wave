@@ -1,0 +1,123 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          2
+name:             Lovemaking wah-wah funk 33
+created_by:       Claude.ai
+spotify_playlist: 5R · Lovemaking wah-wah funk 33
+shape:            lovemaking
+total_seconds:    1973.0
+gaps:
+  - For E: the Rhythms of Lovemaking, in Roth's order (slow, build, surrender, cherish, rest), in a playful 70s-funk and soul mood without novelty comedy: Silk Sonic, Sade, Prince, Stevie Wonder, Al Green, Marvin Gaye
+  - Revised 5 Dec: Sade's Smooth Operator replaces D'Angelo's Sugah Daddy; the run is now 32:53
+  - Adventurous style: almost every rhythm here rests on judgement and Spotify's tempo, not on your marks or heard votes (confidence 0.35 to 0.5), so the plan check will flag them; your marks settle them
+  - All but the closing Stillness are sung, as you chose; Stillness is Roth's wordless Dancing Path: Stillness from your library
+  - Roth's points by the plan's length: Staccato, Chaos, Lyrical and Stillness fall at 35.5%, 55.0%, 69.7% and 81.8% (Roth's 35, 55, 70, 82); Chaos's point is placed by time inside Skate (2:39), as the features don't show where the music turns
+  - Not found on Spotify: Isaac Hayes, Serge Gainsbourg (Je t'aime moi non plus) and Burt Bacharach's own recordings were restricted or came back as covers only, so they are left out; send track links if you want them in
+  - Joins to feel: song 5 to 6 is a tempo step from 112 to 100 with the crest on Superstition, and song 7 (94) to song 8 (70) goes from a groove to wordless stillness
+
+[song 1]
+  n:           1
+  title:       Leave The Door Open
+  artist:      Bruno Mars
+  album:       An Evening With Silk Sonic
+  duration:    4:02.1
+  segments:    flowing
+  confidence:  0.4
+  borrowed:    yes
+  why:         Slow: the way in, warm and lush with a smile in it (Silk Sonic's 70s-soul bedroom jam; sung; Spotify's tempo 74, so slow; judged from what is known of it, unheard)
+  spotify_uri: spotify:track:4pryE6cN2gFL1FVF5fYINl
+  spotify_url: https://open.spotify.com/track/4pryE6cN2gFL1FVF5fYINl
+
+[song 2]
+  n:           2
+  title:       Smooth Operator - Single Version
+  artist:      Sade
+  album:       The Best of Sade
+  duration:    4:18.7
+  segments:    flowing
+  confidence:  0.35
+  borrowed:    yes
+  why:         Slow, loosening: cool, late-night lounge, the retro-smooth wink without any joke (Spotify gives tempo 119, which reads as a relaxed groove; sung; from your Spotify export, unheard; replaces Sugah Daddy)
+  spotify_uri: spotify:track:1Hv1VTm8zeOeybub15mA2R
+  spotify_url: https://open.spotify.com/track/1Hv1VTm8zeOeybub15mA2R
+
+[song 3]
+  n:           3
+  title:       Let's Stay Together
+  artist:      Al Green
+  album:       Let's Stay Together
+  duration:    3:19.4
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    yes
+  why:         Slow, held: smooth Hi Records soul with no novelty, the calm before the build (Spotify's tempo 102; sung; unheard)
+  spotify_uri: spotify:track:63xdwScd1Ai1GigAwQxE8y
+  spotify_url: https://open.spotify.com/track/63xdwScd1Ai1GigAwQxE8y
+
+[song 4]
+  n:           4
+  title:       Kiss
+  artist:      Prince
+  album:       Parade - Music from the Motion Picture Under the Cherry Moon
+  duration:    3:46.2
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    yes
+  why:         Build: the first insistence, spare funk with a wink (Spotify's tempo 111; sung; from your Spotify export, unheard)
+  spotify_uri: spotify:track:62LJFaYihsdVrrkgUOJC05
+  spotify_url: https://open.spotify.com/track/62LJFaYihsdVrrkgUOJC05
+
+[song 5]
+  n:           5
+  title:       Skate
+  artist:      Bruno Mars
+  album:       An Evening With Silk Sonic
+  duration:    3:23.1
+  segments:    0:00 staccato, 2:39 chaos
+  confidence:  0.35
+  borrowed:    yes
+  why:         Build into the crest: a bouncing groove (tempo 112); the change to Chaos at 2:39 is placed by time to put Chaos at Roth's 55%, not by where the music turns, so John's mark should settle it
+  spotify_uri: spotify:track:3WTWh2WDk4j8GUCGj4xfOd
+  spotify_url: https://open.spotify.com/track/3WTWh2WDk4j8GUCGj4xfOd
+
+[song 6]
+  n:           6
+  title:       Superstition - Single Version
+  artist:      Stevie Wonder
+  album:       The Definitive Collection
+  duration:    4:05.5
+  segments:    chaos
+  confidence:  0.4
+  borrowed:    yes
+  why:         Surrender: the crest on the most famous funky clavinet riff there is (tempo 100; sung; from your Spotify export, unheard). Drive rather than speed, so give it room
+  spotify_uri: spotify:track:1h2xVEoJORqrg71HocgqXd
+  spotify_url: https://open.spotify.com/track/1h2xVEoJORqrg71HocgqXd
+
+[song 7]
+  n:           7
+  title:       Sexual Healing
+  artist:      Marvin Gaye
+  album:       Midnight Love
+  duration:    3:58.6
+  segments:    lyrical
+  confidence:  0.35
+  borrowed:    yes
+  why:         Cherish: after the peak, a drum-machine groove that softens (tempo 94; sung; unheard)
+  spotify_uri: spotify:track:3VZmChrnVW8JK6ano4gSED
+  spotify_url: https://open.spotify.com/track/3VZmChrnVW8JK6ano4gSED
+
+[song 8]
+  n:           8
+  title:       Dancing Path: Stillness
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Initiation
+  duration:    5:59.4
+  segments:    stillness
+  confidence:  0.9
+  borrowed:    no
+  why:         Rest whole: wordless, stay close, let the breath calm (your library: title-named Stillness, instrumental, danced once)
+  spotify_uri: spotify:track:09fyAKoeimZEprC1yRoY6Q
+  spotify_url: https://open.spotify.com/track/09fyAKoeimZEprC1yRoY6Q
