@@ -51,7 +51,9 @@ body.fs #hdr{display:none}
 #transport button{flex:1;height:42px;border-radius:10px;background:var(--bg2);font-size:17px}
 #transport #play{flex:1.6;background:#3a2647;color:#fff}
 #transport .sm{font-size:13px;color:var(--dim)}
-#transport #zero{font-size:10.5px;font-weight:600;background:#1db954;color:#06210f;white-space:nowrap;padding:0}
+#transport #zero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#1db95433;color:#7ee0a0;padding:0;line-height:1}
+#transport #zero b{font-size:21px;font-weight:400}
+#transport #zero small{font-size:10px}
 #transport #songsBtn{box-shadow:inset 0 0 0 2.5px var(--gold);color:var(--gold)}
 #transport #songsBtn.used{box-shadow:none;color:var(--gold)}
 #transport [hidden]{display:none}
@@ -153,7 +155,7 @@ code{font-size:12.5px;color:var(--gold)}
     <button id="songNext" class="sm" aria-label="Next song" hidden>♪⏭</button>
     <button id="songsBtn" class="sm" aria-label="Songs" hidden>♪≡</button>
     <button id="undo" class="sm" aria-label="Remove this mark">⌫</button>
-    <button id="zero" class="sm" aria-label="Open in Spotify">Spotify ↗</button>
+    <button id="zero" class="sm" aria-label="Open in Spotify"><b>↗</b><small>Spotify</small></button>
   </div>
   <div id="foot"><div id="foot1"></div><div id="foot2"></div></div>
   <div id="panel"></div>
