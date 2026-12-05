@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
 
-Version 11.0.20 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.21 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -499,6 +499,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.18 | Web app: Update and Reset load the newest page past GitHub's 10-minute server copy (a fresh address each time), so Update no longer reloads the old version |
 | v11.0.19 | Web app: Lyrical's particles, the sperm included, move exactly as in the Windows app |
 | v11.0.20 | Web app: the sperm drawn as on Windows (600, pale, solid, two-circle heads), and Lyrical at the Windows pace for the wheel's size |
+| v11.0.21 | Web app: the wheel is drawn in front of the particles and sperm in every mode |
 | v11.0.19 | Web app: lovemaking's Lyrical is calmer; the two streams come back together over the top and cross gently before fading; none stay at the bottom |
 
 Logs from every earlier version stay usable: their faults and fixes are in "Old Test logs", which is the only history a thread needs in detail.

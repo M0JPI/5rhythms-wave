@@ -226,7 +226,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.20";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.21";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -887,17 +887,7 @@ function frame(ts){
   // the egg (lovemaking, Stillness): fades in and out over 2 s, never moves
   const eggT = S.mode === "lovemaking" && key === "stillness" ? 1 : 0; eggA += (eggT - eggA)*Math.min(1, dt/0.7);
   if (eggA > 0.01 && !Z){ ctx.globalAlpha = eggA; const s = G.egg.width/d; ctx.drawImage(G.egg, G.cx - s/2, G.cy - s/2, s, s); ctx.globalAlpha = 1; }
-  // the wheel: dim, then each lit sector as lit as its rhythm is
-  const ws = G.wheel.dim.width/d, zx = Z ? Z.ox : G.cx, zy = Z ? Z.oy : G.cy, zR = G.R*(Z ? Z.s : 1);
-  const put = img => Z ? ctx.drawImage(img, 0, 0, G.W, G.H) : ctx.drawImage(img, G.cx - ws/2, G.cy - ws/2, ws, ws);
-  put(Z ? Z.dim : G.wheel.dim);
-  RH.forEach((r, i) => { const a = act[r.key]; if (a < 0.01) return;
-    ctx.save(); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.arc(zx, zy, zR*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
-    ctx.globalAlpha = a; put(Z ? Z.lit : G.wheel.lit); ctx.restore(); });
-  // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
-  if (S.breath[S.mode]){ const p = t % 10, b = p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : 0.5 + 0.5*Math.cos(Math.PI*(p - 4)/6);
-    ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
-  // the particles (resting while zoomed in)
+  // the particles, behind the wheel in every mode (v11.0.21; resting while zoomed in)
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
   if (!Z){
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
@@ -912,6 +902,16 @@ function frame(ts){
   }
   }
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  // the wheel: dim, then each lit sector as lit as its rhythm is
+  const ws = G.wheel.dim.width/d, zx = Z ? Z.ox : G.cx, zy = Z ? Z.oy : G.cy, zR = G.R*(Z ? Z.s : 1);
+  const put = img => Z ? ctx.drawImage(img, 0, 0, G.W, G.H) : ctx.drawImage(img, G.cx - ws/2, G.cy - ws/2, ws, ws);
+  put(Z ? Z.dim : G.wheel.dim);
+  RH.forEach((r, i) => { const a = act[r.key]; if (a < 0.01) return;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.arc(zx, zy, zR*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
+    ctx.globalAlpha = a; put(Z ? Z.lit : G.wheel.lit); ctx.restore(); });
+  // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
+  if (S.breath[S.mode]){ const p = t % 10, b = p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : 0.5 + 0.5*Math.cos(Math.PI*(p - 4)/6);
+    ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
   if (sperm && eggA > 0.01 && !Z){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
     drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, css(mix([246,244,240], col, 0.15)), 0.92*eggA); ctx.globalAlpha = 1; }
   // the hub: Breathe, and what the rhythm asks; drawn in its place on the zoomed wheel too (the old word fades out, then the new one in: never both)
