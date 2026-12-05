@@ -45,7 +45,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 ## ☰ (settings)
 
-Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.6 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Plans and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.7 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
 The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 
