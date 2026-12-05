@@ -229,7 +229,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
-S.wheel = S.wheel || 0; S.freeMin = S.freeMin || 50; S.focus = false;
+S.wheel = S.wheel || 0; S.freeMin = S.freeMin || 30; S.focus = false;
 const FREE_BOUNDS = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
 const FREE_SHAPE = {flowing:0.20, staccato:0.20, chaos:0.20, lyrical:0.15, stillness:0.25};   // plan_target_shape
 function freeWave(key){            // the free wave (ref app: "The map without a plan"), simplified for the phone
@@ -924,7 +924,7 @@ function menuSheet(){
     <h3>How it works</h3>
     <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a plan's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
-    <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (50 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
+    <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
     <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Massage and lovemaking marks are never kept. Dance marks on a plan are kept on this phone until you export and clear them.</p>
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">${esc(SOURCES_LINE)} Web version 1.3${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, from the Windows app v10.4.</p>
