@@ -45,6 +45,10 @@ Everything here is an invitation, never an instruction. In massage and lovemakin
 
 Nothing you tap is sent anywhere. Your settings stay in your own phone's browser, and your marks aren't kept at all: they last only while the app is open.
 
+## 📖 The spec
+
+How both apps work, the Windows app that listens and this phone app, is written up in [`docs/`](docs/): one spec for both, with reference docs for each.
+
 ## 🙏 With thanks
 
 - **The inner medicine wheel** and the five rhythms: Gabrielle Roth, *Maps to Ecstasy* (New World Library, 1989). Rhythm Massage and the Rhythms of Lovemaking follow the same book.

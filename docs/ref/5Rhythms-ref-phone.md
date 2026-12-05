@@ -1,0 +1,81 @@
+# 5Rhythms app spec — reference: the phone app
+
+> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md`.
+
+Version 11.0.1 · 5 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+
+## What it is
+
+The 5Rhythms Wave phone app is a web app (a PWA) for Android and iPhone browsers, tablets and Chromebooks: https://m0jpi.github.io/5rhythms-wave/, from John's public repository `M0JPI/5rhythms-wave` (its README welcomes the Radical Faeries). Chrome offers **Install app**, and it then runs in its own window with the Windows app's icon (Chaos's spiral on the plum disc).
+
+A browser can't hear Spotify, so it runs on **plan and clock, taps**: you start a plan's first song in Spotify and tap ▶ together, and the wave runs on a clock; when Spotify moves to the next song early or late, ♪⏭ or a tap on the song in the song list puts the wave back with the music. Nothing is measured or listened to. The wheel, map, starburst, sperm and egg, breath cue and panels are the Windows app's, drawn in canvas (the role icons left out).
+
+A web app can't play Spotify itself: Spotify's own player for web pages needs a registered developer app, Premium, and at most five users (Dec 2026). So each album, plan and song has **Open in Spotify** links instead.
+
+## The screen
+
+- **Portrait** on a phone: the header, the wheel, the map, the five rhythm buttons, the controls, the footer and the panel, top to bottom.
+- **Side by side** when the screen is wider than tall (at least 560 px; a phone in landscape, a tablet or a Chromebook): the wheel on the left, the rest on the right.
+- **Wheel sizes:** a tap on the wheel steps it large, medium, small, so more of the panel shows. Small keeps the wheel big and crops its outer bands: across the full width in portrait; side by side, a narrow strip 27% of the width with the wheel a little taller than the screen (v10.6.7).
+- **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
+- **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
+- **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour).
+- **Controls:** ⟲ start again, ◀ back, ▶ play or pause, ▶▏ on, ♪⏭ next song and ♪≡ the song list (both only on a plan; ♪≡ has a bold gold border until first used, then stays gold without one), ⌫ remove the mark now, 0 (twice) clear the marks.
+- **Nothing shakes, and no text is doubled or ghosted** (as in the Windows app).
+- **Android** drops a page's canvases while it is in the background (while you are in Spotify): the app redraws everything on return, checks every second for a lost canvas, and refits the wheel whenever its area changes size.
+
+## Modes
+
+- **The dance.** Without a plan it is the **free wave** on the map: 30 minutes by default (30, 45, 50, 60 or 75 in ☰), in five equal bands, Flowing to Stillness; ▶ starts it, 1–5 say the rhythm, and each band fills as its rhythm is danced, to its share of the length (Flowing, Staccato and Chaos 20%, Lyrical 15%, Stillness 25%); past its share the dot waits at the band's end and the label says "+3 min in Staccato". On a plan, the wave is the plan's, song by song.
+- **Rhythm Massage** (its tab): the route of the hands, as in the Windows app, on its own clock or on a massage plan; it starts at step 1 when entered.
+- **The Rhythms of Lovemaking** is a switch on the dance, not a tab: the **Lovemaking mode** checkbox at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on the plan playing, sharing its plan and clock. A lovemaking plan (`shape: lovemaking`) turns it on; any other plan or album opens in the dance.
+- **◀ and ▶▏** move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes, as Windows v10.3).
+- **The breath cue** (☰): the wheel brightens over 4 s as you breathe in and dims over 6 s out; on in massage by default.
+
+## Albums and Plans
+
+- **Albums** holds whole 5Rhythms waves in album order, each a built-in plan (rhythms from the track titles, Spotify's lengths and links from John's Exportify export): Initiation; Endless Wave Vol. 1 (voice-over, no voice-over) and Vol. 2 (High Energy, Serene), each counted as two albums for their two waves; Vol. 3; Tribe: Tsunami; and Avital Califa's Transitions. Left out: Bones, Trance, Waves, Tongues, Totem and Luna, whose tracks don't name their rhythms. Album files are `Album <name>.wave.txt`, with `spotify_album_url` and, for a wave that starts mid-album, `spotify_album_start` (the track number).
+- **Plans** holds John's plans, built in, grouped by kind (dance, massage, lovemaking), and loads a `.wave.txt` from the device. Plans use the Windows app's plan file ("Plan file" in `ref/5Rhythms-ref-app.md`), so one plan serves both apps.
+- **Open in Spotify:** ↗ on each album opens its Spotify album (at `spotify_album_start`); on each plan its playlist (`spotify_playlist_url`) or else its first song; on each song in the song list that song. The help line at the top of Albums, Plans and the song list holds a green label (↗ opens …) inside its sentence that opens the first one listed, and the song list has a big **Open in Spotify ↗** button.
+- **Playlist links:** the build adds `spotify_playlist_url` to John's plans that have a Spotify playlist (nine on 5 Dec 2026: Manly Fecundity 36, Ancestors 30 and 56, Our Quaker Wave, Finding a Way, Sea to Stillness, Eclectic 1, Encounter 30 (a lovemaking plan) and 69 Love Songs 1). In the repository the links are already in the plan files.
+
+## Marks
+
+Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or the free wave, and in the sessions last only while the app is open. Nothing is saved or exported; marks saved by earlier versions are deleted on start.
+
+## ☰ (settings)
+
+The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the credits with the version (`Version 11.0.1 (build …)`); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
+
+The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
+
+## What it keeps on the device
+
+`localStorage` under the `5rw:` prefix: `state` (mode, plan per mode, clocks, wheel size, free-wave length, breath cue; never marks), `welcomed`, `songsUsed`, `plans` (plans loaded from the device). Nothing is sent anywhere.
+
+## Installing and updating
+
+- **Service worker** (`sw.js`): network first with `cache: "no-cache"` (GitHub Pages lets browsers keep pages 10 minutes), the cache when offline, so the app opens without a connection. A new build gets a new cache name.
+- **Version check:** every build is stamped with `APP_BUILD` (a hash of the page) and writes `version.json`; the installed app compares them at start, on coming back to the app and every 30 minutes, and shows an **Update** bar when they differ. Update reloads into the newest version, keeping the settings; Reset also clears them.
+- **The version number** is the spec's (`APP_VERSION` in `src/app.js`): raise it with every change to the spec or the app ("Editing this doc": numbers in the core).
+
+## The repository and the build
+
+`M0JPI/5rhythms-wave` holds:
+
+| Path | What |
+|---|---|
+| `src/app.js`, `src/page.html` | the app: all its code, and the page with its styles; the build puts the plans and the code into the page |
+| `plans/` | the built-in plans and albums (`.wave.txt`, playlist links already added), in build order in `plans/order.txt` |
+| `static/` | the icons (192, 512, maskable 512, Apple touch) |
+| `docs/` | the public copy of the spec: the core and the reference docs (see below) |
+| `build/build.py` | makes `_site/`: `index.html` (one file: page, code and plans), `sw.js`, `version.json`, `manifest.webmanifest`, the icons |
+| `build/test.py` | headless Chrome, portrait and landscape: Welcome, Albums, the song list, Plans, ☰, the Reset panel and ▶; fails on any script error |
+| `build/public_docs.py` | makes `docs/` from the spec's master copies |
+| `.github/workflows/deploy.yml` | on each push to main: build, test, then deploy to GitHub Pages (Source: GitHub Actions); a failing build never reaches the phone |
+
+**To change the app:** clone the repository, edit `src/` (or `plans/`), run `python3 build/build.py` and `python3 build/test.py`, raise `APP_VERSION` with the spec, and push. Watch the run under the repository's Actions tab: a green tick means it is live. Check a visual change in headless screenshots at phone sizes (412×891 portrait, 891×412 landscape) before pushing.
+
+**Plans:** a new plan file goes in `plans/` and its name in `plans/order.txt`; a lovemaking plan needs `shape: lovemaking` in its header, a massage plan `shape: massage`; an album file's name starts `Album `.
+
+**Older copies** (5 Dec 2026, not kept current): a private artifact page (https://claude.ai/artifact/7A2ehSNhSsPZHwj4eyJzcs) and the offline file `5Rhythms Wave phone.html`. The GitHub site is the one to use.
