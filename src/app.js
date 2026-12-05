@@ -226,11 +226,12 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.41";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.42";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
-S.wheel = S.wheel || 0; S.freeMin = S.freeMin || 30; S.focus = false;
+if (S.wheelWas != null){ S.wheel = S.wheelWas; S.wheelWas = null; }     // closed while full screen: the size from before it
+S.wheel = S.wheel ?? 1; S.freeMin = S.freeMin || 30; S.focus = false;
 const FREE_BOUNDS = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
 const FREE_SHAPE = {flowing:0.20, staccato:0.20, chaos:0.20, lyrical:0.15, stillness:0.25};   // plan_target_shape
 function freeWave(key){            // the free wave (ref app: "The map without a plan"), simplified for the phone
@@ -1194,7 +1195,10 @@ function sizeStage(){
 }
 function applyFs(){
   const real = !!document.fullscreenElement;
-  document.body.classList.toggle("fs", real || S.focus); $("fsExit").hidden = !S.focus || real;
+  const on = real || S.focus;
+  if (on && S.wheelWas == null){ S.wheelWas = S.wheel; S.wheel = 0; }          // full screen: the large wheel
+  else if (!on && S.wheelWas != null){ S.wheel = S.wheelWas; S.wheelWas = null; }   // and back to the size chosen before
+  document.body.classList.toggle("fs", on); $("fsExit").hidden = !S.focus || real;
   sizeStage(); layout(); refreshUI("panel");
 }
 function goFull(){
