@@ -43,7 +43,7 @@ The app can't hear your music: a phone browser isn't allowed to listen to Spotif
 
 Everything here is an invitation, never an instruction. In massage and lovemaking, touch only with a clear, enthusiastic yes, and remember that every yes can change its mind. Go at the pace of the slowest heart in the room.
 
-Nothing you tap is sent anywhere. Your marks and settings stay in your own phone's browser.
+Nothing you tap is sent anywhere. Your settings stay in your own phone's browser, and your marks aren't kept at all: they last only while the app is open.
 
 ## 🙏 With thanks
 
