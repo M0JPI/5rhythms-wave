@@ -111,6 +111,7 @@ body.fs #hdr{display:none}
 .srow em{color:var(--faint);font-size:12px}
 .segbar{display:flex;width:100%;height:5px;border-radius:3px;overflow:hidden}
 .segbar i{display:block;height:100%}
+.sp.inl{display:inline-flex;width:38px;height:28px;vertical-align:middle;font-size:16px;border-radius:8px;margin:0 2px}
 .btn.spbig{background:#1db95433;color:#7ee0a0;text-decoration:none;margin:2px 0 4px}
 .sp{display:flex;align-items:center;justify-content:center;width:44px;border-radius:10px;background:#1db95433;color:#7ee0a0;text-decoration:none;font-size:19px}
 .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#3a2647;margin:10px 6px 0 0}
@@ -167,6 +168,7 @@ version:          1
 name:             69 Love Songs wave 1 (31 min)
 created_by:       Claude.ai
 spotify_playlist: 5R · 69 Love Songs wave 1
+spotify_playlist_url: https://open.spotify.com/playlist/0X83VweS1zF1mZCvDGd21M
 home_album:       69 Love Songs
 total_seconds:    1874.3
 gaps:
@@ -438,6 +440,7 @@ version:          1
 name:             Ancestors wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave
+spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
 total_seconds:    3394.0
 gaps:
   - Theme: thinking about all your ancestors: the griots and drummers who carried memory, northern and Celtic roots, lullabies handed down, the road of the dead, and a quiet end. 5 of 11 songs come from your own playlists (Dagomba Musik, Norse Instrumental, Quaker Songs, Taizé Instrumental), Four Women is your link, and the other 5 are from Spotify. Links to the theme are through titles, traditions and mood, not literal lyrics
@@ -1138,6 +1141,7 @@ version:          2
 name:             Finding a Way wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Finding a Way wave
+spotify_playlist_url: https://open.spotify.com/playlist/20FWMZbI1WuapR0zKivvhh
 gaps:
   - Version 2 (2 Dec): the three tracks you danced that matched no song are now in the plan (songs 4, 6 and 7), in the places you gave. Their rhythms rest on judgement, with no library entry or marks for the Moana pair, so confidence is low and your marks should settle them.
   - Song 4 and song 6 have no spotify_uri: Spotify's search returns both Moana tracks as licensor-restricted. Their durations (1:27 and 1:28) come from the soundtrack track listings, not Spotify. The app matches by name, so the plan still follows them.
@@ -1850,6 +1854,7 @@ version:          1
 name:             Manly Fecundity wave 36
 created_by:       Claude.ai
 spotify_playlist: 5R · Manly Fecundity wave 36
+spotify_playlist_url: https://open.spotify.com/playlist/4fMuICSG9i6IZfRiYJ83yJ
 total_seconds:    2143.8
 gaps:
   - Men's vitality and fertility as a cycle, from Spotify beyond your playlists: a harvest song, the Beltane spring fertility festival, the blues song of male virility, the climax of a spring fertility rite, a satyr, the rune of abundance, and the horned god. Each song's `why` says how it fits
@@ -2080,6 +2085,7 @@ version:          1
 name:             Our Quaker Wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Our Quaker Wave
+spotify_playlist_url: https://open.spotify.com/playlist/5NKDbFWcEgTWtxqSjvGI75
 gaps:
   - Plan check, by my count: 29:40 in all; Flowing 21.6%, Staccato 24.5%, Chaos 14.8%, Lyrical 20.3%, Stillness 18.9% (targets 20/20/20/15/25: all within 7 points; Chaos and Stillness near the lower edge)
   - Every Quaker song is sung, and you asked them to carry the wave: 2 sung songs in Flowing and 2 in Stillness will be flagged (One More Step, Lean in Toward the Light, Serenity, Keep Within)
@@ -2616,6 +2622,7 @@ version:          3
 name:             Eclectic wave 1 (36 min)
 created_by:       Claude.ai
 spotify_playlist: 5R · Eclectic wave 1
+spotify_playlist_url: https://open.spotify.com/playlist/5p1Rvy5N8x0wl1MGaPHVF9
 total_seconds:    2154.7
 changes_from_v1:
   - Removed Philip Selway - Coming Up for Air (Flowing, 3:39).
@@ -2768,6 +2775,7 @@ version:          1
 name:             Sea to Stillness, fresh adventurous wave (29 min)
 created_by:       Claude.ai
 spotify_playlist: 5R · Sea to Stillness
+spotify_playlist_url: https://open.spotify.com/playlist/4u6G5pUbEo5Z8B1ZMZwmaI
 total_seconds:    1739.7
 gaps:
   - Staccato is short: 4:17 (14.8%) against a 20% target. The library's original Emerald Hill Zone (Masato Nakamura, marked Staccato) is not on Spotify, only a guitar-trio cover with a different length, so I left it out.
@@ -4377,7 +4385,7 @@ function setMode(m){
 function choosePlan(id){
   const p = PLANS[id]; let m = S.mode;
   if (p && (p.shape === "massage" || p.shape === "lovemaking")) m = p.shape;     // a lovemaking plan turns lovemaking mode on
-  else if (p && m === "massage") m = "dance";                                     // any other plan: the dance, or lovemaking mode if it is on
+  else if (p) m = "dance";                                                        // any other plan or album: the dance by default (tick Lovemaking mode after)
   S.plan[m] = id || null; S.mode = m;
   const t = S.t[m]; t.base = 0; t.startedAt = now(); t.running = false; t.offset = 0; t.offSong = -1; t.marks = [];
   save(); closeSheet(); buildMap(true); refreshUI(true);
@@ -4768,13 +4776,15 @@ let sheetKind = "";
 function spotifyLink(p){
   if (!p) return null;
   if (p.spotify_album_url) return {url:p.spotify_album_url, what:"the album", start:+(p.spotify_album_start || 1)};
+  if (p.spotify_playlist_url) return {url:p.spotify_playlist_url, what:"its playlist", start:1};
   const s = p.songs.find(s => s.url); return s ? {url:s.url, what:"its first song", start:1} : null;
 }
+const spChip = list => { const p = list.find(q => spotifyLink(q)); return p ? `<a class="sp inl" href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify">↗</a>` : "↗"; };
 const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
 function openSheet(html, foot = "", kind = ""){ sheetKind = kind; $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
-    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking: the egg and sperm, Roth's lovemaking panel, on the plan you choose. A lovemaking plan turns it on.</small></span></label>`;
+    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking: the egg and sperm, Roth's lovemaking panel, on the plan playing. A lovemaking plan turns it on, any other plan or album opens in the dance: tick this after choosing it.</small></span></label>`;
 }
 const ALBUM_ORDER = ["Initiation","Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Tribe: Tsunami","Transitions"];
 function albumsSheet(){
@@ -4788,7 +4798,7 @@ function albumsSheet(){
     <span class="segbar">${p.songs.map(s => s.segments.map(([st,k], j) => { const en = j+1 < s.segments.length ? s.segments[j+1][0] : s.duration;
       return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")).join("")}</span></button>${spA(p)}</div>`; };
   const groups = [...new Set(list.map(who))];
-  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one, start its first song in Spotify and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album. ↗ opens the album in Spotify.</p>
+  openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one, start its first song in Spotify and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album. ${spChip(list)} opens the album in Spotify.</p>
     ${groups.map(g => `<h3>${esc(g)}</h3>${list.filter(p => who(p) === g).map(row).join("")}`).join("")}`, loveFoot(), "albums");
 }
 function closeSheet(){ $("sheet").hidden = true; }
@@ -4802,7 +4812,7 @@ function plansSheet(){
   const order = S.mode === "massage" ? [["Massage plans", by("massage")], ["Lovemaking plans", by("lovemaking")], ["Dance plans", dance]]
     : S.mode === "lovemaking" ? [["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")], ["Dance plans", dance]]
     : [["Dance plans", dance], ["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")]];
-  openSheet(`<h2>Choose a plan</h2><p class="d">A plan's first song and the ▶ button start together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on. ↗ opens its first song in Spotify.</p>
+  openSheet(`<h2>Choose a plan</h2><p class="d">A plan's first song and the ▶ button start together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on. ${spChip(order.flatMap(([, ps]) => ps))} opens its playlist in Spotify (or its first song, where it has no playlist yet).</p>
     <button class="row${!cur ? " on" : ""}" data-plan=""><b>${none}</b></button>
     ${order.map(([h, ps]) => ps.length ? `<h3>${h}</h3>${ps.map(row).join("")}` : "").join("")}
     <h3>From your phone</h3><label class="row file"><b>Load a .wave.txt…</b><span>It stays on this phone until you remove it</span>
@@ -4815,8 +4825,8 @@ function songsSheet(){
     return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")}</span>`;
   const l = spotifyLink(p);
   openSheet(`<h2>${esc(p.name)}</h2>${l ? `<a class="btn spbig" href="${esc(l.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>
-    <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
-    <p class="d">Tap a song when it starts playing, to put the wave there. ↗ opens it in Spotify.</p>
+    <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : l.what === "its playlist" ? "Opens its playlist: start it at the first song." : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
+    <p class="d">Tap a song when it starts playing, to put the wave there. ${p.songs[0].url ? `<a class="sp inl" href="${esc(p.songs[0].url)}" target="_blank" rel="noopener" title="Open the first song in Spotify">↗</a>` : "↗"} opens it in Spotify.</p>
     ${p.songs.map((s, i) => `<div class="song${i === i0 ? " on" : ""}"><button class="srow" data-song="${i}"><b>${i+1}. ${esc(s.title)}</b>
       <span>${esc(s.artist)} · ${fmtClock(s.duration)} · ${esc(s.segments.map(([t,k]) => (t ? fmtClock(t) + " " : "") + BY[k].name).join(", "))}</span>${bar(s)}
       ${s.why ? `<em>${esc(s.why)}</em>` : ""}</button>${s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a>` : ""}</div>`).join("")}
@@ -4836,6 +4846,7 @@ function menuSheet(){
     <p class="d">◀ and ▶ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; 0 twice clears them. Massage and lovemaking marks are never kept. Dance marks on a plan are kept on this phone until you export and clear them.</p>
     <p class="d">With a keyboard: 1–5, Backspace, 0, Space, ← →, B the breath cue, E the next mode.</p>
     <p class="credits">${esc(SOURCES_LINE)} Web version 1.2, from the Windows app v10.4.</p>
+    <button class="btn" id="mReload">Reload the app ↻</button>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>`);
 }
 function exportText(){
@@ -4931,6 +4942,7 @@ function init(){
     else if (id === "mFull"){ closeSheet(); goFull(); }
     else if (id === "welcomeGo") closeSheet();
     else if (id === "mWelcome") welcomeSheet();
+    else if (id === "mReload"){ save(); location.reload(); }
     else if (id === "mExport") exportSheet();
     else if (id === "dl") download(`phone_marks_${new Date().toISOString().slice(0,10)}.txt`, exportText());
     else if (id === "cp") copy(exportText(), $("expText"));
