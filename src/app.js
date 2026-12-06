@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.66";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.67";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -306,7 +306,7 @@ function sessionNow(){
   const p = curPlan(), L = length(), el = sessTime(), f = Math.min(1, el/L), marks = T().marks;
   const spans = sessionSpans();
   const key = (spans.find(([a,b]) => a <= f && f < b) || spans[spans.length-1])[2];
-  const src = p ? `the plan ${p.name}` : SOURCES[S.mode];
+  const src = p ? `the playlist ${p.name}` : SOURCES[S.mode];
   if (!marks.some(m => m[0] <= el)) return [key, src];
   if (!p && S.mode === "lovemaking"){ const [k2, on] = filmMarkKey(marks, el, L, ROTH_BOUNDS);
     return [k2 || key, on ? "the wave after your mark" : "your mark"]; }
@@ -404,8 +404,8 @@ function clearNow(){          // the marks on this song (the dance) or in this s
 // Open Spotify (the button where 0 was): the album or plan chosen, else Roth's Initiation
 function openSpotify(){
   const p = curPlan(), l = spotifyLink(p) || spotifyLink(PLANS["bundled:Album Initiation.wave.txt"]);
-  if (!l){ toast("No Spotify link for this plan"); return; }
-  toast(spotifyLink(p) ? `Opening ${l.what === "the album" ? "the album" : "the plan"} in Spotify` : "Opening Roth's Initiation in Spotify");
+  if (!l){ toast("No Spotify link for this playlist"); return; }
+  toast(spotifyLink(p) ? `Opening ${l.what === "the album" ? "the album" : "the playlist"} in Spotify` : "Opening Roth's Initiation in Spotify");
   window.open(l.url, "_blank", "noopener");
 }
 function restart(){
@@ -1026,18 +1026,18 @@ function labels(){
   let left = "", right = "";
   if (S.mode === "dance"){
     if (p){ const el = Math.min(clockTime(), p.total - 0.01), i = songAt(p, el);
-      left = `plan · ${p.name} · song ${i+1} of ${p.songs.length}`; right = `${Math.floor(clockTime()/60)} of ${Math.round(p.total/60)} min`; }
+      left = `playlist · ${p.name} · song ${i+1} of ${p.songs.length}`; right = `${Math.floor(clockTime()/60)} of ${Math.round(p.total/60)} min`; }
     else { const fw = freeWave(key); left = "free wave" + (fw.over > 60 ? ` · +${Math.floor(fw.over/60)} min in ${BY[key].name}` : "");
       right = `${Math.floor(fw.total/60)} of ${S.freeMin} min`; }
   } else {
     const el = sessTime(), i = p ? musicSong() : 0;
-    left = (p ? `plan · ${p.name} · song ${i+1} of ${p.songs.length}` : MAP_LABELS[S.mode]) + (t.marks.length ? " · with your marks" : "");
+    left = (p ? `playlist · ${p.name} · song ${i+1} of ${p.songs.length}` : MAP_LABELS[S.mode]) + (t.marks.length ? " · with your marks" : "");
     right = el < L ? `${Math.floor(el/60)} of ${Math.round(L/60)} min` : `${Math.round(L/60)} min done · and still after`;
   }
   $("mapL").textContent = left; $("mapR").textContent = right;
   // the footer: where the rhythm comes from, and the song now
   let foot;
-  if (S.mode === "dance") foot = !p ? `Your choice: ${BY[key].name} (the free wave: 1–5 as the rhythm changes)` : src === "your mark" ? `From your mark: ${BY[key].name}` : `From wave plan: ${BY[key].name}`;
+  if (S.mode === "dance") foot = !p ? `Your choice: ${BY[key].name} (the free wave: 1–5 as the rhythm changes)` : src === "your mark" ? `From your mark: ${BY[key].name}` : `From the playlist: ${BY[key].name}`;
   else foot = `From ${src}.`;
   let song = "";
   if (p){ const el = Math.min(clockTime(), p.total - 0.01), s = p.songs[songAt(p, el)];
@@ -1060,7 +1060,7 @@ function refreshUI(force){
   const p = curPlan(), [key] = currentKey();
   const onAlbum = !!(p && p.album), onPlan = !!(p && !p.album);
   $("albumsBtn").textContent = onAlbum ? "Album ▾" : "Albums ▾"; $("albumsBtn").classList.toggle("on", onAlbum);
-  $("plansBtn").textContent = onPlan ? "Plan ▾" : "Plans ▾"; $("plansBtn").classList.toggle("on", onPlan);
+  $("plansBtn").textContent = onPlan ? "Playlist ▾" : "Playlists ▾"; $("plansBtn").classList.toggle("on", onPlan);
   $("songNext").hidden = !(p && S.mode !== "dance");
   $("songsBtn").hidden = !p;
   document.querySelectorAll(".rb").forEach(b => b.classList.toggle("on", b.dataset.k === key));
@@ -1080,7 +1080,7 @@ function stepChipsHTML(on){
 function gotoStep(n){             // massage: the session moves to the start of step n (as ◀ and ▶ move by one)
   const t = T(), L = length(), el = sessTime(), p = curPlan();
   let f;
-  if (p){ const hit = planSteps(p).find(x => x[1] === n); if (!hit){ toast(`This plan has no ${MASSAGE_STEP_CAPS[n].toLowerCase()} step`); return; } f = hit[0]; }
+  if (p){ const hit = planSteps(p).find(x => x[1] === n); if (!hit){ toast(`This playlist has no ${MASSAGE_STEP_CAPS[n].toLowerCase()} step`); return; } f = hit[0]; }
   else f = stepStart(n);
   const nw = Math.min(L, f * L + 0.05);      // a hair past the boundary, so rounding can never leave it on the step before
   if (p){ const i = musicSong(); if (t.offSong !== i){ t.offset = 0; t.offSong = i; } t.offset += nw - el; }
@@ -1140,9 +1140,9 @@ const spChip = (list, words) => { const p = list.find(q => spotifyLink(q));
   return `<a class="spinl"${p ? ` href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify"` : ""}>↗ ${esc(words)}</a>`; };
 const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
 function openSheet(html, foot = "", kind = "", top = false){ sheetKind = kind; $("sheet").classList.toggle("top", top); $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; trapFocus(true); }
-function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
+function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Playlists (plans are called playlists on screen, v11.0.67)
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
-    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the plan playing: toggle on and off here.</small></span></label>`;
+    <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the playlist playing: toggle on and off here.</small></span></label>`;
 }
 const ALBUM_ORDER = ["Initiation","Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Tribe: Tsunami","Transitions"];
 function albumsSheet(){
@@ -1174,11 +1174,11 @@ function plansSheet(){
     <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span></button>${spA(p)}</div>`;
   const by = sh => list.filter(p => p.shape === sh).sort((a,b) => a.name.localeCompare(b.name));
   const dance = list.filter(p => !p.shape && !p.album).sort((a,b) => a.name.localeCompare(b.name));
-  const none = S.mode === "dance" ? "No plan (tap 1–5 to choose)" : "The clock (no plan)";
-  const order = S.mode === "massage" ? [["Massage plans", by("massage")], ["Lovemaking plans", by("lovemaking")], ["Dance plans", dance]]
-    : S.mode === "lovemaking" ? [["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")], ["Dance plans", dance]]
-    : [["Dance plans", dance], ["Lovemaking plans", by("lovemaking")], ["Massage plans", by("massage")]];
-  openSheet(`<h2>Choose a plan</h2><p class="d">Choose one and tap its ${spChip(order.flatMap(([, ps]) => ps), "opens its playlist in Spotify")} button, then start its first song and tap ▶ together. A massage plan opens Massage, and a lovemaking plan turns lovemaking mode on.</p>
+  const none = S.mode === "dance" ? "No playlist (tap 1–5 to choose)" : "The clock (no playlist)";
+  const order = S.mode === "massage" ? [["Massage playlists", by("massage")], ["Lovemaking playlists", by("lovemaking")], ["Dance playlists", dance]]
+    : S.mode === "lovemaking" ? [["Lovemaking playlists", by("lovemaking")], ["Massage playlists", by("massage")], ["Dance playlists", dance]]
+    : [["Dance playlists", dance], ["Lovemaking playlists", by("lovemaking")], ["Massage playlists", by("massage")]];
+  openSheet(`<h2>Choose a playlist</h2><p class="d">Choose one and tap its ${spChip(order.flatMap(([, ps]) => ps), "opens it in Spotify")} button, then start its first song and tap ▶ together. A massage playlist opens Massage, and a lovemaking playlist turns lovemaking mode on.</p>
     <button class="row${!cur ? " on" : ""}" data-plan=""><b>${none}</b></button>
     ${order.map(([h, ps]) => ps.length ? `<h3>${h}</h3>${ps.map(row).join("")}` : "").join("")}
     <h3>From your phone</h3><label class="row file"><b>Load a .wave.txt…</b><span>It stays on this phone until you remove it</span>
@@ -1191,7 +1191,7 @@ function songsSheet(){
     return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")}</span>`;
   const l = spotifyLink(p);
   openSheet(`<h2>${esc(p.name)}</h2>${l ? `<a class="btn spbig" href="${esc(l.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>
-    <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : l.what === "its playlist" ? "Opens its playlist: start it at the first song." : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
+    <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : l.what === "its playlist" ? "Opens it in Spotify: start it at the first song." : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
     <p class="d">Tap a song when it starts playing, to put the wave there. Its <a class="spinl"${p.songs[0].url ? ` href="${esc(p.songs[0].url)}" target="_blank" rel="noopener"` : ""}>↗ opens the song in Spotify</a> button plays just that song.</p>
     ${p.songs.map((s, i) => `<div class="song${i === i0 ? " on" : ""}"><button class="srow" data-song="${i}"><b>${i+1}. ${esc(s.title)}</b>
       <span>${esc(s.artist)} · ${fmtClock(s.duration)} · ${esc(s.segments.map(([t,k]) => (t ? fmtClock(t) + " " : "") + BY[k].name).join(", "))}</span>${bar(s)}
@@ -1201,13 +1201,13 @@ function songsSheet(){
 function menuSheet(){
   openSheet(`<h2>Settings</h2>
     <button class="row" id="mBreath"><b>Breath cue: ${S.breath[S.mode] ? "on" : "off"}</b><span>In ${S.mode === "dance" ? "the dance" : S.mode}: the wheel and the centre breathe together: in 4 s, hold 2, out 6, hold 2</span></button>
-    <div class="row"><b>${S.mode === "dance" ? "Free wave length" : "Session length without a plan"}</b><span class="seg">${(S.mode === "dance" ? [30,45,50,60,75] : [20,30,45,60]).map(m => `<button data-min="${m}" class="${(S.mode === "dance" ? S.freeMin : S.minutes) === m ? "on" : ""}">${m} min</button>`).join("")}</span></div>
+    <div class="row"><b>${S.mode === "dance" ? "Free wave length" : "Session length without a playlist"}</b><span class="seg">${(S.mode === "dance" ? [30,45,50,60,75] : [20,30,45,60]).map(m => `<button data-min="${m}" class="${(S.mode === "dance" ? S.freeMin : S.minutes) === m ? "on" : ""}">${m} min</button>`).join("")}</span></div>
     <button class="row" id="mFull"><b>Full screen</b><span>The buttons at the top hide; Back, or a swipe down from the top edge, or Esc leaves it (F with a keyboard)</span></button>
     <h3>How it works</h3>
-    <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a plan's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
-    <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
-    <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
-    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no plan, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the plan or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
+    <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a playlist's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
+    <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a playlist. The Lovemaking mode box at the foot of Albums and Playlists puts the egg, the sperm and the lovemaking panel on whatever playlist is playing; it is on by default for a lovemaking playlist.</p>
+    <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a playlist the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
+    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a playlist, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no playlist, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the playlist or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
     <p class="d">With a keyboard: Tab goes through the buttons in screen order, the wheel included (Enter or Space presses the focused one); 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, S Spotify, E the next mode.</p>
     <p class="credits">5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching. Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec. The code and the spec are on <a href="https://github.com/M0JPI/5rhythms-wave" target="_blank" rel="noopener">GitHub ↗</a>.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
@@ -1378,7 +1378,7 @@ function welcomeSheet(){       // shown once, the first time the app opens on a 
     <p>This is the 5Rhythms wave on a wheel: Flowing, Staccato, Chaos, Lyrical and Stillness, Gabrielle Roth's map from inertia to ecstasy, here for you to dance, touch and love by.</p>
     <h3>To begin</h3>
     <p class="d"><b>Albums ▾</b>: choose a whole wave, start its first song in Spotify and tap ▶ together. Or just tap ▶ in <b>Dance</b> for a free wave, and tap 1–5 as the rhythm changes in you.</p>
-    <p class="d"><b>Massage</b> follows Roth's route of the hands. <b>Lovemaking mode</b>, at the foot of Albums and Plans, lays the Rhythms of Lovemaking over any wave.</p>
+    <p class="d"><b>Massage</b> follows Roth's route of the hands. <b>Lovemaking mode</b>, at the foot of Albums and Playlists, lays the Rhythms of Lovemaking over any wave.</p>
     <p class="d">Tap the wheel to make it smaller or bigger. ☰ has the breath cue, the lengths and full screen.</p>
     <h3>Held with care</h3>
     <p class="d">Everything here is an invitation, never an instruction. Touch only with a clear yes, and every yes can change its mind. Nothing you do here is sent or shared; it stays on this device.</p>
