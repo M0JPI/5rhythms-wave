@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.56";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.57";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -782,8 +782,8 @@ let Z = null;
 function makeZoom(i){
   const pts = [];
   // from the body / heart / mind / soul / spirit ring (so its word shows) out to the shadow band; for Flowing, upright, that ring's
-  // inner edge on the axis is the bottom edge of the screen itself
-  for (let a = -36; a <= 36; a += 4) for (const r of [RINGS.part[0], 1.09]){
+  // inner edge is out of the picture: Flowing's view runs in to just short of the hub's top (v11.0.57), whose top edge is the bottom of the screen
+  for (let a = -36; a <= 36; a += 4) for (const r of [i === 0 ? 0.10 : RINGS.part[0], 1.09]){
     if (i === 0 && r < 1 && a !== 0) continue;
     pts.push([Math.sin(rad(i*72 + a))*r, -Math.cos(rad(i*72 + a))*r]); }
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -957,9 +957,11 @@ function frame(ts){
   const ctx = G.ctx, d = G.dpr; ctx.setTransform(d,0,0,d,0,0);
   ctx.clearRect(0, 0, G.W, G.H);
   const rh = BY[key], col = rh.colour;
-  // a soft glow round the wheel in the rhythm's colour (fixed, never pulsing)
-  const gl = ctx.createRadialGradient(G.cx, G.cy, G.R*0.9, G.cx, G.cy, G.R*1.4);
-  gl.addColorStop(0, css(mix(BG_GLOW, col, 0.35), 0.55)); gl.addColorStop(1, css(BG, 0)); ctx.fillStyle = gl;
+  // a soft glow round the wheel in the rhythm's colour (fixed, never pulsing); zoomed in, a smaller, fainter one close round the
+  // zoomed wheel, so the particles beyond it show against the dark (v11.0.57)
+  const gx = Z ? Z.ox : G.cx, gy = Z ? Z.oy : G.cy, gR = G.R*(Z ? Z.s : 1);
+  const gl = ctx.createRadialGradient(gx, gy, gR*0.9, gx, gy, gR*(Z ? 1.12 : 1.4));
+  gl.addColorStop(0, css(mix(BG_GLOW, col, 0.35), Z ? 0.3 : 0.55)); gl.addColorStop(1, css(BG, 0)); ctx.fillStyle = gl;
   ctx.fillRect(0, 0, G.W, G.H);
   // the egg (lovemaking, Stillness): fades in and out over 2 s, never moves
   const eggT = S.mode === "lovemaking" && key === "stillness" ? 1 : 0; eggA += (eggT - eggA)*Math.min(1, dt/0.7);
