@@ -12,6 +12,9 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,"Segoe UI",sans-serif;
   overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #e8ba60;outline-offset:2px;border-radius:6px}
+#stage:focus-visible,#panel:focus-visible{outline-offset:-3px}
+#stage:focus:not(:focus-visible),#panel:focus:not(:focus-visible){outline:none}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:760px;margin:0 auto;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #hdr{display:flex;gap:5px;padding:8px 8px 4px;align-items:center;flex:none}
@@ -149,7 +152,7 @@ code{font-size:12.5px;color:var(--gold)}
     <button class="hb" id="menuBtn" aria-label="Settings">☰</button>
   </div>
   <div id="main">
-  <div id="stage" title="Tap the wheel to make it bigger or smaller"><canvas id="cv"></canvas></div>
+  <div id="stage" tabindex="0" role="button" aria-label="The wheel: press to make it bigger or smaller" title="Tap the wheel to make it bigger or smaller"><canvas id="cv"></canvas></div>
   <div id="side">
   <div id="mapwrap"><div class="maplabels"><span id="mapL"></span><span id="mapR"></span></div><canvas id="map"></canvas></div>
   <div id="rbtns"></div>
@@ -164,13 +167,13 @@ code{font-size:12.5px;color:var(--gold)}
     <button id="zero" class="sm" aria-label="Open in Spotify"><b>↗</b><small>Spotify</small></button>
   </div>
   <div id="foot"><div id="foot1"></div><div id="foot2"></div></div>
-  <div id="panel"></div>
+  <div id="panel" tabindex="0" role="region" aria-label="About this rhythm"></div>
   </div>
   </div>
 </div>
 <button id="fsExit" hidden>Leave full screen ✕</button>
 <div id="toast"></div>
-<div id="sheet" hidden><div id="sheetBox"><div id="sheetBar"><button id="sheetClose">Close ✕</button></div><div id="sheetBody"></div><div id="sheetFoot"></div></div></div>
+<div id="sheet" hidden><div id="sheetBox" role="dialog" aria-modal="true" aria-label="Choices"><div id="sheetBar"><button id="sheetClose">Close ✕</button></div><div id="sheetBody"></div><div id="sheetFoot"></div></div></div>
 <script id="plans-data" type="text/plain">
 %%PLANS%%
 </script>

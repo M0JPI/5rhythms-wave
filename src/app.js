@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.60";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.61";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -801,6 +801,7 @@ function stageTap(e){
     toast(`${RH[Z.i].name}'s sensations · tap to go back`); return; }
   S.wheel = (S.wheel + 1) % 3; save(); sizeStage(); layout(); refreshUI("panel");   // the inner wheel (and outside it): as before
 }
+function wheelKey(){ if (Z){ Z = null; return; } S.wheel = (S.wheel + 1) % 3; save(); sizeStage(); layout(); refreshUI("panel"); }   // Enter or Space on the focused wheel
 function buildEgg(){
   const R = G.R*G.dpr, size = Math.ceil(R*2.6), c = size/2, rnd = mulberry(7);
   const cv = keptCanvas(size, size); const ctx = cv.getContext("2d");
@@ -1125,7 +1126,7 @@ function spotifyLink(p){
 const spChip = (list, words) => { const p = list.find(q => spotifyLink(q));
   return `<a class="spinl"${p ? ` href="${esc(spotifyLink(p).url)}" target="_blank" rel="noopener" title="Open ${esc(p.name)} in Spotify"` : ""}>↗ ${esc(words)}</a>`; };
 const spA = (p, cls = "sp") => { const l = spotifyLink(p); return l ? `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(l.what)} in Spotify" title="Open ${esc(l.what)} in Spotify">↗</a>` : ""; };
-function openSheet(html, foot = "", kind = "", top = false){ sheetKind = kind; $("sheet").classList.toggle("top", top); $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; }
+function openSheet(html, foot = "", kind = "", top = false){ sheetKind = kind; $("sheet").classList.toggle("top", top); $("sheetBody").innerHTML = html; $("sheetFoot").innerHTML = foot; $("sheet").hidden = false; $("sheetBody").scrollTop = 0; trapFocus(true); }
 function loveFoot(){          // the lovemaking-mode checkbox at the foot of Albums and Plans
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
     <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the plan playing: toggle on and off here.</small></span></label>`;
@@ -1145,7 +1146,15 @@ function albumsSheet(){
   openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one and tap its ${spChip(list, "opens the album in Spotify")} button, then start its first song and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album.</p>
     ${groups.map(g => `<h3>${esc(g)}</h3>${list.filter(p => who(p) === g).map(row).join("")}`).join("")}`, loveFoot(), "albums");
 }
-function closeSheet(){ $("sheet").hidden = true; }
+// Keyboard order (v11.0.61): a sheet takes the focus while open (the page behind it is inert, so Tab stays inside), starts on its
+// first control, and gives the focus back to what opened it when it closes.
+let sheetFrom = null;
+function trapFocus(on){
+  if (on){ if (!sheetFrom && $("app").contains(document.activeElement)) sheetFrom = document.activeElement; $("app").inert = true;
+    const first = $("sheetBody").querySelector("button, input, a[href], select") || $("sheetClose"); try { first.focus({preventScroll:true}); } catch(e){} return; }
+  $("app").inert = false; const f = sheetFrom; sheetFrom = null; if (f && f.isConnected && !f.hidden) try { f.focus({preventScroll:true}); } catch(e){}
+}
+function closeSheet(){ $("sheet").hidden = true; trapFocus(false); }
 function plansSheet(){
   const list = Object.values(PLANS).filter(p => !p.album), cur = S.plan[S.mode];
   const row = p => `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
@@ -1186,7 +1195,7 @@ function menuSheet(){
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
     <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no plan, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the plan or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
-    <p class="d">With a keyboard: 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, S Spotify, E the next mode.</p>
+    <p class="d">With a keyboard: Tab goes through the buttons in screen order, the wheel included (Enter or Space presses the focused one); 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, S Spotify, E the next mode.</p>
     <p class="credits">5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching. Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec. The code and the spec are on <a href="https://github.com/M0JPI/5rhythms-wave" target="_blank" rel="noopener">GitHub ↗</a>.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
     <button class="btn" id="mReload">Reset the app ↻</button>`, "", "", true);
@@ -1307,6 +1316,8 @@ function init(){
   document.addEventListener("keydown", e => {
     if (!$("sheet").hidden){ if (e.key === "Escape") closeSheet(); return; }
     const k = e.key;
+    if ((k === " " || k === "Enter") && e.target.closest?.("button, input, select, a[href], [role=button]")){          // a focused control keeps Space and Enter
+      if (e.target.id === "stage"){ e.preventDefault(); wheelKey(); } return; }
     if (/^[1-5]$/.test(k)) mark(KEYS[+k - 1]);
     else if (k === "Backspace") unmark(); else if (k === "0") clearMarks(); else if (k === " "){ e.preventDefault(); play(); }
     else if (k === "ArrowRight") skip(1); else if (k === "ArrowLeft") skip(-1);

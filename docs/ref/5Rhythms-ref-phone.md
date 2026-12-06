@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.60 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.61 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -31,6 +31,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **The breath cue** (B, or ☰; v11.0.51) is one 14 s cycle shared by the wheel's brightness and the hub's centre circle (`breathB`): in 4 s (brightening, the circle growing), hold 2 s, out 6 s (dimming, shrinking), hold 2 s. With the cue off, the hub keeps its own period for the rhythm (Flowing 8 s, Staccato 4, Chaos 3, Lyrical 6, Stillness 12).
 - **No smears at the screen's edge** (v11.0.51): the particles fade out over their last 36 px before the wheel area's edge and are let go 6 px from it, so none are held against it (the Chaos and Staccato pull is toward a ring that lies off a narrow screen, which used to pile dots up along the edge).
 - **S opens Spotify** (v11.0.51), as the ↗ button does (with a keyboard; the keys list in ☰ names it).
+- **Tab order** (v11.0.61): Tab goes through the controls in the order they sit on screen (the header, the wheel, the rhythm buttons, the controls, the panel's body-part buttons in massage), with a gold focus ring on the one focused (`:focus-visible`, so a tap shows none); no positive `tabindex`. The wheel is a button (Enter or Space steps its size, or goes back from a zoom) and the panel can be focused to scroll it with the arrow keys. Space and Enter press a focused control instead of playing. A sheet (Albums, Plans, ☰, the song list, the welcome) takes the focus on its first control while it is open, the page behind it is `inert` so Tab stays inside, and Esc or Close gives the focus back to what opened it. This is the keyboard part of S2's accessibility step; the rest of S2 is not built.
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
