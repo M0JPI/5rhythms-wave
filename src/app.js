@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.58";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.59";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -823,17 +823,19 @@ const N = 600, N_DOTS = 240;   // 600 as on Windows; the dance's dots show the f
 const P = {x:new Float32Array(N), y:new Float32Array(N), vx:new Float32Array(N), vy:new Float32Array(N), life:new Float32Array(N),
   seed:new Float32Array(N), size:new Float32Array(N), hx:new Float32Array(N), hy:new Float32Array(N), ph:new Float32Array(N), ready:false};
 for (let i = 0; i < N; i++){ P.seed[i] = Math.random()*6.283; P.size[i] = Math.random()*0.8 + 0.6; P.ph[i] = P.seed[i]; P.hx[i] = 1; }
+let PG = null;   // the wheel the particles keep clear of: the whole wheel, or the zoomed one's centre and size (v11.0.59)
 function respawn(i){
-  const a = Math.random()*6.283, r = G.R*(1.05 + Math.random()*0.25);
-  P.x[i] = G.cx + Math.sin(a)*r; P.y[i] = G.cy - Math.cos(a)*r; P.vx[i] = P.vy[i] = 0; P.life[i] = 1; P.hx[i] = Math.cos(a); P.hy[i] = Math.sin(a);
+  const g = PG || {cx: G.cx, cy: G.cy, R: G.R}, a = Math.random()*6.283, r = g.R*(1.05 + Math.random()*0.25);
+  P.x[i] = g.cx + Math.sin(a)*r; P.y[i] = g.cy - Math.cos(a)*r; P.vx[i] = P.vy[i] = 0; P.life[i] = 1; P.hx[i] = Math.cos(a); P.hy[i] = Math.sin(a);
 }
 const EDGE = 6;   // px: a dot that reaches this near the canvas edge is let go, and fades out on the way (no smear along the edge)
 function stepParticles(dt, act, t, beat){
+  PG = Z ? {cx: Z.ox, cy: Z.oy, R: G.R*Z.s} : {cx: G.cx, cy: G.cy, R: G.R};
   if (!P.ready){ for (let i = 0; i < N; i++){ respawn(i); P.life[i] = Math.random(); } P.ready = true; }
-  const R = G.R, cx = G.cx, cy = G.cy, level = 0.3, kick = 0.35, energy = 0.3 + level, sc = R/300;
+  const R = PG.R, cx = PG.cx, cy = PG.cy, level = 0.3, kick = 0.35, energy = 0.3 + level, sc = G.R/300;   // zoomed in, they keep clear of the zoomed wheel, at the same pace
   // lovemaking's Lyrical moves at the Windows app's pace for the wheel's size (its forces are in pixels, on a wheel of
   // about 650 px radius), so the sperm rise as slowly, against the wheel, as there
-  const lsc = S.mode === "lovemaking" ? R/650 : sc;
+  const lsc = S.mode === "lovemaking" ? G.R/650 : sc;
   const fade = 0.06 + 0.12*act.chaos + 0.05*act.staccato - 0.03*act.stillness;
   for (let i = 0; i < N; i++){
     const rx = P.x[i] - cx, ry = P.y[i] - cy, dist = Math.hypot(rx, ry) + 1e-3, ux = rx/dist, uy = ry/dist, tx = -uy, ty = ux;
