@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.57";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.58";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -957,12 +957,7 @@ function frame(ts){
   const ctx = G.ctx, d = G.dpr; ctx.setTransform(d,0,0,d,0,0);
   ctx.clearRect(0, 0, G.W, G.H);
   const rh = BY[key], col = rh.colour;
-  // a soft glow round the wheel in the rhythm's colour (fixed, never pulsing); zoomed in, a smaller, fainter one close round the
-  // zoomed wheel, so the particles beyond it show against the dark (v11.0.57)
-  const gx = Z ? Z.ox : G.cx, gy = Z ? Z.oy : G.cy, gR = G.R*(Z ? Z.s : 1);
-  const gl = ctx.createRadialGradient(gx, gy, gR*0.9, gx, gy, gR*(Z ? 1.12 : 1.4));
-  gl.addColorStop(0, css(mix(BG_GLOW, col, 0.35), Z ? 0.3 : 0.55)); gl.addColorStop(1, css(BG, 0)); ctx.fillStyle = gl;
-  ctx.fillRect(0, 0, G.W, G.H);
+  // no glow round the wheel (removed in v11.0.58): the particles do its job
   // the egg (lovemaking, Stillness): fades in and out over 2 s, never moves
   const eggT = S.mode === "lovemaking" && key === "stillness" ? 1 : 0; eggA += (eggT - eggA)*Math.min(1, dt/0.7);
   if (eggA > 0.01 && !Z){ ctx.globalAlpha = eggA; const s = G.egg.width/d; ctx.drawImage(G.egg, G.cx - s/2, G.cy - s/2, s, s); ctx.globalAlpha = 1; }
