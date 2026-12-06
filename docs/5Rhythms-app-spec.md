@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.65 · 6 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.66 · 6 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -538,6 +538,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.63 | Web app: the install dialog's wide screenshot is 16:9 (1280×720), so it fits Chrome's box on a computer without scrolling, and both screenshots are JPEGs about a quarter the size; the build also registers the service worker on `localhost`, for the tests |
 | v11.0.64 | Web app: the install box, the page description and the share-link text no longer name the Rhythms of Lovemaking; they read "for dancing, for touch and for closeness" |
 | v11.0.65 | Web app: the install box, page description and share-link text are back as they were before v11.0.64 (they name the Rhythms of Lovemaking again) |
+| v11.0.66 | Web app: the install box, page description and share-link text lead with the dance and no longer end on lovemaking: "Dance the 5Rhythms wave on the wheels, timed to your music: plans, Roth's albums, the Rhythms of Lovemaking and Rhythm Massage." |
 | v11.0.58 | Web app: the soft glow in the rhythm's colour behind the wheel is gone altogether; the particles do its job |
 | v11.0.57 | Web app: in the sensations zoom the glow behind the wheel is smaller and fainter, so more particles show, and Flowing's view runs in to the top of the hub |
 | v11.0.56 | Web app: the particles keep moving while the sensations are zoomed in, instead of resting |
