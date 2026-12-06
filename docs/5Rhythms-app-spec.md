@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.46 · 5 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.47 · 6 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -520,6 +520,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.36 | Web app: the 0 button becomes Spotify ↗ (the plan or album chosen, else Roth's Initiation); ⌫ held clears the marks (0 twice on a keyboard still does); ▏◀ and ▶▏ always do something (with no plan they step the rhythm; at the first or last step a pop-up says so) |
 | v11.0.37 | Web app: the Spotify button is solid Spotify green |
 | v11.0.38 | Web app: the Spotify button looks like the ↗ buttons on albums (green tint, pale green arrow), with the word Spotify under the arrow |
+| v11.0.47 | Web app: the Lovemaking panel's privacy line reads "Nothing you do here is sent or shared; it stays on this device." (it said "leaves your phone") |
 | v11.0.46 | Web app: the Dance panel shows Roth's New Dimensions line for the rhythm, as the Windows app does |
 | v11.0.45 | Web app: the Massage panel shows a line for each step of the route (Roth for feet, legs, neck, front and belly; Whitman for the back) |
 | v11.0.44 | Web app: the Lovemaking panel shows a line of Roth's for each rhythm, not one line for all five |
