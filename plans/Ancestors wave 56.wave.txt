@@ -3,20 +3,21 @@
 # like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
 
 kind:             wave_plan
-version:          3
+version:          4
 name:             Ancestors wave
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave
 spotify_playlist_url: https://open.spotify.com/playlist/2HALhGWnsxzAdIahYhcRUw
-total_seconds:    3200.0
+total_seconds:    3517.5
 gaps:
+  - Version 4 (6 Dec 2026): Radical Faerie (Linda Boyle) added as song 11, in Lyrical between The Crow on the Cradle and Dear Lord And Father Of Mankind, at John's request; nothing removed, so the plan is 5:17 longer (58:37) and Lyrical's share is higher (23.8%), above its 15% target
   - Version 3 (5 Dec 2026), to bring in your own lines of ancestors (Quaker, Congregationalist, Irish, Roman Catholic) in place of the songs I had chosen only for the general theme: The Lord of the Dance (The Dubliners) replaces Wunmpini, 'How can I keep from singing?' (Eva Cassidy) replaces Ever New, and Dear Lord and Father of Mankind (Whittier's poem, a Quaker and Congregational favourite) replaces Four Women. Every song you marked on Ancestors wave 30 stays where it was; Nada te turbe and In manus tuas pater already carry the Catholic thread
   - Version 2 (5 Dec 2026), from John's marks on the first dance of Ancestors wave 30, which shares seven of its songs: Ancestors Dance is Flowing throughout, so it follows Diaraby. To bring the shares near their targets (version 1 was Flowing 28%, Staccato 12%, Chaos 12%, Lyrical 32%, Stillness 16%): Kaira and Helvegen II are out; Wunmpini and Nsuhu Ma Ya (Don Sigli) added Staccato (Wunmpini replaced in version 3), The Path to Valhalla (Zergananda) adds Chaos, In manus tuas pater adds Stillness
   - Theme: thinking about all your ancestors: river blues, an ancestors' dance, Dagomba drum songs, Norse roots and the road to Valhalla, a Quaker hymn, a lullaby handed down, Whittier's hymn, and two quiet chants
   - Confidence 0.9 where John's marks on Ancestors wave 30 agree; the rest (The Lord of the Dance, Nsuhu Ma Ya, The Path to Valhalla, How can I keep from singing?, Dear Lord and Father of Mankind, In manus tuas pater) are my reading of the style (0.3 to 0.35): mark them 1-5 where they aren't what the plan says
   - The Path to Valhalla has voices (instrumentalness 0.01 on Spotify), which is fine in Chaos; its tempo join is the one to judge by ear
   - New songs taken from John's own playlists (the Exportify export, 2 Dec 2026), not searched: if one won't play in Spotify UK, say so and I'll find another
-  - Plan check, by my count: 53:20 in all; Flowing 19.2%, Staccato 19.2%, Chaos 21.9%, Lyrical 16.2%, Stillness 23.5% (targets 20/20/20/15/25)
+  - Plan check, by my count: 58:37 in all; Flowing 17.5%, Staccato 17.5%, Chaos 19.9%, Lyrical 23.8%, Stillness 21.4% (targets 20/20/20/15/25)
 
 [song 1]
   n:           1
@@ -150,6 +151,19 @@ gaps:
 
 [song 11]
   n:           11
+  title:       Radical Faerie
+  artist:      Linda Boyle
+  album:       Brave Songs
+  duration:    5:17.5
+  segments:    lyrical
+  confidence:  0.95
+  borrowed:    no
+  why:         Version 4, added at John's request, nothing removed: your own mark (Lyrical), danced once on 30 Nov in Finding a Way wave; sung, 109 bpm, a warm lyrical step between the lullaby and the hymn (lyrical, confidence 0.95: John's mark)
+  spotify_uri: spotify:track:3YQLiU4XMA29JcoEsSQ7YS
+  spotify_url: https://open.spotify.com/track/3YQLiU4XMA29JcoEsSQ7YS
+
+[song 12]
+  n:           12
   title:       Dear Lord And Father Of Mankind
   artist:      BBC Radio 4 Daily Service Singers
   album:       The Daily Service - The Nation's 20 Favourite Hymns
@@ -161,8 +175,8 @@ gaps:
   spotify_uri: spotify:track:0COZjUQohi1kCrSCdC42j3
   spotify_url: https://open.spotify.com/track/0COZjUQohi1kCrSCdC42j3
 
-[song 12]
-  n:           12
+[song 13]
+  n:           13
   title:       Nada te turbe - Accompaniment
   artist:      Taizé
   album:       Taizé Instrumental 1
@@ -174,8 +188,8 @@ gaps:
   spotify_uri: spotify:track:7K3pCH0miz5DmKL8lBdyxl
   spotify_url: https://open.spotify.com/track/7K3pCH0miz5DmKL8lBdyxl
 
-[song 13]
-  n:           13
+[song 14]
+  n:           14
   title:       In manus tuas pater - Accompaniment
   artist:      Taizé
   album:       Taizé Instrumental 2
