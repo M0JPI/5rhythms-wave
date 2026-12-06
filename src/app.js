@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.61";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.62";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -830,9 +830,15 @@ function respawn(i){
   P.x[i] = g.cx + Math.sin(a)*r; P.y[i] = g.cy - Math.cos(a)*r; P.vx[i] = P.vy[i] = 0; P.life[i] = 1; P.hx[i] = Math.cos(a); P.hy[i] = Math.sin(a);
 }
 const EDGE = 6;   // px: a dot that reaches this near the canvas edge is let go, and fades out on the way (no smear along the edge)
+// Reduced motion (v11.0.62): when the device asks for less motion, the particles stand still and the breath cue and the
+// hub hold steady; the wheel still changes rhythm, without moving. Followed live if the setting changes.
+const RM = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)"); } catch(e){ return {matches:false}; } })();
 function stepParticles(dt, act, t, beat){
   PG = Z ? {cx: Z.ox, cy: Z.oy, R: G.R*Z.s} : {cx: G.cx, cy: G.cy, R: G.R};
-  if (!P.ready){ for (let i = 0; i < N; i++){ respawn(i); P.life[i] = Math.random(); } P.ready = true; }
+  const where = `${PG.cx|0},${PG.cy|0},${PG.R|0}`;
+  if (!P.ready || (RM.matches && P.where !== where)){ for (let i = 0; i < N; i++){ respawn(i); P.life[i] = 0.4 + 0.6*Math.random(); } P.ready = true; }
+  P.where = where;
+  if (RM.matches) return;           // standing still, laid round the wheel again only when the wheel moves or resizes
   const R = PG.R, cx = PG.cx, cy = PG.cy, level = 0.3, kick = 0.35, energy = 0.3 + level, sc = G.R/300;   // zoomed in, they keep clear of the zoomed wheel, at the same pace
   // lovemaking's Lyrical moves at the Windows app's pace for the wheel's size (its forces are in pixels, on a wheel of
   // about 650 px radius), so the sperm rise as slowly, against the wheel, as there
@@ -988,12 +994,12 @@ function frame(ts){
     ctx.save(); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.arc(zx, zy, zR*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
     ctx.globalAlpha = a; put(Z ? Z.lit : G.wheel.lit); ctx.restore(); });
   // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
-  if (S.breath[S.mode]){ const b = breathB(t);
+  if (S.breath[S.mode] && !RM.matches){ const b = breathB(t);
     ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
   if (sperm && eggA > 0.01 && !Z){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
     drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, css(mix([246,244,240], col, 0.15)), 0.92*eggA); ctx.globalAlpha = 1; }
   // the hub: Breathe, and what the rhythm asks; drawn in its place on the zoomed wheel too (the old word fades out, then the new one in: never both)
-  const per = BREATH[key], br = S.breath[S.mode] ? breathB(t) : 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
+  const per = BREATH[key], br = RM.matches ? 0.5 : S.breath[S.mode] ? breathB(t) : 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
   for (let i = 6; i > 0; i--){ ctx.fillStyle = css(mix(BG, col, 0.10*(7 - i)/6)); ctx.beginPath(); ctx.arc(zx, zy, r0 + i*zR*0.006*(0.5 + br), 0, 2*Math.PI); ctx.fill(); }
   ctx.fillStyle = "rgb(246,244,240)"; ctx.beginPath(); ctx.arc(zx, zy, r0, 0, 2*Math.PI); ctx.fill();
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgb(40,40,46)";
@@ -1014,6 +1020,7 @@ function frame(ts){
 }
 
 // ------------------------------------------------------------------ the text around the wheel
+const ariaWas = {};
 function labels(){
   const p = curPlan(), t = T(), [key, src] = currentKey(), L = length();
   let left = "", right = "";
@@ -1038,6 +1045,12 @@ function labels(){
   $("foot1").textContent = foot + (t.running ? "" : " · paused");
   $("foot2").textContent = song;
   $("play").textContent = t.running ? "❚❚" : "▶";
+  // what a screen reader says (v11.0.62): the wheel as the panel says it, the map as its labels say it
+  const rh = BY[key], wl = `The wheel: ${rh.name}, ${rh.part}, ${rh.feeling}${Z ? `, zoomed in on ${RH[Z.i].name}'s sensations` : ""}. Press to ${Z ? "go back" : "change its size"}.`,
+    ml = `The map: ${left}, ${right}, now ${rh.name}.`, pl = t.running ? "Pause" : "Play";
+  if (ariaWas.w !== wl){ ariaWas.w = wl; $("stage").setAttribute("aria-label", wl); }
+  if (ariaWas.m !== ml){ ariaWas.m = ml; $("map").setAttribute("aria-label", ml); }
+  if (ariaWas.p !== pl){ ariaWas.p = pl; $("play").setAttribute("aria-label", pl); }
   $("play").setAttribute("aria-label", t.running ? "Pause" : "Play");
 }
 let panelKey = "";
@@ -1269,12 +1282,18 @@ const follow = fn => (...a) => { const was = Z && Z.i === KEYS.indexOf(currentKe
   if (was){ const i = KEYS.indexOf(currentKey()[0]); if (i >= 0 && i !== Z.i) Z = makeZoom(i); } return r; };
 mark = follow(mark); startSong = follow(startSong);
 function init(){
-  if (/[?&]b=\d/.test(location.search)) try { history.replaceState(null, "", location.pathname); } catch(e){}
+  // an address from the install shortcuts (v11.0.62): ?mode=dance or massage, ?open=albums or plans; then tidied away
+  const q = new URLSearchParams(location.search), qMode = q.get("mode"), qOpen = q.get("open");
+  if (location.search) try { history.replaceState(null, "", location.pathname); } catch(e){}
   loadPlans();
   for (const m of ["massage","lovemaking"]) startOver(m);       // a session left paused begins again at step 1
   for (const id of Object.values(S.plan)) if (id && !PLANS[id]) for (const m of MODES) if (S.plan[m] === id) S.plan[m] = null;
   const rb = $("rbtns");
-  rb.innerHTML = RH.map((r, i) => `<button class="rb${r.key === "chaos" ? " chaos" : ""}" data-k="${r.key}" style="--c:${css(r.colour)};--l:${css(tint(r.colour,0.35))}">
+  // the selected button's colour, darkened only as far as the white name on it needs to read at 4.5:1 (v11.0.62:
+  // Flowing a shade, Staccato a shade more; the others are already dark enough, and Chaos has dark words on its stripes)
+  const lum = c => c.reduce((s, v, j) => { v /= 255; return s + [0.2126,0.7152,0.0722][j]*(v <= 0.03928 ? v/12.92 : Math.pow((v + 0.055)/1.055, 2.4)); }, 0);
+  const onBg = c => { let s = 1; while (s > 0.5 && 1.05/(lum(c.map(v => v*s)) + 0.05) < 4.6) s -= 0.01; return c.map(v => Math.round(v*s)); };
+  rb.innerHTML = RH.map((r, i) => `<button class="rb${r.key === "chaos" ? " chaos" : ""}" data-k="${r.key}" style="--c:${css(r.colour)};--o:${css(onBg(r.colour))};--l:${css(tint(r.colour,0.35))}">
     ${glyphSvg(r.key, r.key === "chaos" ? [176,232,64] : tint(r.colour, 0.85))}<span><small>${i+1}</small>${r.name}</span></button>`).join("");
   rb.addEventListener("click", e => { const b = e.target.closest(".rb"); if (b) mark(b.dataset.k); });
   for (const m of ["dance","massage"]) $("tab-" + m).addEventListener("click", () => setMode(m));
@@ -1346,7 +1365,11 @@ function init(){
   setInterval(() => { save(); const t = T(), p = curPlan();
     if (t.running && p && S.mode === "dance" && clockTime() >= p.total) planEnded(p); }, 1000);
   requestAnimationFrame(frame);
-  if (!store.get("welcomed", false)) welcomeSheet();
+  if (qMode && MODES.includes(qMode) && qMode !== S.mode) setMode(qMode);
+  if (qOpen === "albums") albumsSheet(); else if (qOpen === "plans") plansSheet();
+  else if (!store.get("welcomed", false) && !qMode) welcomeSheet();      // a shortcut means it is installed: no welcome
+  // ask once, quietly, that Android keeps the app's storage (its settings and loaded plans) when space runs short
+  if (!store.get("persistAsked", false)) try { store.set("persistAsked", true); navigator.storage?.persist?.().catch(() => {}); } catch(e){}
   checkVersion(); setInterval(checkVersion, 30*60*1000);
 }
 function welcomeSheet(){       // shown once, the first time the app opens on a phone

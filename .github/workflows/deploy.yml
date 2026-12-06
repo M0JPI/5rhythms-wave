@@ -25,6 +25,8 @@ jobs:
         run: |
           pip install playwright
           python3 build/test.py
+      - name: Lighthouse (accessibility and best practice must not fail)
+        run: python3 build/lighthouse.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

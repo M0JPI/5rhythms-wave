@@ -6,21 +6,23 @@
 <meta name="theme-color" content="#180f1f">
 <meta name="mobile-web-app-capable" content="yes">
 <title>5Rhythms Wave</title>
+<meta name="description" content="The 5Rhythms wave on Gabrielle Roth's medicine wheel, for dancing with Spotify: wave plans, Roth's albums, Rhythm Massage and the Rhythms of Lovemaking, on a clock you start with the music. An independent personal tool.">
 <style>
-:root{--bg:#180f1f;--bg2:#241731;--line:#352542;--ink:#e8e6e2;--dim:#aaa0b0;--faint:#7a6c84;--gold:#e8ba60}
+:root{--bg:#180f1f;--bg2:#241731;--line:#352542;--ink:#e8e6e2;--dim:#aaa0b0;--faint:#9a8ca4;--gold:#e8ba60}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,"Segoe UI",sans-serif;
   overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:2px solid #e8ba60;outline-offset:2px;border-radius:6px}
 #stage:focus-visible,#panel:focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 #stage:focus:not(:focus-visible),#panel:focus:not(:focus-visible){outline:none}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:760px;margin:0 auto;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #hdr{display:flex;gap:5px;padding:8px 8px 4px;align-items:center;flex:none}
-.tab{flex:1;padding:8px 2px;border-radius:9px;background:var(--bg2);color:var(--dim);font-size:13.5px;white-space:nowrap}
+.tab{flex:1;min-height:48px;padding:8px 2px;border-radius:9px;background:var(--bg2);color:var(--dim);font-size:13.5px;white-space:nowrap}
 .tab.on{background:#3a2647;color:var(--ink);box-shadow:inset 0 0 0 1px #6b4a7d}
-.hb{padding:8px 9px;border-radius:9px;background:var(--bg2);font-size:13.5px;color:var(--gold);white-space:nowrap}
+.hb{min-height:48px;min-width:48px;padding:8px 9px;border-radius:9px;background:var(--bg2);font-size:13.5px;color:var(--gold);white-space:nowrap}
 .hb.on{background:#3a2647;box-shadow:inset 0 0 0 1px #6b4a7d}
 #main{display:flex;flex-direction:column;flex:1;min-height:0}
 #side{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -45,15 +47,15 @@ body.fs #hdr{display:none}
 .rb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;border-radius:10px;
   background:color-mix(in srgb,var(--c) 22%,#180f1f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,#180f1f)}
 .rb svg.gl{width:26px;height:26px;display:block}
-.rb span{font-size:11.5px;color:var(--l)}
+.rb span{font-size:12px;color:var(--l)}
 .rb small{font-size:9.5px;opacity:.7;margin-right:3px}
-.rb.on{background:var(--c);box-shadow:0 0 0 2px #f6f4f0}
+.rb.on{background:var(--o,var(--c));box-shadow:0 0 0 2px #f6f4f0}
 .rb.on span{color:#fff}
 .rb.chaos.on{background:repeating-linear-gradient(45deg,#e4a00e 0 9px,#58b69c 9px 18px)}
 .rb.chaos.on span{color:#1b1208;font-weight:600}
 .rb.chaos.on svg.gl{filter:brightness(.18)}
 #transport{display:flex;gap:5px;padding:3px 8px;flex:none}
-#transport button{flex:1;height:42px;border-radius:10px;background:var(--bg2);font-size:17px}
+#transport button{flex:1;height:48px;border-radius:10px;background:var(--bg2);font-size:17px}
 #transport #play{flex:1.6;background:#3a2647;color:#fff}
 #transport .sm{font-size:13px;color:var(--dim)}
 #transport #zero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#1db95433;color:#7ee0a0;padding:0;line-height:1}
@@ -69,7 +71,7 @@ body.fs #hdr{display:none}
 #panel h2{font:600 23px/1.2 Georgia,"Noto Serif",serif;margin:6px 0 2px;display:flex;align-items:center;gap:8px}
 #panel h2 canvas.gl{width:30px;height:30px;flex:none}
 #panel p.t canvas.gl{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
-#panel h3{font:600 11px/1 Roboto,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:16px 0 5px}
+#panel h3{font:600 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:16px 0 5px}
 #panel p{margin:4px 0}
 #panel .asks{font:italic 16px Georgia,"Noto Serif",serif;color:var(--gold);margin:0 0 6px}
 #panel .chipline{color:var(--ink);font-size:14px}
@@ -80,16 +82,16 @@ body.fs #hdr{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}
 .chips span,.chips button{font:inherit;font-size:10.5px;letter-spacing:.14em;padding:4px 7px;border-radius:6px;border:0;background:var(--bg2);color:var(--faint)}
 .chips span.on,.chips button.on{background:#e8ba60;color:#1b1208;font-weight:600}
-.chips button{padding:8px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.chips button{min-height:48px;min-width:48px;padding:8px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .chips button:not(.on):not(:disabled):active{background:#3a2c14;color:#e8ba60}
 .chips button:disabled{opacity:.4;cursor:default}
 #panel .star{display:flex;align-items:center;gap:8px;color:#f0c048;font-size:14px}
 #panel .star canvas{width:26px;height:26px;flex:none}
 #panel .quote{font:italic 16px Georgia,"Noto Serif",serif;margin-top:16px}
 #panel .quote b{font-weight:inherit;color:#d68096}   /* the shadow sensations' pink, as under "The shadow · the way back" */
-#panel .quote span{font:11px Roboto,system-ui,sans-serif;letter-spacing:.14em;color:var(--faint);font-style:normal}
+#panel .quote span{font:12px Roboto,system-ui,sans-serif;letter-spacing:.14em;color:var(--faint);font-style:normal}
 #panel .consent{color:#d8c9a8;font-size:14px;border-left:2px solid var(--gold);padding-left:9px;margin-top:12px}
-.credits{color:var(--faint);font-size:11.5px;line-height:1.4;margin-top:20px !important}
+.credits{color:var(--faint);font-size:12.5px;line-height:1.4;margin-top:20px !important}
 .credits a{color:inherit;text-decoration:underline}
 #toast{position:fixed;left:50%;top:60px;z-index:3;transform:translateX(-50%);max-width:92vw;
   background:#2e1f3a;color:var(--ink);padding:9px 14px;border-radius:10px;font-size:13.5px;box-shadow:0 4px 18px #0008;
@@ -114,10 +116,10 @@ body.fs #hdr{display:none}
 #updBar span{flex:1}
 #updBar #updGo{padding:8px 12px;border-radius:9px;background:var(--gold);color:#1b1208;font-weight:600}
 #updBar #updLater{padding:8px 6px;color:var(--dim)}
-#sheetClose{font-size:15px;padding:8px 12px;color:var(--dim)}
+#sheetClose{font-size:15px;padding:8px 12px;min-height:48px;color:var(--dim)}
 #sheetBody{overflow-y:auto;padding:0 14px 22px;font-size:14.5px;line-height:1.4}
 #sheetBody h2{font:600 21px Georgia,"Noto Serif",serif;margin:0 0 6px}
-#sheetBody h3{font:600 11px Roboto,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+#sheetBody h3{font:600 12px Roboto,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
 #sheetBody .d{color:var(--dim);font-size:13.5px;margin:4px 0 8px}
 .row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:10px 12px;margin:5px 0;
   border-radius:10px;background:var(--bg2)}
@@ -125,7 +127,7 @@ body.fs #hdr{display:none}
 .row.on{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .row.file{cursor:pointer}
 .seg{display:flex;gap:6px;margin-top:6px}
-.seg button{padding:6px 10px;border-radius:8px;background:#2e1f3a;color:var(--ink)}
+.seg button{min-height:48px;min-width:48px;padding:6px 10px;border-radius:8px;background:#2e1f3a;color:var(--ink)}
 .seg button.on{background:var(--gold);color:#1b1208}
 .song{display:flex;gap:6px;align-items:stretch;margin:5px 0}
 .srow{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:9px 11px;border-radius:10px;background:var(--bg2)}
@@ -137,7 +139,7 @@ body.fs #hdr{display:none}
 .sp.inl{display:inline-flex;width:38px;height:28px;vertical-align:middle;font-size:16px;border-radius:8px;margin:0 2px}
 .spinl{display:inline;padding:2px 7px;border-radius:6px;background:#1db95433;color:#7ee0a0;text-decoration:none;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .btn.spbig{background:#1db95433;color:#7ee0a0;text-decoration:none;margin:2px 0 4px}
-.sp{display:flex;align-items:center;justify-content:center;width:44px;border-radius:10px;background:#1db95433;color:#7ee0a0;text-decoration:none;font-size:19px}
+.sp{display:flex;align-items:center;justify-content:center;width:48px;min-height:48px;border-radius:10px;background:#1db95433;color:#7ee0a0;text-decoration:none;font-size:19px}
 .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:#3a2647;margin:10px 6px 0 0}
 code{font-size:12.5px;color:var(--gold)}
 </style>
@@ -152,9 +154,9 @@ code{font-size:12.5px;color:var(--gold)}
     <button class="hb" id="menuBtn" aria-label="Settings">☰</button>
   </div>
   <div id="main">
-  <div id="stage" tabindex="0" role="button" aria-label="The wheel: press to make it bigger or smaller" title="Tap the wheel to make it bigger or smaller"><canvas id="cv"></canvas></div>
+  <div id="stage" tabindex="0" role="button" aria-label="The wheel: press to make it bigger or smaller" title="Tap the wheel to make it bigger or smaller"><canvas id="cv" aria-hidden="true"></canvas></div>
   <div id="side">
-  <div id="mapwrap"><div class="maplabels"><span id="mapL"></span><span id="mapR"></span></div><canvas id="map"></canvas></div>
+  <div id="mapwrap"><div class="maplabels"><span id="mapL"></span><span id="mapR"></span></div><canvas id="map" role="img" aria-label="The map"></canvas></div>
   <div id="rbtns"></div>
   <div id="transport">
     <button id="restart" class="sm" aria-label="Start again">⟲</button>
@@ -172,7 +174,7 @@ code{font-size:12.5px;color:var(--gold)}
   </div>
 </div>
 <button id="fsExit" hidden>Leave full screen ✕</button>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="sheet" hidden><div id="sheetBox" role="dialog" aria-modal="true" aria-label="Choices"><div id="sheetBar"><button id="sheetClose">Close ✕</button></div><div id="sheetBody"></div><div id="sheetFoot"></div></div></div>
 <script id="plans-data" type="text/plain">
 %%PLANS%%
