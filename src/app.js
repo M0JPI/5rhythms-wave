@@ -237,7 +237,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.47";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.48";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -773,10 +773,14 @@ function buildWheel(state, z){
 let Z = null;
 function makeZoom(i){
   const pts = [];
-  for (let a = -36; a <= 36; a += 4) for (const r of [0.775, 1.09]) pts.push([Math.sin(rad(i*72 + a))*r, -Math.cos(rad(i*72 + a))*r]);
+  // from the body / heart / mind / soul / spirit ring (so its word shows) out to the shadow band; for Flowing, upright, that ring's
+  // inner edge on the axis is the bottom edge of the screen itself
+  for (let a = -36; a <= 36; a += 4) for (const r of [RINGS.part[0], 1.09]){
+    if (i === 0 && r < 1 && a !== 0) continue;
+    pts.push([Math.sin(rad(i*72 + a))*r, -Math.cos(rad(i*72 + a))*r]); }
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const s = Math.min(G.W*0.94/((x1 - x0)*G.R), G.H*0.94/((y1 - y0)*G.R));
-  const z = {i, s, ox: G.W/2 - s*G.R*(x0 + x1)/2, oy: G.H/2 - s*G.R*(y0 + y1)/2};
+  const z = {i, s, ox: G.W/2 - s*G.R*(x0 + x1)/2, oy: i === 0 ? G.H - s*G.R*y1 : G.H/2 - s*G.R*(y0 + y1)/2};   // Flowing: the body ring's edge is the screen's
   z.dim = buildWheel("dim", z); z.lit = buildWheel("lit", z);
   return z;
 }
