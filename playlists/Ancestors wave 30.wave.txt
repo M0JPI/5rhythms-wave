@@ -8,7 +8,6 @@ name:             Ancestors wave 30
 created_by:       Claude.ai
 spotify_playlist: 5R · Ancestors wave 30
 spotify_playlist_url: https://open.spotify.com/playlist/4PMkiPc0bZ5gSam9u7Yhax
-spotify_playlist_url: https://open.spotify.com/playlist/4PMkiPc0bZ5gSam9u7Yhax
 total_seconds:    1986.0
 gaps:
   - Version 3 (5 Dec 2026): The Lord of the Dance (The Dubliners) takes Samba's place. Samba had no link to the theme; this song does: Sydney Carter's words to the Shaker tune Simple Gifts (Carter's songs are on your Quaker Songs playlist), sung by an Irish group, and a hymn-book favourite. It is 14 seconds longer, so the plan runs 33:06
