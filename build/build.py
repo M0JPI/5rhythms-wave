@@ -12,7 +12,7 @@ src = open("src/page.html", encoding="utf-8").read().replace("%%PLANS%%", "".joi
 assert src.count("</head>") == 1 and src.count("</body>") == 1
 build = hashlib.sha1(src.encode()).hexdigest()[:8]      # this build's name, checked against version.json
 SITE = "https://m0jpi.github.io/5rhythms-wave/"
-DESC = "The 5Rhythms wave on Roth's wheel, for dancing, for touch and for closeness: wave plans, albums and Rhythm Massage, on a clock you start with the music."
+DESC = "The 5Rhythms wave on Gabrielle Roth's medicine wheel, for dancing with Spotify: wave plans, Roth's albums, Rhythm Massage and the Rhythms of Lovemaking."
 # share-link tags (S2, v11.0.62): a shared link shows the icon, the name and a line
 og = f"""<meta property="og:type" content="website">
 <meta property="og:title" content="5Rhythms Wave">
@@ -54,7 +54,7 @@ json.dump({"name": "5Rhythms Wave", "short_name": "5R Wave", "id": "./", "start_
                          {"name": "Albums: Roth's whole waves", "short_name": "Albums", "url": "./?open=albums", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}],
            "screenshots": [{"src": "screenshot-narrow.jpg", "sizes": "824x1782", "type": "image/jpeg", "form_factor": "narrow", "label": "The wheel, the map and the rhythm buttons on a phone"},
                            {"src": "screenshot-wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "The wheel beside the map and the panel, side by side"}],
-           "description": "The 5Rhythms wave on Roth's wheel, for dancing, for touch and for closeness: wave plans, albums and Rhythm Massage, on a clock you start with the music.",
+           "description": "The 5Rhythms wave on the wheels: plans, albums, Rhythm Massage and the Rhythms of Lovemaking, on a clock you start with the music.",
            "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                      {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
                      {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
