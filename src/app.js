@@ -237,7 +237,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.48";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.49";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -475,8 +475,12 @@ async function wakeLock(on){
 // the page without another chance; pagehide and freeze do the same. Visible again: the wake lock (Chrome releases
 // it on hiding), the version check, and a redraw only if a kept canvas was lost (Chrome's contextlost, or a
 // canvas found empty: the check reads one pixel). The last picture stays up meanwhile, as in other apps.
+// Back after more than a second away (v11.0.49): the wheel's canvas is held blank for three frames, so whatever
+// Android repaints in pieces is never seen, then fades in (as other apps blank their screen while they redraw).
+let hiddenAt = 0, veilFrames = 0;
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible"){ save(); return; }
+  if (document.visibilityState !== "visible"){ hiddenAt = performance.now(); save(); return; }
+  if (hiddenAt && performance.now() - hiddenAt > 1000){ $("stage").classList.add("veil"); veilFrames = 3; }
   if (T().running) wakeLock(true); checkLost(); checkVersion(); });
 window.addEventListener("pagehide", () => save());
 document.addEventListener("freeze", () => save());
@@ -1000,6 +1004,7 @@ function frame(ts){
   frame.mapX = Math.abs(dd) < 0.002 ? tgt : frame.mapX + dd*Math.min(1, dt/0.33);
   drawMap(frame.mapX);
   if (t - (frame.lab || 0) > 0.25){ frame.lab = t; labels(); }
+  if (veilFrames > 0 && --veilFrames === 0) $("stage").classList.remove("veil");
 }
 
 // ------------------------------------------------------------------ the text around the wheel
