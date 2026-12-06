@@ -29,7 +29,7 @@ head = f"""{og}
 <script>window.APP_BUILD = "{build}";</script>
 </head>"""
 reg = """<script>
-if ("serviceWorker" in navigator && location.protocol === "https:")
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>"""
@@ -52,8 +52,8 @@ json.dump({"name": "5Rhythms Wave", "short_name": "5R Wave", "id": "./", "start_
            "shortcuts": [{"name": "Dance", "short_name": "Dance", "url": "./?mode=dance", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
                          {"name": "Rhythm Massage", "short_name": "Massage", "url": "./?mode=massage", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
                          {"name": "Albums: Roth's whole waves", "short_name": "Albums", "url": "./?open=albums", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}],
-           "screenshots": [{"src": "screenshot-narrow.png", "sizes": "824x1782", "type": "image/png", "form_factor": "narrow", "label": "The wheel, the map and the rhythm buttons on a phone"},
-                           {"src": "screenshot-wide.png", "sizes": "1782x824", "type": "image/png", "form_factor": "wide", "label": "The wheel beside the map and the panel, side by side"}],
+           "screenshots": [{"src": "screenshot-narrow.jpg", "sizes": "824x1782", "type": "image/jpeg", "form_factor": "narrow", "label": "The wheel, the map and the rhythm buttons on a phone"},
+                           {"src": "screenshot-wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "The wheel beside the map and the panel, side by side"}],
            "description": "The 5Rhythms wave on the wheels: plans, albums, Rhythm Massage and the Rhythms of Lovemaking, on a clock you start with the music.",
            "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                      {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
