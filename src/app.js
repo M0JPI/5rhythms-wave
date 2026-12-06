@@ -48,6 +48,9 @@ const INK = [232,230,226], STAR_GOLD = [240,192,72];
 const RINGS = {core:[0.17,0.43],part:[0.43,0.52],feeling:[0.52,0.61],season:[0.61,0.70],practice:[0.70,0.79],words:[0.79,1.0],shadow:[1.0,1.075]};
 const TINT = {core:0,part:0.12,feeling:0.28,season:0.42,practice:0.55,words:0.80,shadow:0.70};
 const CHAOS_RINGS = {core:[0,0],part:[1,0],feeling:[0,0.42],season:[1,0.40],practice:[0,0.70],shadow:[1,0.62]};
+// The breath cue (v11.0.51): one 14 s cycle for the wheel's brightness and the hub's circle together: in 4 s (up), hold 2 s,
+// out 6 s (down), hold 2 s. 0 is out and held, 1 is in and held.
+const breathB = t => { const p = t % 14; return p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : p < 6 ? 1 : p < 12 ? 0.5 + 0.5*Math.cos(Math.PI*(p - 6)/6) : 0; };
 const BREATH = {flowing:8,staccato:4,chaos:3,lyrical:6,stillness:12};
 const SOURCES_LINE = "Inner medicine wheel: Gabrielle Roth, Maps to Ecstasy (New World Library, 1989). Felt-sense sensations ring: inspired by Kelsey Blackwell, Decolonizing the Body (New Harbinger, 2023). Shadow ring: Gabrielle Roth, Body and Soul, New Dimensions interview with Michael Toms (program 2704, 1998). 5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching.";
 
@@ -237,7 +240,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.50";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.51";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -823,6 +826,7 @@ function respawn(i){
   const a = Math.random()*6.283, r = G.R*(1.05 + Math.random()*0.25);
   P.x[i] = G.cx + Math.sin(a)*r; P.y[i] = G.cy - Math.cos(a)*r; P.vx[i] = P.vy[i] = 0; P.life[i] = 1; P.hx[i] = Math.cos(a); P.hy[i] = Math.sin(a);
 }
+const EDGE = 6;   // px: a dot that reaches this near the canvas edge is let go, and fades out on the way (no smear along the edge)
 function stepParticles(dt, act, t, beat){
   if (!P.ready){ for (let i = 0; i < N; i++){ respawn(i); P.life[i] = Math.random(); } P.ready = true; }
   const R = G.R, cx = G.cx, cy = G.cy, level = 0.3, kick = 0.35, energy = 0.3 + level, sc = R/300;
@@ -857,7 +861,7 @@ function stepParticles(dt, act, t, beat){
       P.hx[i] = Math.cos(na); P.hy[i] = Math.sin(na); }
     P.ph[i] = (P.ph[i] + dt*6.283*(2 + Math.min(sp/sc, 400)/160)) % 6.283;
     P.life[i] -= dt*fade;
-    if (P.life[i] <= 0 || P.x[i] < -20 || P.x[i] > G.W + 20 || P.y[i] < -20 || P.y[i] > G.H + 20 || dist < R*0.95) respawn(i);
+    if (P.life[i] <= 0 || P.x[i] < EDGE || P.x[i] > G.W - EDGE || P.y[i] < EDGE || P.y[i] > G.H - EDGE || dist < R*0.95) respawn(i);   // never held against the screen's edge
   }
 }
 function drawSperm(ctx, x, y, hx, hy, ph, size, col, alpha){
@@ -967,8 +971,9 @@ function frame(ts){
   // once a quarter into their life; heads a little smaller against the wheel than the phone's first ones
   const spBase = tint(tint(col, 0.15), 0.5), spBright = 0.22 + 0.32*0.3 + 0.22*0.35;
   for (let i = 0; i < (sperm ? N : N_DOTS); i++){
-    const life = P.life[i], aBase = sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness);
-    if (sperm){ if (life <= 0.05) continue; const k = clamp(spBright*2.8*Math.min(1, life*4), 0, 1);
+    const life = P.life[i], ef = clamp(Math.min(P.x[i], G.W - P.x[i], P.y[i], G.H - P.y[i])/(EDGE + 30), 0, 1),
+      aBase = (sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness))*ef;
+    if (sperm){ if (life <= 0.05) continue; const k = clamp(spBright*2.8*Math.min(1, life*4), 0, 1)*ef;
       drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*1.25*G.R/430, css(spBase.map(c => c*k)), 1); continue; }
     ctx.globalAlpha = aBase*0.9; ctx.fillStyle = css(pc); ctx.beginPath(); ctx.arc(P.x[i], P.y[i], P.size[i]*1.6*G.R/300 + 0.6, 0, 2*Math.PI); ctx.fill();
   }
@@ -982,12 +987,12 @@ function frame(ts){
     ctx.save(); ctx.beginPath(); ctx.moveTo(zx, zy); ctx.arc(zx, zy, zR*1.1, rad(i*72 - 36 - 90), rad(i*72 + 36 - 90)); ctx.closePath(); ctx.clip();
     ctx.globalAlpha = a; put(Z ? Z.lit : G.wheel.lit); ctx.restore(); });
   // the breath cue: the wheel brightens as you breathe in (4 s) and dims as you breathe out (6 s)
-  if (S.breath[S.mode]){ const p = t % 10, b = p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : 0.5 + 0.5*Math.cos(Math.PI*(p - 4)/6);
+  if (S.breath[S.mode]){ const b = breathB(t);
     ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
   if (sperm && eggA > 0.01 && !Z){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
     drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, css(mix([246,244,240], col, 0.15)), 0.92*eggA); ctx.globalAlpha = 1; }
   // the hub: Breathe, and what the rhythm asks; drawn in its place on the zoomed wheel too (the old word fades out, then the new one in: never both)
-  const per = BREATH[key], br = 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
+  const per = BREATH[key], br = S.breath[S.mode] ? breathB(t) : 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
   for (let i = 6; i > 0; i--){ ctx.fillStyle = css(mix(BG, col, 0.10*(7 - i)/6)); ctx.beginPath(); ctx.arc(zx, zy, r0 + i*zR*0.006*(0.5 + br), 0, 2*Math.PI); ctx.fill(); }
   ctx.fillStyle = "rgb(246,244,240)"; ctx.beginPath(); ctx.arc(zx, zy, r0, 0, 2*Math.PI); ctx.fill();
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgb(40,40,46)";
@@ -1157,7 +1162,7 @@ function songsSheet(){
 }
 function menuSheet(){
   openSheet(`<h2>Settings</h2>
-    <button class="row" id="mBreath"><b>Breath cue: ${S.breath[S.mode] ? "on" : "off"}</b><span>In ${S.mode === "dance" ? "the dance" : S.mode}: the wheel brightens over 4 s as you breathe in, dims over 6 s out</span></button>
+    <button class="row" id="mBreath"><b>Breath cue: ${S.breath[S.mode] ? "on" : "off"}</b><span>In ${S.mode === "dance" ? "the dance" : S.mode}: the wheel and the centre breathe together: in 4 s, hold 2, out 6, hold 2</span></button>
     <div class="row"><b>${S.mode === "dance" ? "Free wave length" : "Session length without a plan"}</b><span class="seg">${(S.mode === "dance" ? [30,45,50,60,75] : [20,30,45,60]).map(m => `<button data-min="${m}" class="${(S.mode === "dance" ? S.freeMin : S.minutes) === m ? "on" : ""}">${m} min</button>`).join("")}</span></div>
     <button class="row" id="mFull"><b>Full screen</b><span>The buttons at the top hide; Back, or a swipe down from the top edge, or Esc leaves it (F with a keyboard)</span></button>
     <h3>How it works</h3>
@@ -1165,7 +1170,7 @@ function menuSheet(){
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a plan. The Lovemaking mode box at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on whatever plan is playing; it is on by default for a lovemaking plan.</p>
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a plan the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
     <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no plan, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the plan or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
-    <p class="d">With a keyboard: 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, E the next mode.</p>
+    <p class="d">With a keyboard: 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, S Spotify, E the next mode.</p>
     <p class="credits">5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching. Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec. The code and the spec are on <a href="https://github.com/M0JPI/5rhythms-wave" target="_blank" rel="noopener">GitHub ↗</a>.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>
     <button class="btn" id="mReload">Reset the app ↻</button>`, "", "", true);
@@ -1289,6 +1294,7 @@ function init(){
     else if (k === "Backspace") unmark(); else if (k === "0") clearMarks(); else if (k === " "){ e.preventDefault(); play(); }
     else if (k === "ArrowRight") skip(1); else if (k === "ArrowLeft") skip(-1);
     else if (k === "b" || k === "B"){ S.breath[S.mode] = !S.breath[S.mode]; save(); toast(`Breath cue ${S.breath[S.mode] ? "on" : "off"}`); }
+    else if (k === "s" || k === "S") openSpotify();
     else if (k === "e" || k === "E") setMode(MODES[(MODES.indexOf(S.mode) + 1) % 3]);
     else if (k === "f" || k === "F"){ if (document.fullscreenElement || S.focus){ S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); } else goFull(); }
   });

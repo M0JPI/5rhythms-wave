@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.50 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.51 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -28,6 +28,9 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **Roth's line in the Dance panel** (v11.0.46), as in the Windows app, after the query: Flowing and Stillness "If you don't hold on, you don't even have to let go." · Staccato and Lyrical "It takes a lot of discipline to be a free spirit." · Chaos "Chaos is the nature of the universe." Credited Gabrielle Roth · New Dimensions, 1998 (the interview the shadow ring comes from).
 - **The zoom takes in the body ring** (v11.0.48): zoomed on a sector's sensations, the view now runs from the body / heart / mind / soul / spirit ring (so its word, BODY for Flowing, shows) out to the shadow band. On Flowing, which sits upright, that ring's inner edge is the bottom edge of the screen; the other sectors are centred as before.
 - **Coming back from another app** (v11.0.49; the whole app from v11.0.50): after more than a second away, the app is held blank (`#app.veil`) until its size has stayed put for three frames, at most 0.8 s, then fades in over a quarter of a second. Whatever Android repaints or re-lays-out in pieces, such as the controls drawn at the top and then moved down, is never seen. A size change during the wait restarts the count. A quicker return (a notification pulled down) shows the last picture as before.
+- **The breath cue** (B, or ☰; v11.0.51) is one 14 s cycle shared by the wheel's brightness and the hub's centre circle (`breathB`): in 4 s (brightening, the circle growing), hold 2 s, out 6 s (dimming, shrinking), hold 2 s. With the cue off, the hub keeps its own period for the rhythm (Flowing 8 s, Staccato 4, Chaos 3, Lyrical 6, Stillness 12).
+- **No smears at the screen's edge** (v11.0.51): the particles fade out over their last 36 px before the wheel area's edge and are let go 6 px from it, so none are held against it (the Chaos and Staccato pull is toward a ring that lies off a narrow screen, which used to pile dots up along the edge).
+- **S opens Spotify** (v11.0.51), as the ↗ button does (with a keyboard; the keys list in ☰ names it).
 - **Full screen** (☰, or F with a keyboard) hides the top buttons; Back, a swipe down from the top edge, or Esc leaves it. On an iPhone, where a page can't go full screen, the buttons hide instead.
 - **Header:** the tabs Dance and Massage, **Albums ▾** and **Plans ▾** (gold, highlighted while one of theirs is playing), and ☰.
 - **Rhythm buttons:** 1 Flowing to 5 Stillness, each with its icon; Chaos's icon is lime on its button (the wheel keeps Chaos's own colour), and black on the striped button while it is selected (v11.0.24).
