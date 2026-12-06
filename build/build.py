@@ -2,10 +2,10 @@
 the service worker, version.json, the manifest and the icons. Run from the repo root: python3 build/build.py"""
 import base64, hashlib, json, os, re, shutil
 D = "_site"; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
-order = [l.strip() for l in open("plans/order.txt", encoding="utf-8") if l.strip()]
+order = [l.strip() for l in open("playlists/order.txt", encoding="utf-8") if l.strip()]
 parts = []
 for b in order:
-    t = open(f"plans/{b}", encoding="utf-8").read().replace("\r", "")
+    t = open(f"playlists/{b}", encoding="utf-8").read().replace("\r", "")
     assert "</script" not in t.lower(), b
     parts.append(f"=====FILE: {b}=====\n{t.strip()}\n")
 src = open("src/page.html", encoding="utf-8").read().replace("%%PLANS%%", "".join(parts)).replace("%%APP%%", open("src/app.js", encoding="utf-8").read())

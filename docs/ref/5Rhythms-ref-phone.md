@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.68 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.69 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -53,7 +53,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 
 ## Albums and Playlists
 
-**Plans are called playlists on screen** (v11.0.67): the button, its sheet ("Choose a playlist", Dance, Massage and Lovemaking playlists), the map's label ("playlist · name · song 2 of 8"), the footer ("From the playlist: …"), the pop-ups, ☰ and the welcome. The files are still `.wave.txt` wave playlists (in the repository's `plans/` folder), and the code still calls them plans; each one's Spotify playlist is its `spotify_playlist_url`.
+**Plans are called playlists on screen** (v11.0.67): the button, its sheet ("Choose a playlist", Dance, Massage and Lovemaking playlists), the map's label ("playlist · name · song 2 of 8"), the footer ("From the playlist: …"), the pop-ups, ☰ and the welcome. The files are still `.wave.txt` wave playlists (in the repository's `playlists/` folder), and the code still calls them plans; each one's Spotify playlist is its `spotify_playlist_url`.
 
 - **Albums** holds whole 5Rhythms waves in album order, each a built-in plan (rhythms from the track titles, Spotify's lengths and links from John's Exportify export): Initiation; Endless Wave Vol. 1 (voice-over, no voice-over) and Vol. 2 (High Energy, Serene), each counted as two albums for their two waves; Vol. 3; Tribe: Tsunami; and Avital Califa's Transitions. Left out: Bones, Trance, Waves, Tongues, Totem and Luna, whose tracks don't name their rhythms. Album files are `Album <name>.wave.txt`, with `spotify_album_url` and, for a wave that starts mid-album, `spotify_album_start` (the track number).
 - **Playlists** (the plans) holds John's plans, built in, grouped by kind (dance, massage, lovemaking), and loads a `.wave.txt` from the device. Plans use the Windows app's plan file ("Plan file" in `ref/5Rhythms-ref-app.md`), so one plan serves both apps.
@@ -91,7 +91,7 @@ The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 | Path | What |
 |---|---|
 | `src/app.js`, `src/page.html` | the app: all its code, and the page with its styles; the build puts the plans and the code into the page |
-| `plans/` | the built-in plans and albums (`.wave.txt`, playlist links already added), in build order in `plans/order.txt` |
+| `playlists/` | the built-in wave playlists and albums (`.wave.txt`, Spotify links already added), in build order in `playlists/order.txt` (the folder was `plans/` until v11.0.69) |
 | `static/` | the icons (192, 512, maskable 512, Apple touch) |
 | `docs/` | the public copy of the spec: the core and the reference docs (see below) |
 | `build/build.py` | makes `_site/`: `index.html` (one file: page, code and plans), `sw.js`, `version.json`, `manifest.webmanifest`, the icons |
@@ -100,8 +100,8 @@ The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening.
 | `build/public_docs.py` | makes `docs/` from the spec's master copies |
 | `.github/workflows/deploy.yml` | on each push to main: build, test, Lighthouse, then deploy to GitHub Pages (Source: GitHub Actions); a failing build never reaches the phone |
 
-**To change the app:** clone the repository, edit `src/` (or `plans/`), run `python3 build/build.py` and `python3 build/test.py`, raise `APP_VERSION` with the spec, and push. Watch the run under the repository's Actions tab: a green tick means it is live. Check a visual change in headless screenshots at phone sizes (412×891 portrait, 891×412 landscape) before pushing.
+**To change the app:** clone the repository, edit `src/` (or `playlists/`), run `python3 build/build.py` and `python3 build/test.py`, raise `APP_VERSION` with the spec, and push. Watch the run under the repository's Actions tab: a green tick means it is live. Check a visual change in headless screenshots at phone sizes (412×891 portrait, 891×412 landscape) before pushing.
 
-**Plans:** a new plan file goes in `plans/` and its name in `plans/order.txt`; a lovemaking plan needs `shape: lovemaking` in its header, a massage plan `shape: massage`; an album file's name starts `Album `.
+**Playlists:** a new wave playlist file goes in `playlists/` and its name in `playlists/order.txt`; a lovemaking plan needs `shape: lovemaking` in its header, a massage plan `shape: massage`; an album file's name starts `Album `.
 
 **Older copies** (5 Dec 2026, not kept current): a private artifact page (https://claude.ai/artifact/7A2ehSNhSsPZHwj4eyJzcs) and the offline file `5Rhythms Wave phone.html`. The GitHub site is the one to use.
