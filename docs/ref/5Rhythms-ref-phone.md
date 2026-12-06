@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.67 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.68 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -53,7 +53,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 
 ## Albums and Playlists
 
-**Plans are called playlists on screen** (v11.0.67): the button, its sheet ("Choose a playlist", Dance, Massage and Lovemaking playlists), the map's label ("playlist · name · song 2 of 8"), the footer ("From the playlist: …"), the pop-ups, ☰ and the welcome. The files are still wave plans (`.wave.txt`, the `plans/` folder in the repository), and the code still calls them plans; each one's Spotify playlist is its `spotify_playlist_url`.
+**Plans are called playlists on screen** (v11.0.67): the button, its sheet ("Choose a playlist", Dance, Massage and Lovemaking playlists), the map's label ("playlist · name · song 2 of 8"), the footer ("From the playlist: …"), the pop-ups, ☰ and the welcome. The files are still `.wave.txt` wave playlists (in the repository's `plans/` folder), and the code still calls them plans; each one's Spotify playlist is its `spotify_playlist_url`.
 
 - **Albums** holds whole 5Rhythms waves in album order, each a built-in plan (rhythms from the track titles, Spotify's lengths and links from John's Exportify export): Initiation; Endless Wave Vol. 1 (voice-over, no voice-over) and Vol. 2 (High Energy, Serene), each counted as two albums for their two waves; Vol. 3; Tribe: Tsunami; and Avital Califa's Transitions. Left out: Bones, Trance, Waves, Tongues, Totem and Luna, whose tracks don't name their rhythms. Album files are `Album <name>.wave.txt`, with `spotify_album_url` and, for a wave that starts mid-album, `spotify_album_start` (the track number).
 - **Playlists** (the plans) holds John's plans, built in, grouped by kind (dance, massage, lovemaking), and loads a `.wave.txt` from the device. Plans use the Windows app's plan file ("Plan file" in `ref/5Rhythms-ref-app.md`), so one plan serves both apps.
