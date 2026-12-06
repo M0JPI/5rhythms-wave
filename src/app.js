@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.55";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.56";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -964,9 +964,9 @@ function frame(ts){
   // the egg (lovemaking, Stillness): fades in and out over 2 s, never moves
   const eggT = S.mode === "lovemaking" && key === "stillness" ? 1 : 0; eggA += (eggT - eggA)*Math.min(1, dt/0.7);
   if (eggA > 0.01 && !Z){ ctx.globalAlpha = eggA; const s = G.egg.width/d; ctx.drawImage(G.egg, G.cx - s/2, G.cy - s/2, s, s); ctx.globalAlpha = 1; }
-  // the particles, behind the wheel in every mode (v11.0.21; resting while zoomed in)
+  // the particles, behind the wheel in every mode (v11.0.21), moving on while zoomed in too (v11.0.56)
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
-  if (!Z){
+  {
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
   // the sperm as on Windows (visual._sperm): all 600, pale (the rhythm's colour lightened twice), solid, at full colour
   // once a quarter into their life; heads a little smaller against the wheel than the phone's first ones
