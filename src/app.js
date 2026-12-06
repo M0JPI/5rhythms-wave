@@ -106,7 +106,7 @@ const LOVE_QUOTES = {flowing:"“A leisurely interplay of flowing rhythms.”", 
   chaos:"“Surrender to the energy, let it take over.”", lyrical:"“We take each other in, honoring and cherishing anew.”", stillness:"“Blissful, fulfilled stillness.”"};
 const LOVE_CREDIT = "GABRIELLE ROTH · MAPS TO ECSTASY, 1989";
 // Roth's line in the dance panel, as in the Windows app (New Dimensions interview, 1998)
-const DANCE_QUOTES = {flowing:"“If you don’t hold on, you don’t even have to let go.”", staccato:"“the ‘nice normal neutral neurotic’, you know, just holding everything together, holding on…” “It takes a lot of discipline to be a free spirit.”",
+const DANCE_QUOTES = {flowing:"“If you don’t hold on, you don’t even have to let go.”", staccato:"“the levels of the ‘nice normal neutral neurotic’, you know, just holding everything together, holding on, and containing many or all levels of being…” “It takes a lot of discipline to be a free spirit.”",
   chaos:"“Chaos is the nature of the universe.”", lyrical:"“It takes a lot of discipline to be a free spirit.”", stillness:"“If you don’t hold on, you don’t even have to let go.”"};
 const DANCE_CREDIT = "GABRIELLE ROTH · NEW DIMENSIONS, 1998";
 const STACCATO_CREDIT = "GABRIELLE ROTH · NEW DIMENSIONS, 1981 & 1998";
@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.53";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.54";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
