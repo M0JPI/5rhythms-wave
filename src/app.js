@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.52";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.53";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1070,7 +1070,7 @@ function panelHTML(key, step, part){
       <h3>The shadow · the way back</h3><p class="t" style="color:#d68096">${esc(rh.shadow.join(" · "))}</p><p class="d">${esc(rh.way_back)}</p>
       <h3>Where the feelings move</h3><p class="d">${esc(rh.feeling_note)}</p>
       <h3>A query to hold</h3><p class="q" style="color:${q}">${esc(rh.query)}</p>
-      <p class="quote">${esc(DANCE_QUOTES[key])}<br><span>${esc(key === "staccato" ? STACCATO_CREDIT : DANCE_CREDIT)}</span></p>${credits}`;
+      <p class="quote">${esc(DANCE_QUOTES[key]).replace("nice normal neutral neurotic", "<b>nice normal neutral neurotic</b>")}<br><span>${esc(key === "staccato" ? STACCATO_CREDIT : DANCE_CREDIT)}</span></p>${credits}`;
   }
   if (S.mode === "lovemaking"){
     const [title, text, wave, room, query] = LOVE[key];
