@@ -75,8 +75,11 @@ body.fs #hdr{display:none}
 #panel .q{font:italic 17px Georgia,"Noto Serif",serif}
 #panel .head{font:italic 13px Georgia,"Noto Serif",serif;color:var(--gold);margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}
-.chips span{font-size:10.5px;letter-spacing:.14em;padding:4px 7px;border-radius:6px;background:var(--bg2);color:var(--faint)}
-.chips span.on{background:#e8ba60;color:#1b1208;font-weight:600}
+.chips span,.chips button{font:inherit;font-size:10.5px;letter-spacing:.14em;padding:4px 7px;border-radius:6px;border:0;background:var(--bg2);color:var(--faint)}
+.chips span.on,.chips button.on{background:#e8ba60;color:#1b1208;font-weight:600}
+.chips button{padding:8px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.chips button:not(.on):not(:disabled):active{background:#3a2c14;color:#e8ba60}
+.chips button:disabled{opacity:.4;cursor:default}
 #panel .star{display:flex;align-items:center;gap:8px;color:#f0c048;font-size:14px}
 #panel .star canvas{width:26px;height:26px;flex:none}
 #panel .quote{font:italic 16px Georgia,"Noto Serif",serif;margin-top:16px}

@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.59";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.60";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1057,6 +1057,22 @@ function refreshUI(force){
   panelKey = pk; $("panel").innerHTML = panelHTML(key, step, part); labels();
 }
 function chipsHTML(list, on){ return `<div class="chips">${list.map((c,i) => `<span class="${i === on ? "on" : ""}">${esc(c)}</span>`).join("")}</div>`; }
+// the massage body parts are buttons (v11.0.60): tap one to go to that step. A plan that never reaches a part leaves it dim.
+function stepChipsHTML(on){
+  const p = curPlan(), st = p ? planSteps(p) : null;
+  return `<div class="chips">${MASSAGE_STEP_CAPS.map((c,i) => { const has = !st || st.some(x => x[1] === i);
+    return `<button type="button" data-step="${i}" class="${i === on ? "on" : ""}"${has ? "" : " disabled"}${i === on ? ' aria-current="step"' : ""}>${esc(c)}</button>`; }).join("")}</div>`;
+}
+function gotoStep(n){             // massage: the session moves to the start of step n (as ◀ and ▶ move by one)
+  const t = T(), L = length(), el = sessTime(), p = curPlan();
+  let f;
+  if (p){ const hit = planSteps(p).find(x => x[1] === n); if (!hit){ toast(`This plan has no ${MASSAGE_STEP_CAPS[n].toLowerCase()} step`); return; } f = hit[0]; }
+  else f = stepStart(n);
+  const nw = Math.min(L, f * L + 0.05);      // a hair past the boundary, so rounding can never leave it on the step before
+  if (p){ const i = musicSong(); if (t.offSong !== i){ t.offset = 0; t.offSong = i; } t.offset += nw - el; }
+  else setClock(nw);
+  save(); refreshUI(true);
+}
 function panelHTML(key, step, part){
   const rh = BY[key], c = css(tint(rh.colour, 0.3)), q = css(tint(rh.colour, 0.45));
   const name = `<h2 style="color:${css(tint(rh.colour, 0.2))}"><canvas class="gl" data-k="${key}" width="40" height="40"></canvas>`;
@@ -1082,7 +1098,7 @@ function panelHTML(key, step, part){
       <p class="quote">${esc(LOVE_QUOTES[key])}<br><span>${esc(LOVE_CREDIT)}</span></p><p class="consent">${esc(LOVE_FOOT)}</p>${credits}`;
   }
   const hands = MASSAGE_HANDS[key], ess = MASSAGE_ESSENTIALS[MASSAGE_STEP_ESSENTIAL[step]];
-  return `<p class="head">${esc(TITLES.massage)}</p>${chipsHTML(MASSAGE_STEP_CAPS, step)}
+  return `<p class="head">${esc(TITLES.massage)}</p>${stepChipsHTML(step)}
     <h2 style="color:${css(GOLD)}">${step + 1} · ${esc(MASSAGE_STEPS[step][0])}</h2><p>${esc(MASSAGE_STEPS[step][1])}</p>
     <h3>Under the hands · ${rh.name}</h3><p class="t" style="color:${c}"><canvas class="gl" data-k="${key}" width="40" height="40"></canvas>${esc(hands[0])}</p>
     <p class="d">${esc(hands[1].charAt(0).toUpperCase() + hands[1].slice(1))}${part ? `. Now: ${esc(part)}.` : "."}</p>
@@ -1257,6 +1273,7 @@ function init(){
   $("plansBtn").onclick = plansSheet; $("menuBtn").onclick = menuSheet; $("songsBtn").onclick = () => { try { localStorage.setItem("5rw:songsUsed", "1"); } catch (e) {} $("songsBtn").classList.add("used"); songsSheet(); };
   try { if (localStorage.getItem("5rw:songsUsed")) $("songsBtn").classList.add("used"); } catch (e) {}
   $("play").onclick = () => play(); $("prev").onclick = follow(() => skip(-1)); $("next").onclick = follow(() => skip(1));
+  $("panel").addEventListener("click", e => { const b = e.target.closest(".chips button[data-step]"); if (b && !b.disabled && S.mode === "massage") follow(gotoStep)(+b.dataset.step); });
   $("stage").addEventListener("click", stageTap);
   $("fsExit").onclick = () => { S.focus = false; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); applyFs(); };
   $("restart").onclick = follow(restart); $("zero").onclick = openSpotify;

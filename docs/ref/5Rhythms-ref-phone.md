@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.59 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.60 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -42,7 +42,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 ## Modes
 
 - **The dance.** Without a plan it is the **free wave** on the map: 30 minutes by default (30, 45, 50, 60 or 75 in ☰), in five equal bands, Flowing to Stillness; ▶ starts it, 1–5 say the rhythm, and each band fills as its rhythm is danced, to its share of the length (Flowing, Staccato and Chaos 20%, Lyrical 15%, Stillness 25%); past its share the dot waits at the band's end and the label says "+3 min in Staccato". On a plan, the wave is the plan's, song by song.
-- **Rhythm Massage** (its tab): the route of the hands, as in the Windows app, on its own clock or on a massage plan; it starts at step 1 when entered.
+- **Rhythm Massage** (its tab): the route of the hands, as in the Windows app, on its own clock or on a massage plan; it starts at step 1 when entered. **The body parts are buttons** (v11.0.60): FEET, LEGS, BACK, NECK, FRONT and BELLY above the panel's text; a tap goes to the start of that step, on the free route or a plan (the song's music is not moved, as with ▏◀ and ▶▏); a part a plan never reaches is dim and says so when tapped.
 - **The Rhythms of Lovemaking** is a switch on the dance, not a tab: the **Lovemaking mode** checkbox at the foot of Albums and Plans puts the egg, the sperm and the lovemaking panel on the plan playing, sharing its plan and clock. A lovemaking plan (`shape: lovemaking`) turns it on; any other plan or album opens in the dance.
 - **▏◀ and ▶▏ always do something** (v11.0.36): in the free wave, with no plan, they step the rhythm as 1–5 do (Flowing to Stillness; at an end a pop-up says so); at the first or last step of massage or lovemaking a pop-up says so; and otherwise they move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes, as Windows v10.3).
 - **Lovemaking's Stillness** (v11.0.14): the sperm turn to point inward, at the wheel and the egg, while they drift round it (turning smoothly, as in the Windows app's encounter modes).
