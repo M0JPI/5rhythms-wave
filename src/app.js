@@ -52,7 +52,7 @@ const CHAOS_RINGS = {core:[0,0],part:[1,0],feeling:[0,0.42],season:[1,0.40],prac
 // out 6 s (down), hold 2 s. 0 is out and held, 1 is in and held.
 const breathB = t => { const p = t % 14; return p < 4 ? 0.5 - 0.5*Math.cos(Math.PI*p/4) : p < 6 ? 1 : p < 12 ? 0.5 + 0.5*Math.cos(Math.PI*(p - 6)/6) : 0; };
 const BREATH = {flowing:8,staccato:4,chaos:3,lyrical:6,stillness:12};
-const SOURCES_LINE = "Inner medicine wheel: Gabrielle Roth, Maps to Ecstasy (New World Library, 1989). Felt-sense sensations ring: inspired by Kelsey Blackwell, Decolonizing the Body (New Harbinger, 2023). Shadow ring: Gabrielle Roth, Body and Soul, New Dimensions interview with Michael Toms (program 2704, 1998). 5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching.";
+const SOURCES_LINE = "Inner medicine wheel: Gabrielle Roth, Maps to Ecstasy (New World Library, 1989). Felt-sense sensations ring: inspired by Kelsey Blackwell, Decolonizing the Body (New Harbinger, 2023). Shadow ring: Gabrielle Roth, Body and Soul, New Dimensions interview with Michael Toms (program 2704, 1998). Staccato line: Gabrielle Roth, New Dimensions interview with Justine Willis Toms (episode 1598). 5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching.";
 
 // ------------------------------------------------------------------ massage and lovemaking (wave5/session.py)
 const MASSAGE_ROUTE = [
@@ -106,9 +106,10 @@ const LOVE_QUOTES = {flowing:"“A leisurely interplay of flowing rhythms.”", 
   chaos:"“Surrender to the energy, let it take over.”", lyrical:"“We take each other in, honoring and cherishing anew.”", stillness:"“Blissful, fulfilled stillness.”"};
 const LOVE_CREDIT = "GABRIELLE ROTH · MAPS TO ECSTASY, 1989";
 // Roth's line in the dance panel, as in the Windows app (New Dimensions interview, 1998)
-const DANCE_QUOTES = {flowing:"“If you don’t hold on, you don’t even have to let go.”", staccato:"“It takes a lot of discipline to be a free spirit.”",
+const DANCE_QUOTES = {flowing:"“If you don’t hold on, you don’t even have to let go.”", staccato:"“the ‘nice normal neutral neurotic’, you know, just holding everything together, holding on…” “It takes a lot of discipline to be a free spirit.”",
   chaos:"“Chaos is the nature of the universe.”", lyrical:"“It takes a lot of discipline to be a free spirit.”", stillness:"“If you don’t hold on, you don’t even have to let go.”"};
 const DANCE_CREDIT = "GABRIELLE ROTH · NEW DIMENSIONS, 1998";
+const STACCATO_CREDIT = "GABRIELLE ROTH · NEW DIMENSIONS, 1981 & 1998";
 const LOVE_FOOT = "Consent stays live in every rhythm. A word or a tap ends everything; nobody has to reach a peak. Any genders, any bodies, partnered or alone.";
 const TITLES = {massage:"Rhythm Massage · healing with the hands",lovemaking:"The Rhythms of Lovemaking · the Roth Rhythm Method"};
 const MAP_LABELS = {massage:"the route of the hands",lovemaking:"Roth's wave"};
@@ -240,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.51";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.52";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1069,7 +1070,7 @@ function panelHTML(key, step, part){
       <h3>The shadow · the way back</h3><p class="t" style="color:#d68096">${esc(rh.shadow.join(" · "))}</p><p class="d">${esc(rh.way_back)}</p>
       <h3>Where the feelings move</h3><p class="d">${esc(rh.feeling_note)}</p>
       <h3>A query to hold</h3><p class="q" style="color:${q}">${esc(rh.query)}</p>
-      <p class="quote">${esc(DANCE_QUOTES[key])}<br><span>${esc(DANCE_CREDIT)}</span></p>${credits}`;
+      <p class="quote">${esc(DANCE_QUOTES[key])}<br><span>${esc(key === "staccato" ? STACCATO_CREDIT : DANCE_CREDIT)}</span></p>${credits}`;
   }
   if (S.mode === "lovemaking"){
     const [title, text, wave, room, query] = LOVE[key];
