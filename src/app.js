@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.69";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.70";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -364,11 +364,11 @@ function play(on){
 function mark(key){
   const p = curPlan(), t = T();
   if (S.mode === "dance"){
-    if (!p){ t.manual = key; toast(`${BY[key].name} on the free wave (not kept)`); save(); refreshUI(true); return; }
+    if (!p){ t.manual = key; toast(`${BY[key].name} on the free wave`); save(); refreshUI(true); return; }
     const el = Math.min(clockTime(), p.total - 0.01), s = p.songs[songAt(p, el)], pos = el - s.start, k = trackKey(s);
     const ms = (MARKS[k] || []).filter(m => m[0] < pos - 0.5); ms.push([Math.round(pos*10)/10, key]);
     MARKS[k] = ms;
-    toast(`${BY[key].name} from ${fmtClock(pos)} in ${s.title} (not kept)`);
+    toast(`${BY[key].name} from ${fmtClock(pos)} in ${s.title}`);
   } else {
     const el = sessTime(); t.marks = t.marks.filter(m => m[0] < el - 0.5); t.marks.push([el, key]);
     toast(`${BY[key].name}: your mark (this session only)`);

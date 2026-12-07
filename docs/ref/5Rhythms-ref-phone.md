@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.69 · 6 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.0.70 · 7 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -62,7 +62,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 
 ## Marks
 
-Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or the free wave, and in the sessions last only while the app is open. Nothing is saved or exported; marks saved by earlier versions are deleted on start.
+Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or the free wave, and in the sessions last only while the app is open. Nothing is saved or exported; marks saved by earlier versions are deleted on start. The mark pop-ups ("Staccato on the free wave", "Chaos from 2:10 in <song>") don't say so (v11.0.70).
 
 ## ☰ (settings)
 

@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.69 · 6 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.70 · 7 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -543,6 +543,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.67 | Web app: plans are called playlists on screen (the Playlists ▾ button, its sheet, the map label, the footer, pop-ups, ☰, the welcome, the install text); the files stay wave plans. Backlog W4 Windows app: plans become playlists, with the `data\plans` folder |
 | v11.0.68 | Doc only: "wave plan" becomes "wave playlist" throughout the spec (history rows and the Windows app's footer text as it is now left alone); W4's open question settled; ref detector doc to 11.0.68; web app 11.0.68 |
 | v11.0.69 | The repository's `plans/` folder is now `playlists/` (build, sync script and docs follow; the built site is unchanged); doc fix: "a wave planned" had become "a wave playlistned" in v11.0.68; web app 11.0.69 |
+| v11.0.70 | Web app: the pop-ups for a mark ("Staccato on the free wave", "Chaos from 2:10 in <song>") no longer say "(not kept)"; marks are still never kept |
 | v11.0.58 | Web app: the soft glow in the rhythm's colour behind the wheel is gone altogether; the particles do its job |
 | v11.0.57 | Web app: in the sensations zoom the glow behind the wheel is smaller and fainter, so more particles show, and Flowing's view runs in to the top of the hub |
 | v11.0.56 | Web app: the particles keep moving while the sensations are zoomed in, instead of resting |
