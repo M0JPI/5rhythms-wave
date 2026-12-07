@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.70";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.71";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -353,7 +353,9 @@ function currentKey(){ return S.mode === "dance" ? danceNow() : sessionNow(); }
 
 // ------------------------------------------------------------------ actions (the keys)
 function toast(msg){ const el = $("toast"), r = $("stage").getBoundingClientRect(); el.textContent = msg;
-  el.style.left = (r.left + r.width/2) + "px"; el.style.top = (r.top + 8) + "px"; el.style.maxWidth = Math.max(220, r.width - 24) + "px"; el.classList.add("on"); clearTimeout(toast.t);
+  const vw = document.documentElement.clientWidth; el.style.maxWidth = Math.min(vw * 0.92, Math.max(300, r.width - 24)) + "px";
+  el.style.left = "0px"; const hw = el.offsetWidth / 2, mid = Math.min(Math.max(r.left + r.width/2, hw + 8), vw - hw - 8);   // wide enough for "Staccato on the free wave" on one line, kept on screen (v11.0.71)
+  el.style.left = mid + "px"; el.style.top = (r.top + 8) + "px"; el.classList.add("on"); clearTimeout(toast.t);
   toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
 function play(on){
   const t = T(); if (on === undefined) on = !t.running;
