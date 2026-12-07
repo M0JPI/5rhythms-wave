@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.72 · 7 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.0.73 · 7 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -546,6 +546,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.70 | Web app: the pop-ups for a mark ("Staccato on the free wave", "Chaos from 2:10 in <song>") no longer say "(not kept)"; marks are still never kept |
 | v11.0.71 | Web app: the pop-ups are wide enough for a short message such as "Staccato on the free wave" or "Stillness on the free wave" to stay on one line, even beside a narrow wheel; they stay on screen |
 | v11.0.72 | Web app: zoomed in on the rhythm showing, when the clock (or a plan) moves the wave to the next rhythm the zoom moves to that rhythm's sensations, still zoomed in |
+| v11.0.73 | Web app: the scroll bars (the panel, the sheets) are purple, a light thumb (#a98bd0) on a dark track (#241731), 5.6:1 against the track, above the 3:1 WCAG asks of an interface part |
 | v11.0.58 | Web app: the soft glow in the rhythm's colour behind the wheel is gone altogether; the particles do its job |
 | v11.0.57 | Web app: in the sensations zoom the glow behind the wheel is smaller and fainter, so more particles show, and Flowing's view runs in to the top of the hub |
 | v11.0.56 | Web app: the particles keep moving while the sensations are zoomed in, instead of resting |
