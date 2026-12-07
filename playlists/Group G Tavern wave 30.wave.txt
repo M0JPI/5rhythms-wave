@@ -3,12 +3,13 @@
 # like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
 
 kind:             wave_plan
-version:          1
+version:          2
 name:             Group G Tavern wave 30
 created_by:       Claude.ai
 spotify_playlist: 5R · Group G Tavern wave 30
-total_seconds:    1820.6
+total_seconds:    1866.5
 gaps:
+  - Version 2: May It Be is 4:17 (was 3:31), so the plan is 31:07 in all; the shares below are for version 1 (30:20), Lyrical now about 14% and the others a little lower
   - Plan check, by my count: 30:20 in all; Flowing 25.8%, Staccato 19.7%, Chaos 19.6%, Lyrical 11.6%, Stillness 23.3% (targets 20/20/20/15/25: Flowing 6 points over, Lyrical 3 under, the rest within 2)
   - No song is in Group G, wave 1, wave 2, Our Quaker Wave or any other plan, and no artist appears twice; every song is one you haven't marked yet, so each mark you make adds a new Group G label
   - Every rhythm here is a cultural tag (0.35 to 0.55), not a mark or a title: treat the order as a guess to be marked, and press 1-5 rather than Enter where you are sure
@@ -85,7 +86,7 @@ gaps:
   title:       May It Be
   artist:      Enya
   album:       May It Be
-  duration:    3:31.1
+  duration:    4:17
   segments:    lyrical
   confidence:  0.55
   borrowed:    no
