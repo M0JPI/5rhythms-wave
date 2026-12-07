@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.0.71";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.0.72";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -780,7 +780,7 @@ function buildWheel(state, z){
 }
 // Zoom (v11.0.12): a tap on a sector's sensations or shadow band shows that sector's outer bands filling the stage;
 // any tap goes back. The zoomed wheel is drawn sharp at its own size (dim and lit, as the wheel), never scaled up.
-let Z = null;
+let Z = null, zSeen = -1;
 function makeZoom(i){
   const pts = [];
   // from the body / heart / mind / soul / spirit ring (so its word shows) out to the shadow band; for Flowing, upright, that ring's
@@ -958,6 +958,9 @@ function frame(ts){
   if (NEED.rebuild){ NEED.rebuild = NEED.layout = false; redrawAll(); }
   else if (NEED.layout){ NEED.layout = false; const st = $("stage"); if (Math.abs(st.clientHeight - G.H) > 1 || Math.abs(st.clientWidth - G.W) > 1 || G.dpr !== dprNow()) layout(); }
   const [key] = currentKey();
+  { const ki = KEYS.indexOf(key);   // zoomed in on the rhythm showing: when the clock moves the wave on, the zoom moves to the next rhythm's sensations (v11.0.72)
+    if (Z && zSeen === Z.i && ki >= 0 && ki !== Z.i) Z = makeZoom(ki);
+    zSeen = ki; }
   if (S.mode === "dance" && !curPlan()){ const tt = T(), c = clockTime();
     if (tt.running && tt.lastClk != null && c > tt.lastClk) tt.spent[key] = (tt.spent[key] || 0) + (c - tt.lastClk);
     tt.lastClk = tt.running ? c : null; }
