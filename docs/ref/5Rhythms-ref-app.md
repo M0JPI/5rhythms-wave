@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.1 · 8 December 2026 (the version this doc last changed in). One of four reference docs of the spec, this one for the Windows app (its plan file serves the phone app too); its core, `5Rhythms-app-spec.md`, is read first, and its Part 4 index says which doc holds each section named in quotes. Here, as in the core, "this doc" means the spec. This one: how the app chooses the rhythm and draws the map, and the files it keeps (plans, feedback, free waves, the track library, track names), John's Spotify playlist exports, with the borrowing rules: for planning, tagging and what to collect next.
+Version 11.2 · 8 December 2026 (the version this doc last changed in). One of four reference docs of the spec, this one for the Windows app (its plan file serves the phone app too); its core, `5Rhythms-app-spec.md`, is read first, and its Part 4 index says which doc holds each section named in quotes. Here, as in the core, "this doc" means the spec. This one: how the app chooses the rhythm and draws the map, and the files it keeps (plans, feedback, free waves, the track library, track names), John's Spotify playlist exports, with the borrowing rules: for planning, tagging and what to collect next.
 
 ## How the app chooses the rhythm
 
@@ -124,7 +124,7 @@ name:             69 Love Songs wave 1
 created_by:       Claude.ai
 spotify_playlist: 69 Love Songs wave 1
 home_album:       69 Love Songs
-spotify_playlist_url: (optional, v11.0.1) the playlist's link: the phone app's ↗ opens it; the Windows app reads it as text and ignores it
+spotify_playlist_url: (optional, v11.0.1) the playlist's link: the phone app's ↗ opens it, and from v11.2 the Windows app's S and Spotify button (after `spotify_album_url`, before the first song's `spotify_uri`)
 spotify_album_url:   (optional, album waves) the album's link; spotify_album_start: the track it starts at
 shape:            (optional, v10.0) massage or lovemaking: the plan check uses that session's shares,
                   and from v10.1 that session follows the plan while it plays
