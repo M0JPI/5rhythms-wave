@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.2 · 8 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
+Version 11.2.1 · 8 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library (a copy ships in the app ZIP); the detail is in four reference docs (Part 4). A public copy is in the phone app's repository, `docs/` ("Editing this doc": saving). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -551,6 +551,7 @@ Detail lives in the section that describes what the app does now; "Old Test logs
 | v11.0.71 | Web app: the pop-ups are wide enough for a short message such as "Staccato on the free wave" or "Stillness on the free wave" to stay on one line, even beside a narrow wheel; they stay on screen |
 | v11.0.72 | Web app: zoomed in on the rhythm showing, when the clock (or a plan) moves the wave to the next rhythm the zoom moves to that rhythm's sensations, still zoomed in |
 | v11.0.73 | Web app: the scroll bars (the panel, the sheets) are purple, a light thumb (#a98bd0) on a dark track (#241731), 5.6:1 against the track, above the 3:1 WCAG asks of an interface part |
+| v11.2.1 | Web app: the sperm drawn as S5's option 2 (an oval head with a pale rim and a lighter cap, a long tapering tail); ref phone doc to 11.2.1 |
 | v11.2 | Windows app v11.2: S and a Spotify button open the playlist in Spotify (S6, W2); Z or a click zooms into a sector's sensations (S10); I chooses the particles per mode; massage's body parts are buttons and each step and lovemaking rhythm has its own line (S3, S4); the rating as stars with the vocals cue (S11); the chosen Chaos name bold; the floating words never overlap; S5's options sent to John; ref app and code docs to 11.2; web app 11.2 (number only) |
 | v11.1 | Windows app v11.1 (from v10.4): L4 and W4, the data folders renamed (`data\playlists`, `data\free-waves`, moved on first start) and plans called playlists on screen (the footer says "From the playlist"; the Test box's word is "list"); S7 the Chaos button as in the web app; S8 Staccato's and Lyrical's Roth lines, credits and sources as in the web app, the quote wrapped; S9 the wheel's words sized and placed as in the web app; all three ref docs to 11.1; web app 11.1 (number only) |
 | v11.0.58 | Web app: the soft glow in the rhythm's colour behind the wheel is gone altogether; the particles do its job |

@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.73 · 7 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.2.1 · 8 December 2026 (the version this doc last changed in). Part of the spec: the core, `5Rhythms-app-spec.md`, says what both apps do; this doc holds the phone app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -49,7 +49,7 @@ A web app can't play Spotify itself: Spotify's own player for web pages needs a 
 - **The Rhythms of Lovemaking** is a switch on the dance, not a tab: the **Lovemaking mode** checkbox at the foot of Albums and Playlists puts the egg, the sperm and the lovemaking panel on the plan playing, sharing its plan and clock. A lovemaking plan (`shape: lovemaking`) turns it on; any other plan or album opens in the dance.
 - **▏◀ and ▶▏ always do something** (v11.0.36): in the free wave, with no plan, they step the rhythm as 1–5 do (Flowing to Stillness; at an end a pop-up says so); at the first or last step of massage or lovemaking a pop-up says so; and otherwise they move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a plan, until the song changes, as Windows v10.3).
 - **Lovemaking's Stillness** (v11.0.14): the sperm turn to point inward, at the wheel and the egg, while they drift round it (turning smoothly, as in the Windows app's encounter modes).
-- **The sperm** (lovemaking; v11.0.20, as the Windows app's `visual._sperm`): 600 of them (the dance shows 240 dots), pale (the rhythm's colour lightened twice), solid, full colour once a quarter into their life, heads made of two circles. **Lyrical** moves them exactly as the Windows app does (a steady rise, a wide floating sway, a weak pull to a ring at 1.3 R; v11.0.19), at the Windows pace for the wheel's size (its forces are in pixels on a wheel of about 650 px radius); v11.0.15–v11.0.18 tried other paths and were taken back.
+- **The sperm** (lovemaking; v11.0.20, as the Windows app's `visual._sperm`): 600 of them (the dance shows 240 dots), pale (the rhythm's colour lightened twice), full colour once a quarter into their life; from v11.2.1 (S5, option 2, as the Windows app's) drawn as in a micrograph: an oval head (2.6 by 1.7 of the particle's size) with a pale rim and a lighter cap at its front, and a tail about ten times the head's length, wider at its midpiece, that tapers and fades towards its tip, in four pieces (`drawSperm`). **Lyrical** moves them exactly as the Windows app does (a steady rise, a wide floating sway, a weak pull to a ring at 1.3 R; v11.0.19), at the Windows pace for the wheel's size (its forces are in pixels on a wheel of about 650 px radius); v11.0.15–v11.0.18 tried other paths and were taken back.
 - **The breath cue** (☰): the wheel brightens over 4 s as you breathe in and dims over 6 s out; on in massage by default.
 
 ## Albums and Playlists

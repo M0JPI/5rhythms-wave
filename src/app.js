@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.2";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.2.1";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -876,16 +876,23 @@ function stepParticles(dt, act, t, beat){
     if (P.life[i] <= 0 || P.x[i] < EDGE || P.x[i] > G.W - EDGE || P.y[i] < EDGE || P.y[i] > G.H - EDGE || dist < R*0.95) respawn(i);   // never held against the screen's edge
   }
 }
+// the sperm (v11.2.1, S5 option 2, as Windows): a micrograph look: an oval head with a pale rim and a lighter cap at
+// the front, and a long tail (about ten times the head) that tapers and fades towards its tip; col is [r,g,b]
 function drawSperm(ctx, x, y, hx, hy, ph, size, col, alpha){
-  const rr = 2.3*size, len = 15*size, amp = 2.4*size, px = -hy, py = hx;
-  ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(0.6, size*0.45);
-  ctx.beginPath();
-  for (let j = 0; j <= 8; j++){ const s = j/8, back = rr*0.9 + len*s, sw = amp*s*Math.sin(ph - s*6.283*1.2);
-    const qx = x - hx*back + px*sw, qy = y - hy*back + py*sw; j ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy); }
-  ctx.stroke();
-  const bx = x - hx*rr*0.9, by = y - hy*rr*0.9;            // the head: two circles make an oval (as on Windows)
-  ctx.beginPath(); ctx.arc(x, y, rr, 0, 2*Math.PI); ctx.fill();
-  ctx.beginPath(); ctx.arc(x + (bx - x)*0.5, y + (by - y)*0.5, rr*0.8, 0, 2*Math.PI); ctx.fill();
+  const a = 2.6*size, b = 1.7*size, len = 20*a, amp = 3.2*size, px = -hy, py = hx, n = 16, ang = Math.atan2(hy, hx);
+  const x0 = x - hx*a, y0 = y - hy*a, pts = [];
+  for (let j = 0; j <= n; j++){ const s = j/n, sw = amp*s*Math.sin(ph - s*6.283*1.2);
+    pts.push([x0 - hx*len*s + px*sw, y0 - hy*len*s + py*sw]); }
+  ctx.globalAlpha = alpha; ctx.lineCap = "round";
+  for (let c = 0; c < 4; c++){            // four pieces, each thinner and fainter: the midpiece, then the tail
+    const s = (c + 0.5)/4; ctx.lineWidth = Math.max(0.5, c === 0 ? 0.66*size : 0.7*size*(1 - s) + 0.25);
+    ctx.strokeStyle = css(mix(col, BG, 0.75*s)); ctx.beginPath();
+    for (let j = c*4; j <= c*4 + 4; j++) j === c*4 ? ctx.moveTo(pts[j][0], pts[j][1]) : ctx.lineTo(pts[j][0], pts[j][1]);
+    ctx.stroke(); }
+  ctx.lineWidth = Math.max(0.6, size*0.4); ctx.strokeStyle = css(col); ctx.fillStyle = css(mix(BG, col, 0.45));
+  ctx.beginPath(); ctx.ellipse(x, y, a, b, ang, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = css(mix(BG, col, 0.7));
+  ctx.beginPath(); ctx.ellipse(x + hx*a*0.35, y + hy*a*0.35, a*0.55, b*0.8, ang, 0, 2*Math.PI); ctx.fill();
 }
 
 // ------------------------------------------------------------------ the map (ornaments.build_track_map)
@@ -986,7 +993,7 @@ function frame(ts){
     const life = P.life[i], ef = clamp(Math.min(P.x[i], G.W - P.x[i], P.y[i], G.H - P.y[i])/(EDGE + 30), 0, 1),
       aBase = (sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness))*ef;
     if (sperm){ if (life <= 0.05) continue; const k = clamp(spBright*2.8*Math.min(1, life*4), 0, 1)*ef;
-      drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*1.25*G.R/430, css(spBase.map(c => c*k)), 1); continue; }
+      drawSperm(ctx, P.x[i], P.y[i], P.hx[i], P.hy[i], P.ph[i], P.size[i]*1.25*G.R/430, spBase.map(c => c*k), 1); continue; }
     ctx.globalAlpha = aBase*0.9; ctx.fillStyle = css(pc); ctx.beginPath(); ctx.arc(P.x[i], P.y[i], P.size[i]*1.6*G.R/300 + 0.6, 0, 2*Math.PI); ctx.fill();
   }
   }
@@ -1002,7 +1009,7 @@ function frame(ts){
   if (S.breath[S.mode] && !RM.matches){ const b = breathB(t);
     ctx.fillStyle = css(BG, 0.42*(1 - b)); ctx.beginPath(); ctx.arc(zx, zy, zR*1.08, 0, 2*Math.PI); ctx.fill(); }
   if (sperm && eggA > 0.01 && !Z){ const [x, y] = polar(G.cx, G.cy, G.R*1.13, 45), hx = -Math.sin(rad(45)), hy = Math.cos(rad(45));
-    drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, css(mix([246,244,240], col, 0.15)), 0.92*eggA); ctx.globalAlpha = 1; }
+    drawSperm(ctx, x, y, hx, hy, t*6.283*1.6, 2.4*G.R/300, mix([246,244,240], col, 0.15), 0.92*eggA); ctx.globalAlpha = 1; }
   // the hub: Breathe, and what the rhythm asks; drawn in its place on the zoomed wheel too (the old word fades out, then the new one in: never both)
   const per = BREATH[key], br = RM.matches ? 0.5 : S.breath[S.mode] ? breathB(t) : 0.5 - 0.5*Math.cos(2*Math.PI*((t % per)/per)), r0 = zR*0.165*(0.95 + 0.07*br);
   for (let i = 6; i > 0; i--){ ctx.fillStyle = css(mix(BG, col, 0.10*(7 - i)/6)); ctx.beginPath(); ctx.arc(zx, zy, r0 + i*zR*0.006*(0.5 + br), 0, 2*Math.PI); ctx.fill(); }
