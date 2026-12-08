@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` and leaves out John's to-do, the Windows app's detector procedures and `ref/5Rhythms-ref-detector.md` and `ref/5Rhythms-ref-code.md`.
 
-Version 11.0.1 · 5 December 2026 (the version this doc last changed in). One of four reference docs of the spec, this one for the Windows app (its plan file serves the phone app too); its core, `5Rhythms-app-spec.md`, is read first, and its Part 4 index says which doc holds each section named in quotes. Here, as in the core, "this doc" means the spec. This one: how the app chooses the rhythm and draws the map, and the files it keeps (plans, feedback, free waves, the track library, track names), John's Spotify playlist exports, with the borrowing rules: for planning, tagging and what to collect next.
+Version 11.1 · 8 December 2026 (the version this doc last changed in). One of four reference docs of the spec, this one for the Windows app (its plan file serves the phone app too); its core, `5Rhythms-app-spec.md`, is read first, and its Part 4 index says which doc holds each section named in quotes. Here, as in the core, "this doc" means the spec. This one: how the app chooses the rhythm and draws the map, and the files it keeps (plans, feedback, free waves, the track library, track names), John's Spotify playlist exports, with the borrowing rules: for planning, tagging and what to collect next.
 
 ## How the app chooses the rhythm
 
@@ -69,7 +69,7 @@ Planning threads run the same checks before handing a plan over.
 - It ends when the album stops: a track from elsewhere, a track out of order, shuffle, or a private track.
 - Inside it, the wave is never split mid-track: it ends at a change of track once complete (through all five to Stillness), or before a track of 30 minutes or more, which is a wave by itself (Reveal's Continuous Mix).
 - The map is the album where the library knows it (above); otherwise the free wave map, headed "album wave · <album>".
-- It is saved as `data\waves\album wave <date>_<time>.txt` ("Free wave file").
+- It is saved as `data\free-waves\album wave <date>_<time>.txt` ("Free wave file").
 - For a Raven or Roth album, a pop-up message says its order steers listening.
 
 **The free wave** (otherwise): the wave John means to dance, settings.txt `free_wave_minutes` (default 50), drawn as five equal bands. Each rhythm's time to aim for is that length times `plan_target_shape` (Flowing 10, Staccato 10, Chaos 10, Lyrical 7.5, Stillness 12.5 minutes by default).
@@ -81,7 +81,7 @@ Planning threads run the same checks before handing a plan over.
   - If a rhythm was skipped, Stillness or Lyrical back to Flowing (after 60 s of Lyrical + Stillness) starts the new wave instead.
   - A track playing when a wave ends is split there: its part so far goes in the finished wave, the rest in the new one (`from` / `to`).
 - **Plan songs during a free wave:** once a free wave is under way (2 minutes), a track that is in a plan adds to the free wave instead of starting the plan (a pop-up message says which plan; W follows it), unless it is the plan's song 1, which starts the plan. Before 2 minutes, any plan song starts its plan.
-- **Ending and saving.** A wave ends when the next one starts, when an album played in order starts or stops, after 10 minutes without music, when a plan starts, or when the app closes. A wave of 5 minutes or more is saved as `data\waves\free wave <date>_<time>.txt` (an album's as `album wave <date>_<time>.txt`).
+- **Ending and saving.** A wave ends when the next one starts, when an album played in order starts or stops, after 10 minutes without music, when a plan starts, or when the app closes. A wave of 5 minutes or more is saved as `data\free-waves\free wave <date>_<time>.txt` (an album's as `album wave <date>_<time>.txt`).
 
 **In massage and lovemaking** (v10.0): the map is the session's own, across its length (settings.txt `massage_minutes`, `lovemaking_minutes`): the route of the hands, or Roth's wave with a starburst on the crest of Chaos (shares in the core, "Display and the A page": massage and lovemaking). Your marks redraw it (`Session.spans`): in massage a mark holds until the next step of the route; in lovemaking, as one encounter's film (`film_spans` with `session.ROTH_BOUNDS`). The dot is at the minutes into the session; no plan, album or free wave is shown, built or saved. **On a plan** (v10.1; `App._session_plan`, `Session.follow`, `session.plan_spans`, `plan_steps`): while the playing track is in a plan with this session's `shape:` (the one already followed first, then as picking by track chooses), or in the plan chosen with W, the map is that plan's segments across its length and the dot at the plan's time (the song's start in the plan plus its position); marks hold until the plan's next change; a massage plan's `steps:` give the panel's step (without them, the route's step at that point of the plan). Off the plan the clock carries on at the same fraction of the route (`Session.unfollow`). Right and Left (v10.3; `Session.bounds`, `skip`) move to a step's or rhythm's start: the plan's `steps:` or its rhythm changes when it has them, else the route's steps or `ROTH_BOUNDS`; on a plan as an offset from the music's time, cleared when the song changes or the plan is left. Nothing goes to the plan's session or feedback. V, T and Shift+1–5 (v10.2) set the playing track's `vocals`, `tags` and `rating` in the library as in the dance; `danced` and `last_danced` don't change.
 
@@ -105,7 +105,9 @@ Rules (a planning thread writing a plan must follow these):
 - **Small tables:** `scores: flowing 0.1, staccato 0.2, chaos 0.6, lyrical 0.05, stillness 0.05`.
 - If a line can't be read, the app names it (the plan list under W shows the file and the line) and skips that file.
 
-**The old folders** (v8.0; `oldfiles.py`): backups (`library.before_*`), earlier reports (`rebuild_loud_*`, `forget_test_heard_*`) and superseded feedback copies go to `data\old` (plans' copies to `data\plans\old`); every rhythm tags or vocals file moves to `data\imports\old` once it is merged (v8.2: the newest too; before, the newest stayed), and one not merged stays. The newest report of each kind stays beside `library.txt`. Each start tidies what earlier versions left. Nothing reads the old folders (the imports, the plan list, P1 Prepare uploads), and they can be deleted.
+**The old folders** (v8.0; `oldfiles.py`): backups (`library.before_*`), earlier reports (`rebuild_loud_*`, `forget_test_heard_*`) and superseded feedback copies go to `data\old` (plans' copies to `data\playlists\old`); every rhythm tags or vocals file moves to `data\imports\old` once it is merged (v8.2: the newest too; before, the newest stayed), and one not merged stays. The newest report of each kind stays beside `library.txt`. Each start tidies what earlier versions left. Nothing reads the old folders (the imports, the plan list, P1 Prepare uploads), and they can be deleted.
+
+**The renamed folders** (v11.1, L4 and W4; `paths.rename_folders`): the plan files live in `data\playlists` (was `data\plans`) and free and album waves in `data\free-waves` (was `data\waves`). On first start (and when Prepare uploads runs) an old install's `data\plans` and `data\waves` are renamed, every file kept (plans, `.feedback.txt`, `.unmatched.log`, the `old` folders); where the new folder already exists nothing is done. The upload ZIP holds `playlists\` and `free-waves\`.
 
 Old stores are never read: the `.json` files (`settings.json`, `marks.json`, `library.json`, `*.wave.json`, `track_names.json`), the `%APPDATA%\5RhythmsWave` folder and `progressions.txt`. Old ones can be deleted. Planning threads must write `.wave.txt`.
 
@@ -113,7 +115,7 @@ Old stores are never read: the `.json` files (`settings.json`, `marks.json`, `li
 
 **`data\output_levels.txt`** (v5.2; `levelcheck.py`; safe to delete): one `[output <name>]` block per output the app has heard Spotify on, with `usual_db` (the 75th percentile of the last 240 one-minute medians heard there, minutes judged quiet left out), `minutes`, `energy_range` (energy's loudness range a settled session reached there, `[lo, hi]` dBFS) and `recent` (the minute medians). An output with fewer than 10 minutes uses the default: Realtek −10 dB. From v5.5 an `energy_range` outside −80 to +3 dBFS or wider than 50 dB is dropped on reading, so no one needs to edit the file.
 
-## Plan file: `data\plans\<name>.wave.txt`
+## Plan file: `data\playlists\<name>.wave.txt`
 
 ```
 kind:             wave_plan
@@ -162,7 +164,7 @@ Field rules:
 
   Windows reports only a track's first artist, so write `artist` as Spotify's first artist only (v8.1). The app still takes a longer artist on either side: an artist matches the other's whole artist or its first artist (the text before a comma, semicolon, slash, "feat.", "ft." or "featuring"), in all three steps; where that leaves more than one plan song, the track stays unmatched.
 
-  Unmatched tracks are listed in `data\plans\<name>.unmatched.log` and in the feedback. For Bandcamp, where the page gives no track names, see "Bandcamp and other unnamed tracks".
+  Unmatched tracks are listed in `data\playlists\<name>.unmatched.log` and in the feedback. For Bandcamp, where the page gives no track names, see "Bandcamp and other unnamed tracks".
 - **`duration`:** from Spotify, as `3:02.5` or seconds (`182.5`). Required (> 0); a song without a duration or segments is ignored.
 - **`segments`:** a lone rhythm (`flowing`) or `0:00 flowing, 2:30 chaos`: time then rhythm, sorted, the first at 0. Rhythms: `flowing`, `staccato`, `chaos`, `lyrical`, `stillness`. Same form as the app's `marks.txt`.
 - **`steps`** (optional, v10.1; massage plans): the massage step, 1–6, from each point: `0:00 2, 3:30 3`, or a lone `4` for the whole song. Same times as `segments`, sorted, the first at 0; a song whose steps can't be read has none (the plan check names it). A session following the plan shows the step there; without steps, the route's step at that point of the plan.
@@ -178,9 +180,9 @@ Field rules:
 - **`borrowed`:** `yes` for any track from outside `home_album`.
 - **`gaps`:** rhythms the source can't fill well, and what was done about it. Don't force a song into a slot.
 
-## Feedback file: `data\plans\<name>.feedback.txt`
+## Feedback file: `data\playlists\<name>.feedback.txt`
 
-**When it is written:** when the plan's last song ends, when the plan is turned off (W), or when the app is closed with a plan active, once its songs have played for 30 s in all. A plan loaded and turned straight off writes nothing, so it can't replace the last dance's file. An earlier feedback file for the same plan is kept in `data\plans\old`, renamed `<name>.feedback.<date>_<time>.txt` (v8.0; before, beside the plan).
+**When it is written:** when the plan's last song ends, when the plan is turned off (W), or when the app is closed with a plan active, once its songs have played for 30 s in all. A plan loaded and turned straight off writes nothing, so it can't replace the last dance's file. An earlier feedback file for the same plan is kept in `data\playlists\old`, renamed `<name>.feedback.<date>_<time>.txt` (v8.0; before, beside the plan).
 
 **Top level:** `kind: wave_feedback`, `plan`, `plan_file`, `plan_version`, `started`, `ended`, `completed` (true if the last song played to its end), `tracks`, `unmatched` (tracks played during the plan that matched no song), `plan_check` (the plan check's lines).
 
@@ -194,7 +196,7 @@ Field rules:
 - `rating`: if John rated it during this play, else null
 - `journal`: any J lines written during the song
 
-## Free wave file: `data\waves\free wave <date>_<time>.txt`
+## Free wave file: `data\free-waves\free wave <date>_<time>.txt`
 
 Same form as plan feedback. An album played in order is saved as `album wave <date>_<time>.txt`: the same form, with `album` ("Artist — Album"), `label` where the page gave one, and `name` "Album wave: …".
 
