@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.2.2";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.2.3";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -822,7 +822,7 @@ function buildEgg(){
 }
 
 // ------------------------------------------------------------------ particles (vis_base.Particles), on the phone fewer of them
-const N = 600, N_DOTS = 240;   // 600 as on Windows; the dance's dots show the first 240 (fewer on the phone)
+const N = 600, N_DOTS = 240, N_SPERM = 300;   // the dance's dots show the first 240 (fewer on the phone); the sperm 300 (v11.2.3: half, as on Windows)
 const P = {x:new Float32Array(N), y:new Float32Array(N), vx:new Float32Array(N), vy:new Float32Array(N), life:new Float32Array(N),
   seed:new Float32Array(N), size:new Float32Array(N), hx:new Float32Array(N), hy:new Float32Array(N), ph:new Float32Array(N), ready:false};
 for (let i = 0; i < N; i++){ P.seed[i] = Math.random()*6.283; P.size[i] = Math.random()*0.8 + 0.6; P.ph[i] = P.seed[i]; P.hx[i] = 1; }
@@ -986,10 +986,10 @@ function frame(ts){
   const pc = tint(col, 0.25), sperm = S.mode === "lovemaking";
   {
   ctx.globalCompositeOperation = sperm ? "source-over" : "lighter";
-  // the sperm as on Windows (visual._sperm): all 600, pale (the rhythm's colour lightened twice), solid, at full colour
+  // the sperm as on Windows (visual._sperm): 300 (half of 600 from v11.2.3), pale (the rhythm's colour lightened twice), solid, at full colour
   // once a quarter into their life; heads a little smaller against the wheel than the phone's first ones
   const spBase = tint(tint(col, 0.15), 0.5), spBright = 0.22 + 0.32*0.3 + 0.22*0.35;
-  for (let i = 0; i < (sperm ? N : N_DOTS); i++){
+  for (let i = 0; i < (sperm ? N_SPERM : N_DOTS); i++){
     const life = P.life[i], ef = clamp(Math.min(P.x[i], G.W - P.x[i], P.y[i], G.H - P.y[i])/(EDGE + 30), 0, 1),
       aBase = (sperm ? 0.85 : clamp(life*1.1, 0, 1)*(1 - 0.55*act.stillness))*ef;
     if (sperm){ if (life <= 0.05) continue; const k = clamp(spBright*2.8*Math.min(1, life*4), 0, 1)*ef;
