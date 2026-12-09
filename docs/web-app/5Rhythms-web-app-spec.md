@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.3 · 9 December 2026. The web app's spec, kept in the 5Rhythms project's library (`web-app/`) and in the public copy (`docs/web-app/` in its repository). Read the core, `5Rhythms-app-spec.md`, first, all of it: it holds what both apps share (the working rules, the plan file and the planning steps, the version history). Then this doc, and for a web app change its reference doc, `web-app/5Rhythms-ref-web-app.md` (the screen, the modes, the albums and playlists, marks, ☰, storage, installing, the repository and the build). Its history is in the core's "Version history".
+Version 11.3.1 · 9 December 2026. The web app's spec, kept in the 5Rhythms project's library (`web-app/`) and in the public copy (`docs/web-app/` in its repository). Read the core, `5Rhythms-app-spec.md`, first, all of it: it holds what both apps share (the working rules, the plan file and the planning steps, the version history). Then this doc, and for a web app change its reference doc, `web-app/5Rhythms-ref-web-app.md` (the screen, the modes, the albums and playlists, marks, ☰, storage, installing, the repository and the build). Its history is in the core's "Version history".
 
 ## What the web app is
 
@@ -13,7 +13,7 @@ A web app at https://m0jpi.github.io/5rhythms-wave/, installable from Chrome, bu
 **Reads:** `web-app/5Rhythms-ref-web-app.md`; "Plan file" in the core for a plan.
 
 1. Clone `M0JPI/5rhythms-wave` (add it to the session if needed) and read the code involved in `src/`.
-2. Make the change. Keep the look; nothing shakes, no text doubled or ghosted ("Every thread": visuals).
+2. Make the change. Keep the look the apps share; nothing shakes, no text doubled or ghosted ("Every thread": visuals).
 3. Run `python3 build/build.py` and `python3 build/test.py`; add to `build/test.py` when the change adds a sheet, a button or a flow worth guarding. Check a visual change in short headless screenshots at 412×891 and 891×412 (Chrome is at `/usr/bin/google-chrome`).
 4. Raise the spec's version and `APP_VERSION` in `src/app.js` together, update `web-app/5Rhythms-ref-web-app.md` (and this doc, or the core where both apps change), add a line to the core's "Version history", and make `docs/` with `build/public_docs.py`.
 5. Commit and push to main; the Actions run builds, tests and deploys. Check it went green (the public API's `actions/runs` for the repository).

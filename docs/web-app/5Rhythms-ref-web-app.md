@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.3 · 9 December 2026 (the version this doc last changed in). The web app's reference doc, in `web-app/`: read the core, `5Rhythms-app-spec.md`, and the web app spec, `web-app/5Rhythms-web-app-spec.md`, first; this doc holds the web app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.3.1 · 9 December 2026 (the version this doc last changed in). The web app's reference doc, in `web-app/`: read the core, `5Rhythms-app-spec.md`, and the web app spec, `web-app/5Rhythms-web-app-spec.md`, first; this doc holds the web app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 

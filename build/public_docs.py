@@ -1,19 +1,16 @@
 """Makes docs/, the public copy of the 5Rhythms Wave spec, from its master copies (kept in John's Claude project).
 Usage: python3 build/public_docs.py <folder holding 5Rhythms-app-spec.md and web-app/>
-The public copy is the common core and the web app's two docs (K3, v11.3). Everything between the Windows markers
-(the HTML comments windows and /windows) is left out, and the Windows app's own docs never come here."""
+The public copy is the common core and the web app's two docs (K3, v11.3), copied as they are: from v11.3.1 they
+hold no Windows text and no hidden markers, and the Windows app's own docs never come here. The build refuses either."""
 import os, re, shutil, sys
 SRC = sys.argv[1]; OUT = "docs"
-MARK = re.compile(r"<!--windows-->(?:(?!<!--windows-->).)*?<!--/windows-->", re.S)
 DOCS = ["5Rhythms-app-spec.md", "web-app/5Rhythms-web-app-spec.md", "web-app/5Rhythms-ref-web-app.md"]
 NOTE = ("> **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by "
         "`build/public_docs.py` from the common core and the web app's docs.\n\n")
 
-LINE = re.compile(r"(?m)^<!--windows-->(?:(?!<!--windows-->).)*?<!--/windows-->\n", re.S)   # a whole hidden line
-
 def public(text):
-    t = MARK.sub("", LINE.sub("", text))
-    assert "<!--windows" not in t and "/windows-->" not in t, "unbalanced Windows marker"
+    t = text
+    assert "<!--windows" not in t and "/windows-->" not in t, "a Windows marker: move that text to the Windows spec"
     t = re.sub(r"(?m)^[ \t]+$", "", t)
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t
