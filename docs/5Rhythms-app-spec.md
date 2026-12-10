@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.3.2 · 9 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.3.3 · 10 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -274,6 +274,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.3.3 | Web app number only, with the other app's build |
 | v11.3.2 | Doc only: this history goes back to v1.0 again (the shared lines; the other app's own are in its spec) and v11.x is condensed into groups; web app 11.3.2 (number only) |
 | v11.3.1 | Doc only: the other app's text moves out of this core and the web app's docs into its own spec, so these three docs carry no hidden markers and the public build copies them as they are; web app 11.3.1 (number only) |
 | v11.3 | Doc only: K3 Split the spec by app: this common core, the web app's spec and reference doc in `web-app/` ("Editing this doc"); the plan procedures' common steps and the plan file in this core; "phone app" becomes "web app" throughout; the public copy is the core and `web-app/`; web app 11.3 (number only) |
