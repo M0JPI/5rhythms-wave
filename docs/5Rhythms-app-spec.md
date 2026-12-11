@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.3.4 · 11 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.4 · 11 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -276,6 +276,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.4 | Web app number only (11.4), with the other app's build; public `docs/` rebuilt (11 Dec) |
 | v11.3.4 | Doc only: planning from a playlist: a short playlist is completed (every song kept, the added share in `gaps`); a playlist link with no tracks is read from its embed page; a sung song in Stillness starts that rhythm and the wave ends on a wordless one (John's choice, 11 Dec 2026); web app 11.3.4 (number only) |
 | v11.3.3 | Web app number only, with the other app's build |
 | v11.3.2 | Doc only: this history goes back to v1.0 again (the shared lines; the other app's own are in its spec) and v11.x is condensed into groups; web app 11.3.2 (number only) |
