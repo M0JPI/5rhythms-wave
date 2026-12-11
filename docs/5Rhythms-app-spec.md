@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.3.3 · 10 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.3.4 · 11 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -157,7 +157,7 @@ Then plan without further questions, and say which answers were taken.
 For every wave playlist, for either app, after "Plan questions": from an album, a playlist, or a free mix.
 
 1. **Rhythms:** give each song its `segments` and a confidence saying what they rest on, in this order: John's marks; titles naming a rhythm; your own knowledge of the songs. Keep the confidence below 0.6 where a song rests on judgement or a guess.
-2. Shape: about Flowing 20%, Staccato 20%, Chaos 20%, Lyrical 15%, Stillness 25% (`plan_target_shape`), in wave order, with no big BPM or energy jumps between neighbours. Chaos needs real drive, and Stillness real space. In Flowing and Stillness, lean away from tracks with `vocals: sung`; a track with no `vocals` is unknown, so judge it by what you know of it. A lean, not a rule: a sung track that fits best may stay, with a line in `why`.
+2. Shape: about Flowing 20%, Staccato 20%, Chaos 20%, Lyrical 15%, Stillness 25% (`plan_target_shape`), in wave order, with no big BPM or energy jumps between neighbours. Chaos needs real drive, and Stillness real space. In Flowing and Stillness, lean away from tracks with `vocals: sung`; a track with no `vocals` is unknown, so judge it by what you know of it. A lean, not a rule: a sung track that fits best may stay, with a line in `why`. **Sung songs in Stillness (John, 11 Dec 2026):** where a sung song is in Stillness, put it at the start of that rhythm and end the wave on a wordless one. This is a lean, not a rule, and John's choice on the 2027 wave.
 3. Use Spotify's exact titles, artists, albums and durations, and give every song its `spotify_uri`. **Take them from the Exportify export first** (v8.3; `spotify_playlists.zip` in the library, matched by first artist and title): no search, no widget. Search with the Spotify connector only for songs not in it, and say which you couldn't find. **Search sparingly (v8.1.2):** each Spotify search shows a widget in John's chat that can't be switched off, so search once per song with its title and artist (a query naming several songs returns playlists, not tracks, so don't combine them), and never repeat a search for a song. Leave out, before searching, music that isn't on Spotify (Bandcamp-only music), or name it under `gaps`. A search that comes back restricted, empty or not playable (Emerald Hill Zone, 2 Dec) counts as not found: don't search again and don't swap in another track unasked: collect it for one ask to John ("Every thread": songs Spotify can't find). Write each `artist` as Spotify's first artist only ("Plan file"). Write `spotify_playlist` as the playlist's own name, with no "5R · " in front (John, 5 Dec 2026; older plans keep theirs, and the example in "Plan file" predates this).
 4. Where the home album or playlist can't fill a rhythm, borrow with the Spotify connector's search (judged from what is known of the track), mark it `borrowed: yes`, and explain each bridge in `why`.
 5. **Check the plan** as the plan check does: time per rhythm against the shape (a rhythm more than 7 points off), steps out of the wave's order, tempo and energy jumps over 15% between neighbours where they are known, a borrowed share over a third, songs to check by ear (low confidence), and sung words in Flowing and Stillness. Fix what it flags where you can, and list what you couldn't under `gaps`.
@@ -168,6 +168,8 @@ For every wave playlist, for either app, after "Plan questions": from an album, 
 - Put the songs in wave order, not playlist order. Leave out songs that fit no slot, and list them under `gaps`.
 - Aim for at least two-thirds of the time from the playlist, and borrow only to fill a gap.
 - The URI list is in wave order, for a new playlist.
+- **Completing a short playlist:** if the playlist is shorter than the length asked, keep every song in it, in wave order, and fill the rest from the library or search by the chosen style. The two-thirds rule then can't hold: say in `gaps` how much was added.
+- **Reading a playlist link:** if a playlist page lists no tracks, fetch `open.spotify.com/embed/playlist/<id>`, which gives titles, artists and durations but no URIs. Then take URIs from the Exportify export, else one search per song.
 
 A playlist in the Exportify export can be planned from it alone, judged on Spotify's figures and what is known of the songs (confidence below 0.6).
 
@@ -274,6 +276,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.3.4 | Doc only: planning from a playlist: a short playlist is completed (every song kept, the added share in `gaps`); a playlist link with no tracks is read from its embed page; a sung song in Stillness starts that rhythm and the wave ends on a wordless one (John's choice, 11 Dec 2026); web app 11.3.4 (number only) |
 | v11.3.3 | Web app number only, with the other app's build |
 | v11.3.2 | Doc only: this history goes back to v1.0 again (the shared lines; the other app's own are in its spec) and v11.x is condensed into groups; web app 11.3.2 (number only) |
 | v11.3.1 | Doc only: the other app's text moves out of this core and the web app's docs into its own spec, so these three docs carry no hidden markers and the public build copies them as they are; web app 11.3.1 (number only) |
