@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.6";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.9";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -403,11 +403,11 @@ function clearNow(){          // the marks on this song (the dance) or in this s
   else t.marks = [];
   toast("Marks cleared"); save(); refreshUI(true);
 }
-// Open Spotify (the button where 0 was): the album or plan chosen, else Roth's Initiation
+// Open Spotify (the button where 0 was): the album or plan chosen, else Roth's Endless Wave Vol. 1 (voice-over), v11.9
 function openSpotify(){
-  const p = curPlan(), l = spotifyLink(p) || spotifyLink(PLANS["bundled:Album Initiation.wave.txt"]);
+  const p = curPlan(), l = spotifyLink(p) || spotifyLink(PLANS["bundled:Album Endless Wave Vol 1 Voice-over.wave.txt"]);
   if (!l){ toast("No Spotify link for this playlist"); return; }
-  toast(spotifyLink(p) ? `Opening ${l.what === "the album" ? "the album" : "the playlist"} in Spotify` : "Opening Roth's Initiation in Spotify");
+  toast(spotifyLink(p) ? `Opening ${l.what === "the album" ? "the album" : "the playlist"} in Spotify` : "Opening Roth's Endless Wave Vol. 1 (voice-over) in Spotify");
   window.open(l.url, "_blank", "noopener");
 }
 function restart(){
@@ -908,12 +908,15 @@ let MAP = {key:"", img:null, strand:[], star:null};
 function currentSpans(){ return S.mode === "dance" ? danceSpans() : sessionSpans(); }
 function buildMap(force){
   const spans = currentSpans(), cv = $("map"), w = cv.clientWidth, h = cv.clientHeight, d = G.dpr || 1;
-  const key = JSON.stringify([spans, w, h, S.mode]);
+  const p = curPlan(), Tt = p ? Math.max(1, p.total) : 1, songLines = p ? p.songs.slice(1).map(s => s.start/Tt) : [];   // v11.9: a line where each song starts, on albums and playlists
+  const key = JSON.stringify([spans, songLines, w, h, S.mode]);
   if (!force && key === MAP.key) return; MAP.key = key;
   if (!spans || !w){ MAP.img = null; return; }
   const top = h*0.30, mh = h - top, W = Math.round(w*d), H = Math.round(mh*d);
   const img = keptCanvas(W, H); const ctx = img.getContext("2d");
   for (const [a,b,k] of spans){ ctx.fillStyle = css(mix(BG, BY[k].colour, 0.22), 0.47); ctx.fillRect(Math.floor(a*W), 0, Math.ceil((b-a)*W), H); }
+  if (songLines.length){ const lw = Math.max(1, Math.round(d*0.75)); ctx.fillStyle = css(mix(BG, INK, 0.30));
+    for (const f of songLines) ctx.fillRect(Math.round(f*W - lw/2), 0, lw, H); }   // thin, under the strands, fainter than the line for now
   const n = Math.max(300, W), soft = 0.012, last = spans.length - 1, strands = [[],[]];
   let phase = 0, prev = 0;
   for (let q = 0; q <= n; q++){
@@ -1219,7 +1222,7 @@ function menuSheet(){
     <p class="d">The phone can't hear Spotify, so the wave runs on a clock. Start a playlist's first song in Spotify and tap ▶ together; when Spotify moves to the next song early or late, tap ⏭ (or the song in the song list) to put the wave back with the music.</p>
     <p class="d">Albums holds whole waves from Gabrielle Roth's albums and Transitions: choose one and it runs like a playlist. The Lovemaking mode box at the foot of Albums and Playlists puts the egg, the sperm and the lovemaking panel on whatever playlist is playing; it is on by default for a lovemaking playlist.</p>
     <p class="d">Tap the wheel to make it smaller, so more of the text shows, and again to make it bigger. Without a playlist the dance is a free wave (30 minutes; change it above): ▶ starts it, 1–5 say the rhythm, and each band fills as you dance it.</p>
-    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a playlist, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no playlist, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the playlist or album in Spotify, or Roth's Initiation when none is chosen. Marks are never kept: they last only while the app is open.</p>
+    <p class="d">▏◀ and ▶▏ under the wheel move between songs in the dance, and between steps or rhythms in massage and lovemaking (on a playlist, until the song changes). ⟲ starts again. 1–5 mark the rhythm from here; ⌫ removes the mark now; hold it to clear them all. With no playlist, ▏◀ and ▶▏ step the rhythm. The Spotify button opens the playlist or album in Spotify, or Roth's Endless Wave Vol. 1 (voice-over) when none is chosen. Marks are never kept: they last only while the app is open.</p>
     <p class="d">With a keyboard: Tab goes through the buttons in screen order, the wheel included (Enter or Space presses the focused one); 1–5, Backspace, 0 twice to clear marks, Space, ← →, B the breath cue, S Spotify, E the next mode.</p>
     <p class="credits">5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching. Version ${APP_VERSION}${window.APP_BUILD ? ` (build ${window.APP_BUILD})` : ""}, numbered with the spec. The code and the spec are on <a href="https://github.com/M0JPI/5rhythms-wave" target="_blank" rel="noopener">GitHub ↗</a>.</p>
     <button class="btn" id="mWelcome">Show the welcome 🌈</button>

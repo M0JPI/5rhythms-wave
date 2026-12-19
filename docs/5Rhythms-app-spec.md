@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.6 · 11 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.9 · 19 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -276,6 +276,9 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.9 | Web app: a thin line on the map where each song starts, on albums and playlists; with nothing chosen, the Spotify button opens Roth's *Endless Wave Vol. 1* (voice-over), not *Initiation*; pushed with the public `docs/` (19 Dec) |
+| v11.7–v11.8 | Web app number only (11.8), with the other app's builds; never pushed (the web app went from 11.6 to 11.9) |
+| v11.6.1 | Doc only: the other app's spec (its backlog); web app 11.6.1 (number only, never pushed) |
 | v11.6 | Web app number only (11.6), with the other app's build; public `docs/` rebuilt (11 Dec) |
 | v11.5 | Web app number only (11.5), with the other app's build; pushed with the public `docs/` (11 Dec) |
 | v11.4.1 | Doc only: the other app's spec (its detector work); web app 11.4.1 (number only, never pushed: it went straight to 11.5) |
