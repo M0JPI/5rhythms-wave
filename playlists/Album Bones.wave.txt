@@ -1,0 +1,94 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Bones
+created_by:       Claude.ai
+spotify_playlist: Bones
+home_album:       Bones
+spotify_album_url: https://open.spotify.com/album/0aHPjwNqdncr8nozCY9MpU
+spotify_album_start: 1
+total_seconds:    2617.2
+gaps:
+  - Roth's wave in album order; the titles don't name their rhythms, so they are John's (19 Dec 2026): The Calling a Flowing warm-up, Dolphin Flowing, the rest in 5Rhythms order
+  - Lengths and links are Spotify's, from its catalogue (19 Dec 2026; Bones isn't in John's Exportify export)
+
+[song 1]
+  n:           1
+  title:       The Calling
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    7:57.6
+  segments:    flowing
+  confidence:  0.8
+  borrowed:    no
+  why:         John: a Flowing warm-up
+  spotify_uri: spotify:track:0UPjqGbmdnBv9xWHb3Hz35
+  spotify_url: https://open.spotify.com/track/0UPjqGbmdnBv9xWHb3Hz35
+
+[song 2]
+  n:           2
+  title:       Dolphin
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    8:16.1
+  segments:    flowing
+  confidence:  0.8
+  borrowed:    no
+  why:         John: Flowing
+  spotify_uri: spotify:track:1WFGWkiX7vrT7mM5exnAyO
+  spotify_url: https://open.spotify.com/track/1WFGWkiX7vrT7mM5exnAyO
+
+[song 3]
+  n:           3
+  title:       Raven
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    6:40.5
+  segments:    staccato
+  confidence:  0.8
+  borrowed:    no
+  why:         John: the rest in 5Rhythms order
+  spotify_uri: spotify:track:2fjUJabnQ0zUUOZjUnFlXF
+  spotify_url: https://open.spotify.com/track/2fjUJabnQ0zUUOZjUnFlXF
+
+[song 4]
+  n:           4
+  title:       Snake
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    7:07.6
+  segments:    chaos
+  confidence:  0.8
+  borrowed:    no
+  why:         John: the rest in 5Rhythms order
+  spotify_uri: spotify:track:14SV83VE7IBbBnjm9rTEH0
+  spotify_url: https://open.spotify.com/track/14SV83VE7IBbBnjm9rTEH0
+
+[song 5]
+  n:           5
+  title:       Deer
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    5:11.5
+  segments:    lyrical
+  confidence:  0.8
+  borrowed:    no
+  why:         John: the rest in 5Rhythms order
+  spotify_uri: spotify:track:4Ae5pWa6NvGibTneYFhOJe
+  spotify_url: https://open.spotify.com/track/4Ae5pWa6NvGibTneYFhOJe
+
+[song 6]
+  n:           6
+  title:       Wolf
+  artist:      Gabrielle Roth & The Mirrors
+  album:       Bones
+  duration:    8:24.0
+  segments:    stillness
+  confidence:  0.8
+  borrowed:    no
+  why:         John: the rest in 5Rhythms order
+  spotify_uri: spotify:track:30NWJV3E1x8lbJCulyJtlK
+  spotify_url: https://open.spotify.com/track/30NWJV3E1x8lbJCulyJtlK

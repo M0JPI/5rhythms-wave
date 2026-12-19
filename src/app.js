@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.9";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.10";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1159,7 +1159,7 @@ function loveFoot(){          // the lovemaking-mode checkbox at the foot of Alb
   return `<label class="chk"><input type="checkbox" id="loveChk"${S.mode === "lovemaking" ? " checked" : ""}>
     <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the playlist playing: toggle on and off here.</small></span></label>`;
 }
-const ALBUM_ORDER = ["Initiation","Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Tribe: Tsunami","Transitions"];
+const ALBUM_ORDER = ["Initiation","Bones","Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Tribe: Tsunami","Transitions"];
 function albumsSheet(){
   const cur = S.plan[S.mode], list = Object.values(PLANS).filter(p => p.album);
   const rank = p => { const i = ALBUM_ORDER.indexOf(p.name); return i < 0 ? 99 : i; };
