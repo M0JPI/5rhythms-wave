@@ -1,0 +1,117 @@
+# 5Rhythms Wave plan. Plain text: open it in Notepad and edit it freely.
+# Each [song N] block is one song. segments: a lone rhythm (flowing) or time then rhythm,
+# like 0:00 flowing, 2:30 chaos. Rhythms: flowing staccato chaos lyrical stillness.
+
+kind:             wave_plan
+version:          1
+name:             Night Waltz
+created_by:       Claude.ai
+spotify_playlist: Night Waltz
+spotify_playlist_url: https://open.spotify.com/playlist/10Tx5TxwxuaVud0O5ovSwU
+total_seconds:    1823.7
+gaps:
+  - A Little Night Music, original Broadway cast; rhythms chosen by length and place in the story, not by listening
+
+[song 1]
+  n:           1
+  title:       A Little Night Music: Overture and Night Waltz
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    3:59.2
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         opens the show on the waltz
+  spotify_uri: spotify:track:4MpX2u5b4QFSwCQqTysiVC
+  spotify_url: https://open.spotify.com/track/4MpX2u5b4QFSwCQqTysiVC
+
+[song 2]
+  n:           2
+  title:       A Little Night Music: The Sun Won't Set (Night Waltz I)
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    1:49.0
+  segments:    flowing
+  confidence:  0.5
+  borrowed:    no
+  why:         carries on the Night Waltz, one mood
+  spotify_uri: spotify:track:0WKyMlv9PfETNPkv0LR3d4
+  spotify_url: https://open.spotify.com/track/0WKyMlv9PfETNPkv0LR3d4
+
+[song 3]
+  n:           3
+  title:       A Little Night Music: The Glamorous Life
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    4:01.4
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         quick, sharp-edged ensemble number
+  spotify_uri: spotify:track:2CsfTKOn1YdI8kN7GtXJjd
+  spotify_url: https://open.spotify.com/track/2CsfTKOn1YdI8kN7GtXJjd
+
+[song 4]
+  n:           4
+  title:       A Little Night Music: Remember?
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    2:30.5
+  segments:    staccato
+  confidence:  0.5
+  borrowed:    no
+  why:         old lovers disagreeing over what happened
+  spotify_uri: spotify:track:5HeoOU2eIuq4fTBYzL4eR0
+  spotify_url: https://open.spotify.com/track/5HeoOU2eIuq4fTBYzL4eR0
+
+[song 5]
+  n:           5
+  title:       A Little Night Music: A Weekend in the Country
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    6:40.5
+  segments:    chaos
+  confidence:  0.5
+  borrowed:    no
+  why:         the big build of the act finale
+  spotify_uri: spotify:track:1U6nlCjzE08CrfxufRo1Bc
+  spotify_url: https://open.spotify.com/track/1U6nlCjzE08CrfxufRo1Bc
+
+[song 6]
+  n:           6
+  title:       A Little Night Music: The Miller's Son
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    4:28.3
+  segments:    lyrical
+  confidence:  0.5
+  borrowed:    no
+  why:         bright, turning solo
+  spotify_uri: spotify:track:6RfK7gDNp2DQ1gKjL3TGEV
+  spotify_url: https://open.spotify.com/track/6RfK7gDNp2DQ1gKjL3TGEV
+
+[song 7]
+  n:           7
+  title:       A Little Night Music: Send in the Clowns
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    3:27.8
+  segments:    stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         quiet and spare
+  spotify_uri: spotify:track:1w7A720nVn9ZW7bHwSfQUN
+  spotify_url: https://open.spotify.com/track/1w7A720nVn9ZW7bHwSfQUN
+
+[song 8]
+  n:           8
+  title:       A Little Night Music: Finale: Send in the Clowns
+  artist:      Stephen Sondheim
+  album:       A Little Night Music (Original Broadway Cast Recording)
+  duration:    3:27.0
+  segments:    stillness
+  confidence:  0.5
+  borrowed:    no
+  why:         the song returns and closes the show
+  spotify_uri: spotify:track:2DLK2GKAEycJjWT50BHNKy
+  spotify_url: https://open.spotify.com/track/2DLK2GKAEycJjWT50BHNKy
