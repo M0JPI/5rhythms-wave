@@ -1,8 +1,8 @@
 kind:             wave_plan
 version:          1
-name:             Billy Elliot wave 1
+name:             Electricity
 created_by:       Claude.ai
-spotify_playlist: Billy Elliot wave 1
+spotify_playlist: Electricity
 home_album:       Billy Elliot: The Musical
 gaps:
   - no wordless track on the album, so Stillness is sung and the wave ends on a sung song
