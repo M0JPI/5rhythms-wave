@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.13";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.14";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1160,6 +1160,13 @@ function loveFoot(){          // the lovemaking-mode checkbox at the foot of Alb
     <span><b>Lovemaking mode</b><small>The Rhythms of Lovemaking over the playlist playing: toggle on and off here.</small></span></label>`;
 }
 const ALBUM_ORDER = ["Endless Wave Vol. 1: Voice-over","Endless Wave Vol. 1: No Voice-over","Endless Wave Vol. 2: High Energy","Endless Wave Vol. 2: Serene","Endless Wave Vol. 3","Initiation","Bones","Tribe: Tsunami","Transitions"];
+// The rhythm bands of a whole wave, each as long as its rhythm lasts (Albums, and Playlists from v11.14)
+function planBar(p){
+  const runs = [];           // neighbours on the same rhythm are one band, so no hairline shows between them
+  for (const s of p.songs) s.segments.forEach(([st,k], j) => { const len = (j+1 < s.segments.length ? s.segments[j+1][0] : s.duration) - st, last = runs[runs.length-1];
+    if (last && last[0] === k) last[1] += len; else runs.push([k, len]); });
+  return `<span class="segbar">${runs.map(([k, len]) => `<i style="flex:${len};background:${css(BY[k].colour)}"></i>`).join("")}</span>`;
+}
 function albumsSheet(){
   const cur = S.plan[S.mode], list = Object.values(PLANS).filter(p => p.album);
   const rank = p => { const i = ALBUM_ORDER.indexOf(p.name); return i < 0 ? 99 : i; };
@@ -1168,8 +1175,7 @@ function albumsSheet(){
   const row = p => { const st = +(p.spotify_album_start || 1);
     return `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
     <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${st > 1 ? ` · from track ${st} of the album` : ""}</span>
-    <span class="segbar">${p.songs.map(s => s.segments.map(([st,k], j) => { const en = j+1 < s.segments.length ? s.segments[j+1][0] : s.duration;
-      return `<i style="flex:${en - st};background:${css(BY[k].colour)}"></i>`; }).join("")).join("")}</span></button>${spA(p)}</div>`; };
+    ${planBar(p)}</button>${spA(p)}</div>`; };
   const groups = [...new Set(list.map(who))];
   openSheet(`<h2>Albums</h2><p class="d">Whole waves, in album order: Gabrielle Roth's albums that lay out the five rhythms, and Transitions. Choose one and tap its ${spChip(list, "opens the album in Spotify")} button, then start its first song and tap ▶ together. Endless Wave Vol. 1 and Vol. 2 each hold two waves, so each wave is its own album.</p>
     ${groups.map(g => `<h3>${esc(g)}</h3>${list.filter(p => who(p) === g).map(row).join("")}`).join("")}`, loveFoot(), "albums");
@@ -1186,7 +1192,8 @@ function closeSheet(){ $("sheet").hidden = true; trapFocus(false); }
 function plansSheet(){
   const list = Object.values(PLANS).filter(p => !p.album), cur = S.plan[S.mode];
   const row = p => `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
-    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span></button>${spA(p)}</div>`;
+    <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span>
+    ${planBar(p)}</button>${spA(p)}</div>`;
   const by = sh => list.filter(p => p.shape === sh).sort((a,b) => a.name.localeCompare(b.name));
   const dance = list.filter(p => !p.shape && !p.album).sort((a,b) => a.name.localeCompare(b.name));
   const none = S.mode === "dance" ? "No playlist (tap 1–5 to choose)" : "The clock (no playlist)";
