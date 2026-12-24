@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.12 · 23 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.13 · 24 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -276,6 +276,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.13 | Web app: the playlist Billy Elliot wave 1 in Playlists |
 | v11.12 | Web app: the playlist Night Waltz (*A Little Night Music*, John's Spotify playlist) in Playlists |
 | v11.11 | Web app: the Endless Waves first in Albums, then Initiation, Bones, Tribe: Tsunami and Transitions |
 | v11.10 | Web app: Bones in Albums, after Initiation, with John's rhythms (The Calling a Flowing warm-up, Dolphin Flowing, the rest in 5Rhythms order) |

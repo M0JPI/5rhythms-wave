@@ -1,0 +1,95 @@
+kind:             wave_plan
+version:          1
+name:             Billy Elliot wave 1
+created_by:       Claude.ai
+spotify_playlist: Billy Elliot wave 1
+home_album:       Billy Elliot: The Musical
+gaps:
+  - no wordless track on the album, so Stillness is sung and the wave ends on a sung song
+  - Flowing is short (one sung song, about 14%)
+  - tempo jumps from Shine (132) into Merry Christmas Maggie Thatcher (171), and drops from Angry Dance (196) into Electricity (91)
+  - rhythms rest on knowledge of the songs, not on John's marks or a listen
+
+[song 1]
+  n:          1
+  spotify_uri: spotify:track:2eF9y69xTE9jrvR9YILNBn
+  title:      Grandma's Song
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   4:22.6
+  segments:   flowing
+  confidence: 0.5
+  borrowed:   no
+  why:        lilting, swaying waltz to ease in; it gets rowdy partway, and it is sung
+
+[song 2]
+  n:          2
+  spotify_uri: spotify:track:775RMDHySh5jWuPRyVYWMt
+  title:      Shine
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   6:07.5
+  segments:   staccato
+  confidence: 0.55
+  borrowed:   no
+  why:        dance-class number with clear, snappy beats
+
+[song 3]
+  n:          3
+  spotify_uri: spotify:track:6BsyS0cXMhvCprh8FoPEya
+  title:      Merry Christmas Maggie Thatcher
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   3:22.9
+  segments:   chaos
+  confidence: 0.45
+  borrowed:   no
+  why:        raucous crowd singalong that lets things loosen
+
+[song 4]
+  n:          4
+  spotify_uri: spotify:track:1SmOTjD6O2UjldltmA5ran
+  title:      Angry Dance
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   4:06.1
+  segments:   chaos
+  confidence: 0.75
+  borrowed:   no
+  why:        the hardest drive on the album
+
+[song 5]
+  n:          5
+  spotify_uri: spotify:track:5tLCrkh1EsWaMx7xgrqRHl
+  title:      Electricity
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   5:58.4
+  segments:   lyrical
+  confidence: 0.65
+  borrowed:   no
+  why:        gentle start that lifts into flight
+
+[song 6]
+  n:          6
+  spotify_uri: spotify:track:10k7f1oUoAItIG0bfiQIvq
+  title:      Deep Into the Ground
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   3:30
+  segments:   stillness
+  confidence: 0.65
+  borrowed:   no
+  why:        Dad's slow, spare folk song
+
+[song 7]
+  n:          7
+  spotify_uri: spotify:track:0b0JAXocBhBvmNWiy4AEgc
+  title:      The Letter (Reprise)
+  artist:     London Theatre Orchestra & Cast
+  album:      Billy Elliot: The Musical
+  duration:   2:45.9
+  segments:   stillness
+  confidence: 0.6
+  borrowed:   no
+  why:        quiet, tender close
