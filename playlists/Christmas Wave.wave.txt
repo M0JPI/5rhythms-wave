@@ -6,7 +6,6 @@ season:           christmas
 spotify_playlist: Christmas Wave
 spotify_playlist_url: https://open.spotify.com/playlist/7x63nxIqDPPyLM0mOUhqvs
 gaps:
-  - Stop The Cavalry has no spotify_uri yet (the connector is licence-restricted)
   - Chaos track 6 may be too gentle
 
 [song 1]
@@ -23,6 +22,7 @@ gaps:
 
 [song 2]
   n:          2
+  spotify_uri: spotify:track:2bPQuniBB9x0fRtxDly0kr
   title:      Stop The Cavalry
   artist:     Jona Lewie
   album:      none

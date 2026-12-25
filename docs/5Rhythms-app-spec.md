@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.21 · 25 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.22 · 25 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -277,6 +277,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.22 | Web app: *Stop The Cavalry* has its Spotify link (John's) |
 | v11.21 | Web app: Christmas Wave as John's Spotify playlist now has it: *Stop The Cavalry* in second place, *O Come, O Come, Emmanuel* out |
 | v11.20 | Web app: Christmas Wave reordered to John's file (songs 1 and 2 swapped, and 6 and 7) |
 | v11.19 | Web app: Christmas Wave's songs 1 and 4 have their Spotify links (John's) |
