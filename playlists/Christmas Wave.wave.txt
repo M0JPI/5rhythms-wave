@@ -10,18 +10,6 @@ gaps:
 
 [song 1]
   n:          1
-  spotify_uri: spotify:track:0asgUXDrY7oWmFSllqoTo8
-  title:      Happy Xmas (War Is Over) - Ultimate Mix
-  artist:     John Lennon
-  album:      none
-  duration:   3:35
-  segments:   flowing
-  confidence: 0.6
-  borrowed:   no
-  why:        your opening song; a swaying waltz to arrive in
-
-[song 2]
-  n:          2
   spotify_uri: spotify:track:3nGImQxJJs14Nxc676viw6
   title:      O Come, O Come, Emmanuel
   artist:     Enya
@@ -30,7 +18,19 @@ gaps:
   segments:   flowing
   confidence: 0.6
   borrowed:   no
-  why:        slow, spacious Advent hymn; sung, kept for the season
+  why:        slow, spacious Advent hymn to arrive in; sung
+
+[song 2]
+  n:          2
+  spotify_uri: spotify:track:0asgUXDrY7oWmFSllqoTo8
+  title:      Happy Xmas (War Is Over) - Ultimate Mix
+  artist:     John Lennon
+  album:      none
+  duration:   3:35
+  segments:   flowing
+  confidence: 0.6
+  borrowed:   no
+  why:        a swaying waltz that builds the flow
 
 [song 3]
   n:          3
@@ -70,27 +70,27 @@ gaps:
 
 [song 6]
   n:          6
-  spotify_uri: spotify:track:69wtmAd9vZYkoemHJXRZtv
-  title:      Go Tell It On the Mountain
-  artist:     Mahalia Jackson
-  album:      Silent Night: Songs For Christmas
-  duration:   2:45
-  segments:   chaos
-  confidence: 0.35
-  borrowed:   no
-  why:        gospel release; may be too gentle for Chaos, check by ear
-
-[song 7]
-  n:          7
   spotify_uri: spotify:track:28wep66L8fquPhySfuPRsK
   title:      Joy to the World
   artist:     Aretha Franklin
   album:      Christmas Music
   duration:   3:02
-  segments:   lyrical
-  confidence: 0.55
+  segments:   chaos
+  confidence: 0.35
   borrowed:   no
-  why:        the lift after Chaos
+  why:        the burst after Jingle Bells; check the drive by ear
+
+[song 7]
+  n:          7
+  spotify_uri: spotify:track:69wtmAd9vZYkoemHJXRZtv
+  title:      Go Tell It On the Mountain
+  artist:     Mahalia Jackson
+  album:      Silent Night: Songs For Christmas
+  duration:   2:45
+  segments:   lyrical
+  confidence: 0.5
+  borrowed:   no
+  why:        light gospel lift after Chaos
 
 [song 8]
   n:          8
