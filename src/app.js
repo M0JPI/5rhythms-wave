@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.15";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.16";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -268,6 +268,21 @@ function loadPlans(){
 }
 const now = () => performance.timeOrigin + performance.now();
 const T = () => S.t[S.mode];
+// Christmas (v11.16): a playlist with "season: christmas" shows only from 1 December to 6 January (by the device's own date),
+// or at any time once the 🎄 button on the welcome has turned it on (kept until 🎄 is pressed again, or a Reset)
+const isChristmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+const planShown = p => p.season !== "christmas" || isChristmas() || store.get("christmas", false) === true;
+function christmasButton(){
+  if (!isChristmas()){ const on = !store.get("christmas", false); store.set("christmas", on);
+    if (!on){ dropHidden(); closeSheet(); toast("The Christmas Wave is put away until December"); return; } }
+  plansSheet();
+}
+function dropHidden(){           // a playlist out of its season can't stay chosen: back to the free wave
+  let any = false;
+  for (const m of MODES){ const p = PLANS[S.plan[m]]; if (!p || planShown(p)) continue;
+    any = true; S.plan[m] = null; const t = S.t[m]; t.base = 0; t.startedAt = now(); t.running = false; t.offset = 0; t.offSong = -1; t.marks = []; }
+  if (any){ save(); if ($("map").clientWidth) { buildMap(true); refreshUI(true); } }
+}
 const curPlan = () => PLANS[S.plan[S.mode]] || null;
 function clockTime(m = S.mode){ const t = S.t[m]; return t.running ? t.base + (now() - t.startedAt)/1000 : t.base; }
 function setClock(sec, m = S.mode){ const t = S.t[m]; t.base = Math.max(0, sec); t.startedAt = now(); }
@@ -1190,7 +1205,8 @@ function trapFocus(on){
 }
 function closeSheet(){ $("sheet").hidden = true; trapFocus(false); }
 function plansSheet(){
-  const list = Object.values(PLANS).filter(p => !p.album), cur = S.plan[S.mode];
+  const list = Object.values(PLANS).filter(p => !p.album && !p.season), cur = S.plan[S.mode];
+  const xmas = Object.values(PLANS).filter(p => p.season && planShown(p));      // first of all the playlists, in every mode
   const row = p => `<div class="song${p.id === cur ? " on" : ""}"><button class="srow" data-plan="${esc(p.id)}"><b>${esc(p.name)}</b>
     <span>${p.songs.length} songs · ${Math.round(p.total/60)} min${p.shape ? " · " + p.shape : ""}${p.user ? " · from your phone" : ""}</span>
     ${planBar(p)}</button>${spA(p)}</div>`;
@@ -1200,6 +1216,7 @@ function plansSheet(){
   const order = S.mode === "massage" ? [["Massage playlists", by("massage")], ["Lovemaking playlists", by("lovemaking")], ["Dance playlists", dance]]
     : S.mode === "lovemaking" ? [["Lovemaking playlists", by("lovemaking")], ["Massage playlists", by("massage")], ["Dance playlists", dance]]
     : [["Dance playlists", dance], ["Lovemaking playlists", by("lovemaking")], ["Massage playlists", by("massage")]];
+  order.unshift(["Christmas 🎄", xmas]);
   openSheet(`<h2>Choose a playlist</h2><p class="d">Choose one and tap its ${spChip(order.flatMap(([, ps]) => ps), "opens it in Spotify")} button, then start its first song and tap ▶ together. A massage playlist opens Massage, and a lovemaking playlist turns lovemaking mode on.</p>
     <button class="row${!cur ? " on" : ""}" data-plan=""><b>${none}</b></button>
     ${order.map(([h, ps]) => ps.length ? `<h3>${h}</h3>${ps.map(row).join("")}` : "").join("")}
@@ -1214,7 +1231,7 @@ function songsSheet(){
   const l = spotifyLink(p);
   openSheet(`<h2>${esc(p.name)}</h2>${l ? `<a class="btn spbig" href="${esc(l.url)}" target="_blank" rel="noopener">Open in Spotify ↗</a>
     <p class="d">${l.what === "the album" ? (l.start > 1 ? `Opens the album: start it at track ${l.start}, ${esc(p.songs[0].title)}.` : "Opens the album: start it at its first track.") : l.what === "its playlist" ? "Opens it in Spotify: start it at the first song." : "Opens the first song."} Then tap ▶ here as the music starts.</p>` : ""}
-    <p class="d">Tap a song when it starts playing, to put the wave there. Its <a class="spinl"${p.songs[0].url ? ` href="${esc(p.songs[0].url)}" target="_blank" rel="noopener"` : ""}>↗ opens the song in Spotify</a> button plays just that song.</p>
+    <p class="d">Tap a song when it starts playing, to put the wave there. Its <a class="spinl"${p.songs.some(s => s.url) ? ` href="${esc(p.songs.find(s => s.url).url)}" target="_blank" rel="noopener"` : ""}>↗ opens the song in Spotify</a> button plays just that song.</p>
     ${p.songs.map((s, i) => `<div class="song${i === i0 ? " on" : ""}"><button class="srow" data-song="${i}"><b>${i+1}. ${esc(s.title)}</b>
       <span>${esc(s.artist)} · ${fmtClock(s.duration)} · ${esc(s.segments.map(([t,k]) => (t ? fmtClock(t) + " " : "") + BY[k].name).join(", "))}</span>${bar(s)}
       ${s.why ? `<em>${esc(s.why)}</em>` : ""}</button>${s.url ? `<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a>` : ""}</div>`).join("")}
@@ -1310,6 +1327,7 @@ function init(){
   loadPlans();
   for (const m of ["massage","lovemaking"]) startOver(m);       // a session left paused begins again at step 1
   for (const id of Object.values(S.plan)) if (id && !PLANS[id]) for (const m of MODES) if (S.plan[m] === id) S.plan[m] = null;
+  dropHidden();
   const rb = $("rbtns");
   // the selected button's colour, darkened only as far as the white name on it needs to read at 4.5:1 (v11.0.62:
   // Flowing a shade, Staccato a shade more; the others are already dark enough, and Chaos has dark words on its stripes)
@@ -1341,6 +1359,7 @@ function init(){
     if (id === "mBreath"){ S.breath[S.mode] = !S.breath[S.mode]; save(); menuSheet(); }
     else if (id === "mFull"){ closeSheet(); goFull(); }
     else if (id === "welcomeGo") closeSheet();
+    else if (id === "welcomeXmas") christmasButton();
     else if (id === "mWelcome") welcomeSheet();
     else if (id === "mReload") resetApp();
     else if (id === "copyUris"){ const p = curPlan(); copy(p.songs.map(s => s.uri).filter(Boolean).join("\n")); }
@@ -1404,6 +1423,6 @@ function welcomeSheet(){       // shown once, the first time the app opens on a 
     <p class="d">Tap the wheel to make it smaller or bigger. ☰ has the breath cue, the lengths and full screen.</p>
     <h3>Held with care</h3>
     <p class="d">Everything here is an invitation, never an instruction. Touch only with a clear yes, and every yes can change its mind. Nothing you do here is sent or shared; it stays on this device.</p>
-    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>`, "", "", true);
+    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>${(on => `<button class="btn" id="welcomeXmas" aria-label="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}" title="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}">🎄</button>`)(!isChristmas() && store.get("christmas", false))}`, "", "", true);
 }
 window.addEventListener("DOMContentLoaded", init);

@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.15 · 24 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.16 · 25 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -202,6 +202,7 @@ spotify_playlist_url: (optional, v11.0.1) the playlist's link: the apps' Spotify
 spotify_album_url:   (optional, album waves) the album's link; spotify_album_start: the track it starts at
 shape:            (optional, v10.0) massage or lovemaking: the plan check uses that session's shares,
                   and from v10.1 that session follows the plan while it plays
+season:           (optional, v11.16) christmas: the web app shows it only at Christmas ("Albums and Playlists" in its reference doc)
 gaps:
   - no strong Chaos on this album; track 7 borrowed from the library
 
@@ -276,6 +277,8 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.16 | Web app: the playlist Christmas Wave, first in Playlists but shown only from 1 December to 6 January, or once the new 🎄 button on the welcome is pressed (`season: christmas` in the plan file) |
+| v11.15.1 | Doc only: the other app's spec (its backlog); the web app stays 11.15 until its next push |
 | v11.15 | Web app: the playlist Billy Elliot wave 1 renamed Electricity |
 | v11.14 | Web app: the rhythm bands under each playlist in Playlists, as in Albums |
 | v11.13 | Web app: the playlist Billy Elliot wave 1 in Playlists |

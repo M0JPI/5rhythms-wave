@@ -25,6 +25,23 @@ async def main():
             await step("keep", "#rsNo", "#cv"); await step("play", "#play", "#cv")
             await pg.wait_for_timeout(1200)
             fails += [f"{vw['width']}: script error: {e}" for e in errs]
+        # Christmas (v11.16): the season's dates, then the 🎄 button out of season and the playlist's place in it
+        def at(day): return "(() => { const D = Date, t = new D('%sT12:00:00').getTime(); window.Date = class extends D { constructor(...a){ if (a.length) super(...a); else super(t); } static now(){ return t; } }; })()" % day
+        names = "[...document.querySelectorAll('#sheet .song b')].map(x => x.textContent)"
+        for day, shown in [("2026-11-30", False), ("2026-12-01", True), ("2027-01-06", True), ("2027-01-07", False)]:
+            ctx = await b.new_context(viewport={"width": 412, "height": 891}); await ctx.add_init_script(at(day)); pg = await ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            await pg.goto("file://" + os.path.abspath("_site/index.html")); await pg.wait_for_timeout(700)
+            await pg.click("#welcomeGo"); await pg.click("#plansBtn"); n = await pg.evaluate(names)
+            if (n[0] == "Christmas Wave") != shown or ("Christmas Wave" in n) != shown: fails.append(f"Christmas on {day}: first is {n[0]}, expected {'shown first' if shown else 'hidden'}")
+            await pg.click("#sheetClose"); await pg.evaluate("welcomeSheet()"); await pg.click("#welcomeXmas"); n = await pg.evaluate(names)
+            if not n or n[0] != "Christmas Wave": fails.append(f"Christmas on {day}: the tree button didn't show it first")
+            if not shown:                 # chosen, kept over a reload, then put away: gone, and no longer the plan
+                await pg.click("#sheet .srow"); await pg.wait_for_timeout(1200); await pg.reload(); await pg.wait_for_timeout(700)
+                if await pg.evaluate("curPlan() && curPlan().name") != "Christmas Wave": fails.append(f"Christmas on {day}: not kept over a reload")
+                await pg.evaluate("welcomeSheet()"); await pg.click("#welcomeXmas"); await pg.click("#plansBtn")
+                if "Christmas Wave" in await pg.evaluate(names) or await pg.evaluate("curPlan()"): fails.append(f"Christmas on {day}: not put away")
+            fails += [f"Christmas on {day}: script error: {e}" for e in errs]; await ctx.close()
         # Reset it, really pressed: served over http (as on the phone), saved state is cleared, the page reloads fresh
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a, **k): pass
