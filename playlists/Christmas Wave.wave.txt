@@ -6,11 +6,11 @@ season:           christmas
 spotify_playlist: Christmas Wave
 spotify_playlist_url: https://open.spotify.com/playlist/7x63nxIqDPPyLM0mOUhqvs
 gaps:
-  - tracks 1 and 4 have no spotify_uri (the connector is licence-restricted)
   - Chaos track 6 may be too gentle
 
 [song 1]
   n:          1
+  spotify_uri: spotify:track:0asgUXDrY7oWmFSllqoTo8
   title:      Happy Xmas (War Is Over) - Ultimate Mix
   artist:     John Lennon
   album:      none
@@ -46,6 +46,7 @@ gaps:
 
 [song 4]
   n:          4
+  spotify_uri: spotify:track:6wFq51cx7FGswxgYYfR9Pm
   title:      In Dulci Jubilo
   artist:     Mike Oldfield
   album:      none
