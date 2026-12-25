@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.17 · 25 December 2026 (the version this doc last changed in). The web app's reference doc, in `web-app/`: read the core, `5Rhythms-app-spec.md`, and the web app spec, `web-app/5Rhythms-web-app-spec.md`, first; this doc holds the web app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
+Version 11.18 · 25 December 2026 (the version this doc last changed in). The web app's reference doc, in `web-app/`: read the core, `5Rhythms-app-spec.md`, and the web app spec, `web-app/5Rhythms-web-app-spec.md`, first; this doc holds the web app's detail. Its earlier history (web 1.0–1.3.13, 5 Dec 2026) is in the core's "Version history".
 
 ## What it is
 
@@ -71,7 +71,7 @@ Marks are never kept (v11.0, as web 1.3.13): 1–5 in the dance, on a plan or th
 
 Settings, its Reset panel and the welcome open from the top of the screen (v11.0.2); Albums, Playlists and the song list rise from the bottom. The breath cue for the mode; the free wave's length (the dance) or the session length without a plan; Full screen; how it works; the trademark note ("5Rhythms® is a registered trademark of 5Rhythms Global; this is an independent personal tool, not their teaching"), the version (`Version 11.0.32 (build …)`) with a link to the code and spec on GitHub (`https://github.com/M0JPI/5rhythms-wave`; v11.0.31; the sources of the wheels are not repeated here, they are at the foot of every panel with the trademark note); **Show the welcome 🌈** and **Reset the app ↻**. Reset opens a panel in the app that asks first ("Reset it ↻", "Keep everything"), then clears what the app keeps on the device (settings, clock, the welcome), empties its cache and service worker and loads the newest version.
 
-The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening. Its buttons: Let's dance 🕺💃, 🎄 ("Albums and Playlists": Christmas) and **Reset the app ↻** (v11.17), which opens the same Reset panel as in ☰.
+The **welcome** ("Welcome, Faerie 🌈🧚‍♂️") shows on first opening. Its buttons: Let's dance 🕺💃 and 🎄 ("Albums and Playlists": Christmas); Reset is only in ☰ (v11.18).
 
 ## What it keeps on the device
 

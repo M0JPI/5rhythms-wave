@@ -241,7 +241,7 @@ function filmMarkKey(marks, pos, dur, bounds){
 }
 
 // ------------------------------------------------------------------ state
-const APP_VERSION = "11.17";   // the spec's version number: the phone app and the spec share one numbering
+const APP_VERSION = "11.18";   // the spec's version number: the phone app and the spec share one numbering
 const MODES = ["dance","massage","lovemaking"];
 const S = store.get("state", null) || {mode:"dance", minutes:30, breath:{dance:false,massage:true,lovemaking:false}, plan:{}, t:{}};
 for (const m of MODES) S.t[m] = Object.assign({base:0, startedAt:0, running:false, offset:0, offSong:-1, marks:[], manual:"flowing", spent:{}, lastClk:null}, S.t[m] || {});
@@ -1423,6 +1423,6 @@ function welcomeSheet(){       // shown once, the first time the app opens on a 
     <p class="d">Tap the wheel to make it smaller or bigger. ☰ has the breath cue, the lengths and full screen.</p>
     <h3>Held with care</h3>
     <p class="d">Everything here is an invitation, never an instruction. Touch only with a clear yes, and every yes can change its mind. Nothing you do here is sent or shared; it stays on this device.</p>
-    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>${(on => `<button class="btn" id="welcomeXmas" aria-label="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}" title="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}">🎄</button>`)(!isChristmas() && store.get("christmas", false))}<button class="btn" id="mReload">Reset the app ↻</button>`, "", "", true);
+    <button class="btn" id="welcomeGo">Let's dance 🕺💃</button>${(on => `<button class="btn" id="welcomeXmas" aria-label="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}" title="${on ? "Put the Christmas Wave away" : "Show the Christmas Wave"}">🎄</button>`)(!isChristmas() && store.get("christmas", false))}`, "", "", true);
 }
 window.addEventListener("DOMContentLoaded", init);

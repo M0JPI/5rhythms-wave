@@ -2,7 +2,7 @@
 
 > **Public copy.** The master copy of this spec is kept in John's Claude project; this copy is made by `build/public_docs.py` from the common core and the web app's docs.
 
-Version 11.17 · 25 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
+Version 11.18 · 25 December 2026. The core of the spec and its master copy, kept in the 5Rhythms project's library: what the apps share. Each app has its own spec beside it, with its reference docs: the web app's in `web-app/`, the other app's in its own folder (in the library only, never in the public copy). A public copy of the core and the web app's docs is in the web app's repository, `docs/` ("Editing this doc": the public copy). What changed when: "Version history", at the end.
 
 | Part | Who reads it | What it holds |
 |---|---|---|
@@ -277,6 +277,7 @@ The spec and the web app; the other app's history is in its own spec. Detail liv
 
 | Version | What changed |
 |---|---|
+| v11.18 | Web app: Reset the app ↻ off the welcome again (it is in ☰) |
 | v11.17 | Web app: Reset the app ↻ on the welcome too, after Let's dance and 🎄 |
 | v11.16 | Web app: the playlist Christmas Wave, first in Playlists but shown only from 1 December to 6 January, or once the new 🎄 button on the welcome is pressed (`season: christmas` in the plan file) |
 | v11.15.1 | Doc only: the other app's spec (its backlog); the web app stays 11.15 until its next push |
