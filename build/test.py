@@ -22,7 +22,9 @@ async def main():
             if not await pg.evaluate("(() => { const r = [...document.querySelectorAll('#sheet .song')]; return r.length > 0 && r.every(x => x.querySelector('.segbar i')); })()"): fails.append(f"{vw['width']}: a playlist without its rhythm bands")
             await step("close", "#sheet .close, #sheetClose", "#cv")
             await step("menu", "#menuBtn", "#mReload"); await step("reset panel", "#mReload", "#rsGo")
-            await step("keep", "#rsNo", "#cv"); await step("play", "#play", "#cv")
+            await step("keep", "#rsNo", "#cv"); await pg.evaluate("welcomeSheet()")
+            if not await pg.evaluate("['welcomeGo','welcomeXmas','mReload'].every(i => document.querySelector('#sheet #' + i))"): fails.append(f"{vw['width']}: the welcome is missing a button")
+            await step("reset from the welcome", "#sheet #mReload", "#rsGo"); await step("keep", "#rsNo", "#cv"); await step("play", "#play", "#cv")
             await pg.wait_for_timeout(1200)
             fails += [f"{vw['width']}: script error: {e}" for e in errs]
         # Christmas (v11.16): the season's dates, then the 🎄 button out of season and the playlist's place in it
